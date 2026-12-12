@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Écoutez et votez — casting « Trente Secondes »</title>
+<meta name="description" content="Écoutez les voix envoyées pour le casting « Trente Secondes » et votez pour votre préférée. Un vote par jour, sans inscription.">
+<style>
+:root{--bg:#080a10;--card:#12151f;--card2:#0f121a;--line:#242a3a;--txt:#eef2fa;--dim:#96a1b9;--acc:#ffb020;--acc2:#ff6a3d;--ok:#37d39b;--blue:#6c93ff;--gold:#ffd8a8;--max:1000px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 460px at 15% -10%,rgba(255,176,32,.10),transparent 60%),var(--bg);color:var(--txt);
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.022em;font-weight:800}
+h1{font-size:clamp(24px,3.6vw,38px)}h2{font-size:clamp(19px,2.4vw,26px)}h3{font-size:16px}
+p{margin:0}a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+.dim{color:var(--dim)}.grad{background:linear-gradient(100deg,#fff 10%,var(--gold) 55%,var(--acc2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:30;background:rgba(8,10,16,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.03em;white-space:nowrap}
+.mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#1a1206;font-weight:900;font-size:13px;flex:none}
+.nav .sp{margin-left:auto}
+.pill{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:rgba(255,176,32,.13);border:1px solid rgba(255,176,32,.32);color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-weight:700;font-size:14px;padding:10px 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;transition:.15s}
+.btn:hover{transform:translateY(-1px);border-color:#3a4560}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#20140a;border:0}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+section{padding:26px 0}
+.hero{padding-top:22px}
+.lead{color:#c8d1e2;max-width:56ch;margin-top:10px;font-size:15.5px}
+/* liste d'écoute */
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;font:inherit;font-size:13px;font-weight:700;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:#10141d;color:#a9b3c9;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,rgba(255,176,32,.2),rgba(255,106,61,.14));border-color:var(--acc);color:#ffe0b3}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:linear-gradient(180deg,#141824,#0f1219);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.row.mine{border-color:rgba(255,176,32,.5);box-shadow:0 10px 30px rgba(255,140,50,.09)}
+.rk{font:800 13px ui-monospace,monospace;color:#5c6780;text-align:center}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,#ffcf7a,#ff7a45);color:#20140a;font-size:16px;display:grid;place-items:center;cursor:pointer;flex:none}
+.play.on{animation:pulse 1.1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,120,70,.5)}70%{box-shadow:0 0 0 16px rgba(255,120,70,0)}100%{box-shadow:0 0 0 0 rgba(255,120,70,0)}}
+.name{font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.name .lang{font-size:10.5px;font-weight:700;color:var(--dim);background:#1a1f2b;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.meta{font-size:12.5px;color:var(--dim);margin-top:2px}
+.wave{display:flex;align-items:center;gap:2px;height:22px;margin-top:7px}
+.wave i{display:block;width:3px;border-radius:2px;background:#3d4c6b;height:30%}
+.wave i.on{background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.vote{display:grid;gap:5px;justify-items:center;min-width:76px}
+.vote .n{font:800 15px ui-monospace,monospace;color:var(--gold)}
+.vote small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.vote .btn{width:100%}
+/* carte de partage */
+.sharecard{background:linear-gradient(135deg,rgba(255,176,32,.13),rgba(255,106,61,.07));border:1px solid rgba(255,176,32,.32);border-radius:18px;padding:18px;margin:16px 0}
+.sharecard h3{font-size:16px}
+.sharecard .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.inp{flex:1;min-width:200px;font:inherit;font-size:13px;padding:11px 13px;border-radius:10px;border:1px solid #2b3346;background:#0a0d15;color:var(--txt);outline:none}
+/* capture */
+.cap{background:linear-gradient(135deg,rgba(108,147,255,.13),rgba(255,176,32,.07));border:1px solid rgba(108,147,255,.32);border-radius:18px;padding:20px;margin-top:8px}
+.cap form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cap .ok{display:none;margin-top:12px;background:rgba(55,211,155,.12);border:1px solid rgba(55,211,155,.4);border-radius:11px;padding:11px 13px;font-size:14px}
+.cap .ok.on{display:block}
+/* KPI */
+.kpis{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 13px;min-width:88px}
+.kpi b{display:block;font-size:17px}.kpi small{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;background:#1c2333;border:1px solid #303a52;padding:11px 18px;border-radius:11px;font-weight:700;font-size:14px;z-index:99;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mobar{position:fixed;left:0;right:0;bottom:0;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(9,11,18,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:40}
+.mobar .btn{flex:1}
+@media(max-width:760px){.mobar{display:flex}body{padding-bottom:74px}.row{grid-template-columns:44px 1fr;row-gap:8px}.vote{grid-column:1/-1;grid-auto-flow:column;justify-items:start;align-items:center;gap:10px}.vote .btn{width:auto}}
+footer{padding:26px 0;border-top:1px solid var(--line);color:#6f7a92;font-size:12.5px;margin-top:16px}
+</style>
+</head>
+<body data-entry="{{entryId}}">
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/"><span class="mark">C</span> CinéLingua</a>
+    <span class="pill">Casting</span>
+    <div class="sp"></div>
+    <a class="btn sm" href="/scene.html">La scène</a>
+    <a class="btn sm p" href="/casting.html">Participer</a>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <h1>Écoutez. Votez. <span class="grad">Sans inscription.</span></h1>
+  <p class="lead">Quatre rôles, une réplique chacun. Les voix ci-dessous ont été envoyées par le public. Votre vote décide qui sera doublé dans le film.</p>
+  <div class="kpis">
+    <div class="kpi"><b id="kEntries">—</b><small>voix envoyées</small></div>
+    <div class="kpi"><b id="kVotes">—</b><small>votes</small></div>
+    <div class="kpi"><b id="kList">—</b><small>inscrits</small></div>
+    <div class="kpi"><b id="kK">—</b><small>coefficient K</small></div>
+  </div>
+
+  <div class="sharecard" id="myCard" style="display:none">
+    <h3>🎙 Vous êtes candidat</h3>
+    <p class="dim" style="font-size:13.5px;margin-top:4px">Partagez votre lien : chaque écoute peut devenir un vote. C'est le premier jour qui fait la différence.</p>
+    <div class="row2">
+      <input class="inp" id="myUrl" readonly>
+      <button class="btn sm" id="copyMy">Copier</button>
+      <button class="btn sm" data-sh="wa">WhatsApp</button>
+      <button class="btn sm" data-sh="x">X</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <div id="list"></div>
+  <p class="dim" style="font-size:12.5px;margin-top:10px">Un vote par jour et par appareil. Les votes sont anonymes : aucune adresse IP n'est conservée.</p>
+</section>
+
+<section class="wrap">
+  <div class="cap">
+    <h3>Recevez le film avant tout le monde</h3>
+    <p class="dim" style="font-size:14px;margin-top:6px">« Trente Secondes » sortira en 12 langues. Les inscrits reçoivent le lien 48 h avant le public. Un email par mois, pas plus.</p>
+    <form id="capForm">
+      <input class="inp" id="capEmail" type="email" required placeholder="votre@email.com" aria-label="Votre email">
+      <button class="btn p" type="submit">M'avertir →</button>
+    </form>
+    <div class="ok" id="capOk">✓ C'est noté. Vous recevrez l'avant-première en priorité.</div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div style="display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap">
+    <span>© 2026 CinéLingua · casting participatif</span>
+    <span>Votes anonymes · données minimales · retrait possible à tout moment</span>
+  </div>
+</footer>
+
+<div class="mobar">
+  <a class="btn p" href="/casting.html">🎙 Participer</a>
+  <a class="btn" href="/scene.html">Lire la scène</a>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   Page du votant — branchée sur l'API du backend
+   ============================================================ */
+const MY_ENTRY = (document.body.dataset.entry || '').replace(/[{}]/g, '').trim();
+const LANGS = { fr:'🇫🇷 FR', en:'🇬🇧 EN', es:'🇪🇸 ES', de:'🇩🇪 DE', ar:'🇲🇦 AR', it:'🇮🇹 IT', pt:'🇧🇷 PT', ja:'🇯🇵 JP', ko:'🇰🇷 KR', hi:'🇮🇳 HI', ru:'🇷🇺 RU', zh:'🇨🇳 ZH' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state = { role: 'all', rows: [], myVotes: new Set(), playing: null, k: null };
+
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2800); }
+
+/* ---------- démo locale : si l'API n'est pas disponible, on montre un jeu d'exemple ---------- */
+const DEMO = {
+  rows: [
+    { id:'d1', displayName:'Léa M.', roleKey:'nour', lang:'fr', duration:3.4, votes:412 },
+    { id:'d2', displayName:'Karim B.', roleKey:'sami', lang:'ar', duration:3.1, votes:377 },
+    { id:'d3', displayName:'Sofia R.', roleKey:'idriss', lang:'es', duration:3.7, votes:298 },
+    { id:'d4', displayName:'Yuki T.', roleKey:'yaya', lang:'ja', duration:4.1, votes:254 },
+    { id:'d5', displayName:'Hugo P.', roleKey:'nour', lang:'fr', duration:3.2, votes:198 }
+  ],
+  k: { K: 1.18, candidates: 128, shares: 96, avgVisitsPerShare: 11.4, referralConversion: 9.8 },
+  stats: { entries: 1284, votes: 8412, waitlist: 1287 }
+};
+let usingDemo = false;
+
+async function api(path, opts) {
+  try {
+    const r = await fetch(path, Object.assign({ headers: { 'content-type': 'application/json' } }, opts));
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      throw new Error(j.error || ('Erreur ' + r.status));
+    }
+    return await r.json();
+  } catch (e) {
+    if (!usingDemo) { usingDemo = true; setTimeout(() => toast('Mode démonstration : l\'API n\'est pas joignable'), 400); }
+    throw e;
+  }
+}
+
+/* ---------- chargement ---------- */
+async function load() {
+  try {
+    const lb = await api('/api/leaderboard?role=' + state.role);
+    state.rows = lb.rows; state.k = lb.k;
+    const st = await api('/api/stats');
+    $('#kEntries').textContent = st.entries;
+    $('#kVotes').textContent = st.votes;
+    $('#kList').textContent = st.waitlist;
+    $('#kK').textContent = st.k.K;
+  } catch (e) {
+    state.rows = DEMO.rows.filter(r => state.role === 'all' || r.roleKey === state.role);
+    state.k = DEMO.k;
+    $('#kEntries').textContent = DEMO.stats.entries;
+    $('#kVotes').textContent = DEMO.stats.votes;
+    $('#kList').textContent = DEMO.stats.waitlist;
+    $('#kK').textContent = DEMO.k.K;
+  }
+  render();
+}
+
+function render() {
+  const roles = [
+    ['all','Tous les rôles'],
+    ['nour','NOUR'], ['sami','SAMI'], ['idriss','IDRISS'], ['yaya','YAYA']
+  ];
+  $('#tabs').innerHTML = roles.map(([k,l]) => `<button class="tab ${state.role===k?'on':''}" data-tab="${k}">${l}</button>`).join('');
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { state.role = b.dataset.tab; load(); });
+
+  if (!state.rows.length) {
+    $('#list').innerHTML = `<div style="text-align:center;padding:40px 16px;border:1px dashed #2b3346;border-radius:14px">
+      <div style="font-size:32px;margin-bottom:8px">🎙</div>
+      <p style="font-weight:700">Aucune voix publiée pour ce rôle… pour l'instant.</p>
+      <p class="dim" style="font-size:13.5px;margin-top:6px">Les prises sont publiées après vérification. Vous pouvez être le premier.</p>
+      <a class="btn p" style="margin-top:14px" href="/casting.html">Enregistrer ma réplique</a></div>`;
+    return;
+  }
+
+  $('#list').innerHTML = state.rows.map((r, i) => {
+    const mine = MY_ENTRY && r.id === MY_ENTRY;
+    const voted = state.myVotes.has(r.id);
+    return `<div class="row ${mine ? 'mine' : ''}" data-row="${r.id}">
+      <div class="rk">${i + 1}</div>
+      <div style="min-width:0">
+        <div class="name">${esc(r.displayName)} ${mine ? '<span class="lang" style="color:#ffd8a8;border-color:rgba(255,176,32,.4)">c\'est vous</span>' : ''}
+          <span class="lang">${LANGS[r.lang] || r.lang}</span>
+          <span class="lang">${esc(r.roleKey.toUpperCase())}</span></div>
+        <div class="meta">${r.duration.toFixed(1)} s · ${r.votes} vote${r.votes > 1 ? 's' : ''}</div>
+        <div class="wave" data-wave="${r.id}">${Array.from({length:34}, (_,k)=>`<i style="height:${25 + Math.abs(Math.sin(k*1.7 + r.duration))*65}%" data-bar="${k}"></i>`).join('')}</div>
+      </div>
+      <div class="vote">
+        <button class="play" data-play="${r.id}" title="Écouter">▶</button>
+        <button class="btn sm ${voted ? '' : 'p'}" data-vote="${r.id}" ${voted ? 'disabled' : ''}>${voted ? 'Voté ✓' : '+ Voter'}</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => playEntry(b.dataset.play));
+  document.querySelectorAll('[data-vote]').forEach(b => b.onclick = () => vote(b.dataset.vote));
+}
+
+/* ---------- lecture : audio réel, ou voix de synthèse en démo ---------- */
+const LINES = {
+  nour:{fr:"Trente secondes. C'est tout ce qu'il nous donne.", ar:"ثلاثون ثانية. هذا كل ما يمنحنا إياه."},
+  sami:{fr:"C'est ta boîte. Moi, j'ai pas le droit.", ar:"إنها علبتك. أنا لا يحق لي."},
+  idriss:{fr:"J'ai écrit sept fins. Aucune où tu restes.", ar:"كتبتُ سبع نهايات."},
+  yaya:{fr:"Reste. Le reste, on s'occupe de demain.", ar:"ابقي. والباقي نتولاه غداً."}
+};
+let audioEl = null;
+function playEntry(id) {
+  const row = state.rows.find(r => r.id === id); if (!row) return;
+  document.querySelectorAll('[data-play]').forEach(b => { if (b.dataset.play !== id) { b.textContent = '▶'; b.classList.remove('on'); } });
+  const btn = document.querySelector(`[data-play="${id}"]`);
+  const wave = document.querySelector(`[data-wave="${id}"]`);
+
+  const anim = () => {
+    let k = 0;
+    clearInterval(window._wa);
+    window._wa = setInterval(() => {
+      if (!wave) return;
+      wave.querySelectorAll('i').forEach((b, idx) => b.classList.toggle('on', idx <= k));
+      k = (k + 2) % 36;
+    }, 60);
+  };
+  const stopAnim = () => { clearInterval(window._wa); wave && wave.querySelectorAll('i').forEach(b => b.classList.remove('on')); };
+
+  if (usingDemo) {
+    // voix de synthèse pour la démonstration
+    try { speechSynthesis.cancel(); } catch(e){}
+    const u = new SpeechSynthesisUtterance((LINES[row.roleKey] || LINES.nour)[row.lang === 'ar' ? 'ar' : 'fr']);
+    u.lang = row.lang === 'ar' ? 'ar-SA' : 'fr-FR'; u.rate = .95;
+    u.onend = () => { btn && (btn.textContent = '▶', btn.classList.remove('on')); stopAnim(); };
+    btn && (btn.textContent = '❚❚', btn.classList.add('on'));
+    anim();
+    try { speechSynthesis.speak(u); } catch(e){}
+    return;
+  }
+
+  if (audioEl) { audioEl.pause(); }
+  audioEl = new Audio(row.audioUrl);
+  btn && (btn.textContent = '❚❚', btn.classList.add('on'));
+  anim();
+  audioEl.onended = () => { btn && (btn.textContent = '▶', btn.classList.remove('on')); stopAnim(); };
+  audioEl.play().catch(() => { btn && (btn.textContent = '▶'); stopAnim(); toast('Lecture impossible'); });
+}
+
+/* ---------- vote ---------- */
+async function vote(id) {
+  if (state.myVotes.has(id)) return;
+  if (usingDemo) {
+    const row = state.rows.find(r => r.id === id);
+    if (row) { row.votes++; state.myVotes.add(id); render(); toast('Vote enregistré (démonstration)'); }
+    return;
+  }
+  try {
+    const r = await api('/api/vote', { method: 'POST', body: JSON.stringify({ entryId: id }) });
+    const row = state.rows.find(x => x.id === id);
+    if (row) row.votes = r.votes;
+    state.myVotes.add(id); render(); toast('Vote enregistré ✓ Merci !');
+  } catch (e) { toast(e.message); }
+}
+
+/* ---------- capture email ---------- */
+$('#capForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const email = $('#capEmail').value.trim();
+  if (!email) return false;
+  try {
+    if (!usingDemo) {
+      await api('/api/waitlist', { method: 'POST', body: JSON.stringify({ email, source: 'voter' }) });
+    }
+    $('#capOk').classList.add('on');
+    $('#capEmail').value = '';
+    const k = $('#kList'); k.textContent = (parseInt(k.textContent) || 0) + 1;
+    toast('Inscrit à l\'avant-première ✓');
+  } catch (er) { toast(er.message); }
+  return false;
+};
+
+/* ---------- carte du candidat + partages ---------- */
+(function myCard() {
+  if (!MY_ENTRY) return;
+  const url = location.origin + '/casting/r/' + MY_ENTRY;
+  $('#myCard').style.display = 'block';
+  $('#myUrl').value = url;
+  $('#copyMy').onclick = async () => { try { await navigator.clipboard.writeText(url); toast('Lien copié ✓'); } catch { $('#myUrl').select(); } };
+  const txt = encodeURIComponent("J'ai enregistré ma voix pour le casting « Trente Secondes ». Écoute et vote : " + url);
+  document.querySelector('[data-sh="wa"]').onclick = () => { reportShare('wa'); window.open('https://wa.me/?text=' + txt, '_blank'); };
+  document.querySelector('[data-sh="x"]').onclick = () => { reportShare('x'); window.open('https://twitter.com/intent/tweet?text=' + txt, '_blank'); };
+})();
+function reportShare(channel) {
+  if (usingDemo) return;
+  fetch('/api/share-click', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ entryId: MY_ENTRY, channel }) }).catch(()=>{});
+}
+
+/* ---------- démarrage ---------- */
+load();
+// rafraîchissement doux du classement (compteurs qui bougent)
+setInterval(() => { if (!document.hidden && !state.playing) load(); }, 20000);
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Déploiement Render (gratuit, HTTPS automatique) — https://render.com
+# 1. Pousser ce dossier sur GitHub   2. Render → New → Blueprint → choisir le dépôt
+services:
+  - type: web
+    name: cinelingua
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MODERATION_TOKEN
+        generateValue: true          # Render génère un secret fort
+      - key: VOTE_SALT
+        generateValue: true
+      - key: BASE_URL
+        sync: false                  # à renseigner : https://votre-service.onrender.com
+    # ⚠️ Le disque gratuit de Render est éphémère : les candidatures et les audios
+    # sont perdus à chaque redéploiement. Pour un lancement réel, voir DEPLOIEMENT.md §4.

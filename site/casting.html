@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CinéLingua Casting — Rejoignez un film, dans votre langue</title>
+<meta name="description" content="Une scène. Un rôle. Le monde entier vote. Enregistrez votre réplique dans votre langue et entrez peut-être dans le casting du film « Trente Secondes ».">
+<style>
+:root{--bg:#07080e;--card:#12151f;--line:#242a3a;--txt:#eef2fa;--dim:#96a1b9;--acc:#ffb020;--acc2:#ff6a3d;--ok:#37d39b;--blue:#6c93ff;--gold:#ffd8a8;--max:1160px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,rgba(255,176,32,.10),transparent 60%),radial-gradient(900px 500px at 90% 0%,rgba(108,147,255,.10),transparent 60%),var(--bg);
+color:var(--txt);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;line-height:1.1;letter-spacing:-.025em;font-weight:800}
+h1{font-size:clamp(32px,4.8vw,60px)}h2{font-size:clamp(24px,3.2vw,38px)}h3{font-size:18px}
+p{margin:0}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.dim{color:var(--dim)}.grad{background:linear-gradient(100deg,#fff 10%,var(--gold) 55%,var(--acc2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;padding:12px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;transition:.18s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);border-color:#39425c}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#20140a;border:0;box-shadow:0 12px 30px rgba(255,140,50,.3)}
+.btn.lg{padding:15px 26px;font-size:16px;border-radius:14px}
+.btn.sm{padding:8px 13px;font-size:13.5px;border-radius:9px}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(7,8,14,.75);border-bottom:1px solid rgba(36,42,58,.85)}
+.nav{max-width:var(--max);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16.5px;letter-spacing:-.03em}
+.mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#1a1206;font-weight:900;box-shadow:0 8px 22px rgba(255,106,61,.35)}
+.nav .spacer{margin-left:auto}
+.pill{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(55,211,155,.13);color:var(--ok);border:1px solid rgba(55,211,155,.3)}
+.pill.warn{background:rgba(255,176,32,.12);color:var(--acc);border-color:rgba(255,176,32,.3)}
+.pill.blue{background:rgba(108,147,255,.12);color:var(--blue);border-color:rgba(108,147,255,.3)}
+.panel{background:linear-gradient(180deg,#141824,#0f121b);border:1px solid var(--line);border-radius:18px;padding:22px}
+section{padding:clamp(34px,5vw,64px) 0}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:960px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  #closeInfo{display:none}
+  .nav{padding:10px 14px;gap:10px}
+  .nav .logo{font-size:15px}
+  .nav .logo .pill{display:none}
+  .nav .btn.sm{padding:8px 11px;font-size:13px}
+}
+@media(max-width:520px){ .nav a[href="CineLingua.html"]{display:none} .nav .btn.sm.ghost{padding:8px 10px} }
+/* hero */
+.hero{padding:clamp(26px,4vw,46px) 0 10px}
+.hero h1{margin:14px 0 14px}
+.hero .sub{font-size:clamp(15.5px,1.7vw,19px);color:#c2cadb;max-width:56ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stat{background:#12151f;border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:104px}
+.stat b{display:block;font-size:19px;color:#fff}.stat small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+/* film strip */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.frame{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.frame img{aspect-ratio:16/9;object-fit:cover}
+.frame .n{position:absolute;top:7px;left:7px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.14);border-radius:5px;padding:1px 6px;font:700 10px ui-monospace,monospace;color:var(--acc)}
+.frame .cap{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;font-size:11.5px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.9));color:#dbe2f0}
+/* casting cards */
+.casts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:960px){.casts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.casts{grid-template-columns:minmax(0,1fr)}}
+.cast{background:linear-gradient(180deg,#141824,#0e111a);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:.2s;position:relative}
+.cast:hover{transform:translateY(-3px);border-color:#39425c}
+.cast.taken{border-color:rgba(55,211,155,.45)}
+.cast img{border-radius:11px;aspect-ratio:4/3;object-fit:cover;filter:saturate(.95)}
+.cast h4{font-size:15.5px;letter-spacing:-.01em;margin:0}
+.cast .role{font-size:11.5px;color:var(--acc);font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.cast .who{font-size:12.5px;color:var(--dim)}
+.cast .line{font-size:13px;color:#dbe2f0;font-style:italic;border-left:2px solid var(--acc);padding-left:9px}
+.cast .foot{display:flex;gap:8px;margin-top:auto;align-items:center}
+.cast .voices{font-size:12px;color:var(--dim)}
+/* recorder */
+.rec{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#141824,#0c0f17);padding:20px}
+.rec .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.recline{background:#0a0d14;border:1px solid #1e2534;border-radius:12px;padding:14px 16px;font-size:15px;color:#eaf0fb;font-style:italic;line-height:1.6}
+.recline b{font-style:normal;color:var(--gold)}
+.mic{display:grid;place-items:center;gap:8px;margin:16px 0}
+.micbtn{width:74px;height:74px;border-radius:50%;border:1px solid #3a2b16;background:radial-gradient(circle at 50% 35%,#ffcf7a,#ff7a45);color:#20140a;font-size:26px;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 34px rgba(255,122,69,.35);transition:.18s;user-select:none}
+.micbtn:hover{transform:scale(1.04)}
+.micbtn.on{animation:pulse 1.2s infinite;background:radial-gradient(circle at 50% 35%,#ff8f6d,#e03b25);color:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,60,.55)}70%{box-shadow:0 0 0 22px rgba(255,90,60,0)}100%{box-shadow:0 0 0 0 rgba(255,90,60,0)}}
+.mic small{font-size:12px;color:var(--dim)}
+.meter{height:7px;border-radius:6px;background:#0c0f17;border:1px solid #1e2534;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--acc),var(--acc2));transition:width .08s}
+.take{display:flex;gap:10px;align-items:center;background:#10141d;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:8px;font-size:13px}
+.take audio{height:32px;flex:1;min-width:0}
+.verdict{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:14px;display:none}
+.verdict.show{display:block}
+.verdict.ok{background:rgba(55,211,155,.1);border:1px solid rgba(55,211,155,.35)}
+.verdict.no{background:rgba(255,106,61,.1);border:1px solid rgba(255,106,61,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:7px;background:#1a1f2b;border:1px solid var(--line);color:#c3cbdd}
+.chip.bad{background:rgba(255,106,61,.12);border-color:rgba(255,106,61,.4);color:#ffb59c}
+.chip.good{background:rgba(55,211,155,.12);border-color:rgba(55,211,155,.4);color:#9be9c9}
+.timer{font:800 15px ui-monospace,monospace;color:var(--acc)}
+/* leaderboard */
+.lb{display:grid;gap:8px}
+.lbrow{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;background:#111520;border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:13.5px}
+.lbrow .rank{font:800 13px ui-monospace,monospace;color:#59657e}
+.lbrow.me{border-color:var(--acc);background:rgba(255,176,32,.07)}
+.lbrow .votes{font-weight:700;color:var(--gold)}
+.lbrow .flag{font-size:15px}
+.bars{display:grid;gap:7px;margin-top:6px}
+.bar{display:grid;grid-template-columns:74px 1fr 42px;gap:9px;align-items:center;font-size:12.5px}
+.bar .track{height:8px;background:#0c0f17;border-radius:5px;overflow:hidden;border:1px solid #1e2534}
+.bar .track i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:5px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step{background:#12151f;border:1px solid var(--line);border-radius:14px;padding:16px}
+.step .k{font:800 12px ui-monospace,monospace;color:#4b5670;letter-spacing:.1em}
+.step h4{margin:6px 0 6px;font-size:15px}
+.step p{font-size:13px;color:var(--dim)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,7,12,.82);backdrop-filter:blur(6px);z-index:100;display:none;place-items:center;padding:20px}
+.modal.on{display:grid}
+.modal .box{background:#12151f;border:1px solid var(--line);border-radius:18px;padding:24px;max-width:520px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.field{display:grid;gap:10px;margin:14px 0}
+.field label{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.field input,.field select{font:inherit;padding:12px 14px;border-radius:11px;border:1px solid #2b3346;background:#0c0f17;color:var(--txt);outline:none}
+.field input:focus,.field select:focus{border-color:#46527a}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.share a{background:#1a1f2b;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;background:#1c2333;border:1px solid #303a52;padding:11px 18px;border-radius:11px;font-weight:700;font-size:14px;z-index:200;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:30px 0;color:#6f7a92;font-size:13px;border-top:1px solid var(--line);margin-top:20px}
+.foot{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.banner{background:linear-gradient(135deg,rgba(255,176,32,.13),rgba(255,106,61,.08));border:1px solid rgba(255,176,32,.3);border-radius:16px;padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:22px}
+/* barre d'action mobile */
+.mobar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(9,11,18,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.mobar .btn{flex:1}
+@media(max-width:760px){.mobar{display:flex}body{padding-bottom:72px}}
+/* capture email */
+.capture{background:linear-gradient(135deg,rgba(108,147,255,.12),rgba(255,176,32,.08));border:1px solid rgba(108,147,255,.3);border-radius:20px;padding:clamp(22px,3vw,34px)}
+.capture form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;max-width:560px}
+.capture input{flex:1;min-width:220px;font:inherit;padding:14px 16px;border-radius:12px;border:1px solid #2b3346;background:#0a0d15;color:var(--txt);outline:none}
+.capture input:focus{border-color:#46527a}
+.capture .ok{display:none;margin-top:14px;background:rgba(55,211,155,.12);border:1px solid rgba(55,211,155,.4);border-radius:12px;padding:12px 14px;font-size:14px}
+.capture .ok.on{display:block}
+.banner *{min-width:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top"><span class="mark">C</span> CinéLingua <span class="pill">Casting</span></a>
+    <div class="spacer"></div>
+    <span class="dim" style="font-size:13px" id="closeInfo">Ouvert jusqu'au 31 janvier</span>
+    <a class="btn sm ghost" href="scene.html">Lire la scène</a>
+    <a class="btn sm" href="CineLingua.html">Le studio</a>
+    <a class="btn sm p" href="#roles">Je participe →</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:center">
+      <div>
+        <span class="pill warn">🎬 Le casting est ouvert · 4 rôles</span>
+        <h1>Une scène.<br>Un rôle.<br><span class="grad">Le monde entier vote.</span></h1>
+        <p class="sub" style="margin-top:14px">« <b style="color:#fff">Trente Secondes</b> » est un court métrage écrit et produit avec l'IA. Choisissez un rôle, enregistrez votre réplique depuis votre téléphone, dans votre langue. Les rôles les plus votés sont doublés — et ceux qui enregistrent entrent dans le générique.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+          <a class="btn p lg" href="#roles">Choisir mon rôle →</a>
+          <a class="btn lg ghost" href="scene.html">Lire la scène & les rôles</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="sVoices">1 284</b><small>voix envoyées</small></div>
+          <div class="stat"><b id="sCountries">37</b><small>pays</small></div>
+          <div class="stat"><b>12</b><small>langues</small></div>
+          <div class="stat"><b id="sDays">21</b><small>jours restants</small></div>
+        </div>
+      </div>
+      <div>
+        <div class="strip">
+          <div class="frame"><img src="assets/hero.jpg" alt="Le café"><span class="n">PL 01</span><div class="cap">Le café, la nuit</div></div>
+          <div class="frame"><img src="assets/lead1.jpg" alt="Le personnage principal"><span class="n">PL 02</span><div class="cap">Nour, 28 ans</div></div>
+          <div class="frame"><img src="assets/lead3.jpg" alt="La jeune fille"><span class="n">PL 03</span><div class="cap">Sami, 12 ans</div></div>
+          <div class="frame"><img src="assets/still3.jpg" alt="Le pont"><span class="n">PL 04</span><div class="cap">Le pont, le jour</div></div>
+        </div>
+        <div class="panel" style="margin-top:14px;padding:16px">
+          <div style="display:flex;align-items:center;gap:8px"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:#37d39b;box-shadow:0 0 9px #37d39b"></span>
+            <span style="font-size:13px;font-weight:700">En direct</span><div style="flex:1"></div><span class="dim" style="font-size:12px">dernières voix</span></div>
+          <div id="liveFeed" style="margin-top:10px;display:grid;gap:6px;font-size:13px;color:#c7cfe0"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roles" style="padding-top:20px">
+  <div class="wrap">
+    <div style="display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:20px">
+      <div>
+        <span style="font:800 12px ui-monospace,monospace;letter-spacing:.1em;color:#4b5670">LES RÔLES OUVERTS</span>
+        <h2 style="margin-top:10px">Choisissez qui vous voulez être</h2>
+        <p class="dim" style="margin-top:8px">Chaque rôle a une réplique courte. Vous pouvez tout essayer — le vote décide.</p>
+      </div>
+      <div class="pill blue" id="myStatus">Vous n'avez pas encore enregistré</div>
+    </div>
+    <div class="casts" id="castGrid"></div>
+  </div>
+</section>
+
+<section id="enregistrer" style="padding-top:10px">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="rec" id="recBox">
+      <div class="head">
+        <div class="mark" style="width:28px;height:28px;border-radius:9px;font-size:13px">🎙</div>
+        <div><h3 id="recTitle" style="font-size:16px">Choisissez un rôle</h3><small class="dim" id="recSub">Le texte à lire s'affiche ici</small></div>
+        <div style="flex:1"></div>
+        <span class="timer" id="timer">0:00 / 0:20</span>
+      </div>
+      <div class="recline" id="recline">Sélectionnez un rôle ci-dessus pour voir votre réplique.</div>
+
+      <div class="mic">
+        <button class="micbtn" id="micBtn" title="Enregistrer" disabled>●</button>
+        <small id="micHint">Micro accessible dans Chrome, Safari et Edge (autorisation demandée)</small>
+      </div>
+      <div class="meter"><i id="level"></i></div>
+
+      <div id="takes" style="margin-top:12px"></div>
+
+      <div class="verdict" id="verdict"></div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn p" id="submitBtn" disabled>Envoyer ma voix au casting</button>
+        <button class="btn ghost sm" id="retryBtn" disabled>Recommencer</button>
+      </div>
+      <p class="dim" style="font-size:12px;margin-top:10px">Votre enregistrement reste sur votre appareil pendant l'analyse. Il n'est publié qu'après votre envoi, jamais votre adresse email.</p>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <h3 style="font-size:16px">Le classement en direct</h3><div style="flex:1"></div>
+          <span class="pill warn" id="rolePill">Tous les rôles</span>
+        </div>
+        <div class="lb" id="leaderboard"></div>
+        <div style="margin-top:16px">
+          <small class="dim" style="letter-spacing:.06em;font-size:11px;text-transform:uppercase">Langues les plus actives</small>
+          <div class="bars" id="langBars" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3 style="font-size:16px">Ce film est le vôtre</h3>
+        <p class="dim" style="font-size:14px;margin-top:8px">Les 4 rôles retenus sont doublés dans <b style="color:#fff">12 langues</b> par CinéLingua et crédités au générique. Le film sortira en avant-première publique — et chacun des participants reçoit le lien avant tout le monde.</p>
+        <div class="banner">
+          <div style="flex:1"><b style="font-size:14px">Vous voulez la même chose sur votre propre projet ?</b>
+            <div class="dim" style="font-size:13px;margin-top:4px">Casting participatif, découpage, doublage et sous-titres : tout est dans le studio.</div></div>
+          <a class="btn sm" href="CineLingua.html">Découvrir le studio →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comment" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="center" style="margin-bottom:26px">Comment ça marche</h2>
+    <div class="steps">
+      <div class="step"><div class="k">01</div><h4>Choisissez un rôle</h4><p>Une réplique courte, un personnage. Tout le monde peut participer.</p></div>
+      <div class="step"><div class="k">02</div><h4>Enregistrez</h4><p>Depuis votre téléphone, dans votre langue. Trois essais, vingt secondes maximum.</p></div>
+      <div class="step"><div class="k">03</div><h4>Le monde vote</h4><p>Les internautes écoutent les voix et votent. Vous pouvez partager votre lien.</p></div>
+      <div class="step"><div class="k">04</div><h4>Vous êtes au générique</h4><p>Le rôle retenu est doublé en 12 langues. Les participants sont crédités.</p></div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <div class="grid g3">
+        <div><b style="color:var(--gold)">Pour vous</b><p class="dim" style="font-size:14px;margin-top:6px">Un rôle, un lien à partager, votre nom au générique si votre voix est retenue.</p></div>
+        <div><b style="color:var(--gold)">Pour le film</b><p class="dim" style="font-size:14px;margin-top:6px">Une communauté qui attend la sortie — et qui la partage.</p></div>
+        <div><b style="color:var(--gold)">Une règle simple</b><p class="dim" style="font-size:14px;margin-top:6px">Le vote public décide, pas le nombre d'amis. Une gorge, une voix, un vote par jour.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="alertes">
+  <div class="wrap">
+    <div class="capture">
+      <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <span class="pill blue">Avant-première</span>
+          <h2 style="margin-top:14px;font-size:clamp(22px,3vw,32px)">Recevez le film avant tout le monde</h2>
+          <p class="dim" style="margin-top:10px;max-width:54ch;font-size:15px">« Trente Secondes » sortira en 12 langues. Les inscrits à la liste reçoivent le lien d'avant-première 48 h avant le public — et l'annonce des castings suivants. Un email par mois, pas plus.</p>
+          <div style="display:flex;gap:14px;margin-top:16px;flex-wrap:wrap;font-size:13px;color:#9aa6bd">
+            <span>🔒 <b style="color:#dfe5f2"><span id="nbInscrits">1 287</span></b> inscrits</span>
+            <span>🎬 4 rôles en jeu</span>
+            <span>🌍 12 langues</span>
+          </div>
+        </div>
+        <div style="flex:1;min-width:280px">
+          <form id="captureForm" onsubmit="return joinList(event)">
+            <input id="capEmail" type="email" required placeholder="votre@email.com" aria-label="Votre email">
+            <button class="btn p" type="submit">M'avertir de la sortie →</button>
+          </form>
+          <p class="dim" style="font-size:12px;margin-top:10px">Désinscription en un clic. Votre email n'est jamais publié ni partagé.</p>
+          <div class="ok" id="capOk">✓ C'est noté. Vous recevrez l'avant-première en priorité.</div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)">
+            <a href="CineLingua.html" style="font-size:13.5px;font-weight:700;color:#ffd8a8">Vous voulez votre propre film ? Découvrir le studio →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:14px"><span class="mark" style="width:26px;height:26px;border-radius:8px;font-size:12px">C</span> CinéLingua Casting</div>
+    <div class="dim">Prototype de démonstration · les statistiques, votes et participants affichés sont fictifs</div>
+    <div class="dim">© 2026 · <a href="CineLingua.html" style="color:#9fb0d0">Le studio</a></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 style="font-size:20px">Envoyer ma voix</h3>
+    <p class="dim" style="font-size:13.5px;margin-top:6px">Pour figurer au générique, deux informations suffisent. Aucune donnée n'est réellement transmise dans cette démo.</p>
+    <div class="field"><label>Prénom (crédité au générique)</label><input id="fName" placeholder="Ex. Nour H."></div>
+    <div class="field"><label>Pays / langue</label>
+      <select id="fLang"></select>
+    </div>
+    <div class="field"><label>Autorisation de diffusion</label>
+      <label style="display:flex;gap:9px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:500;color:#c7cfe0;font-size:13px">
+        <input type="checkbox" id="fAuth" style="margin-top:3px;width:16px;height:16px">
+        <span>J'accepte que ma voix soit diffusée dans le cadre du casting participatif et dans le film s'il est retenu.</span>
+      </label>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button class="btn p" id="sendBtn">Envoyer</button>
+      <button class="btn ghost" onclick="closeModal()">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="shareModal">
+  <div class="box">
+    <h3 style="font-size:20px">Vous êtes candidat !</h3>
+    <p class="dim" style="font-size:13.5px;margin-top:6px">Votre lien personnel : chaque écoute peut devenir un vote. Partagez-le là où vous êtes déjà : c'est le premier jour qui fait la différence.</p>
+    <div class="field"><input id="shareUrl" readonly></div>
+    <div class="share">
+      <a href="#" data-share="wa">WhatsApp</a><a href="#" data-share="x">X / Twitter</a>
+      <a href="#" data-share="fb">Facebook</a><a href="#" data-share="li">LinkedIn</a>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn" id="copyUrl">Copier le lien</button>
+      <button class="btn p" onclick="closeShare()">Terminer</button>
+    </div>
+    <p class="dim" style="font-size:12px;margin-top:12px">Astuce : le lien fonctionne aussi sur TikTok en bio et en story Instagram.</p>
+  </div>
+</div>
+
+<div class="mobar">
+  <a class="btn p" href="#roles">🎙 Participer</a>
+  <a class="btn" href="CineLingua.html">Le studio →</a>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================ DONNÉES (démo) ============================ */
+const ROLES = [
+  { id:'nour', name:'NOUR', age:'28 ans', desc:'Elle part. Elle a une valise et trente secondes pour décider.',
+    img:'assets/lead1.jpg', line:'Trente secondes. C\'est tout ce qu\'il nous donne.', votes:412, voices:186,
+    notes:'Grave et posée. Dites « trente » comme un chiffre qu\'on refuse. Ne criez jamais.' },
+  { id:'sam', name:'SAMI', age:'12 ans', desc:'Il surgit en courant sous la pluie, une boîte en fer contre la poitrine.',
+    img:'assets/lead3.jpg', line:'C\'est ta boîte. Moi, j\'ai pas le droit.', votes:377, voices:241,
+    notes:'Essoufflé et fier. Sa voix doit être plus haute que la situation.' },
+  { id:'idriss', name:'IDRISS', age:'38 ans', desc:'Il se tient au bord de la lumière, sous la pluie. Il n\'ose pas s\'approcher.',
+    img:'assets/lead2.jpg', line:'J\'ai écrit sept fins. Aucune où tu restes.', votes:298, voices:132,
+    notes:'La pause après « sept ». Puis « aucune » plus bas que le reste.' },
+  { id:'yaya', name:'LA GRAND-MÈRE', age:'74 ans', desc:'Elle sait tout et ne dit presque rien. Une seule phrase suffit.',
+    img:'assets/lead4.jpg', line:'Reste. Le reste, on s\'en occupe demain.', votes:254, voices:97,
+    notes:'Lent, chaleureux, un sourire dans la voix. Le silence fait partie de la réplique.' }
+];
+
+const LANGS = [
+  ['fr','🇫🇷 Français', 340],['en','🇬🇧 English', 268],['es','🇪🇸 Español', 174],['ar','🇲🇦 العربية', 152],
+  ['de','🇩🇪 Deutsch', 96],['pt','🇧🇷 Português', 84],['it','🇮🇹 Italiano', 61],['ja','🇯🇵 日本語', 43],
+  ['ru','🇷🇺 Русский', 33],['hi','🇮🇳 हिन्दी', 21],['ko','🇰🇷 한국어', 14],['zh','🇨🇳 中文', 12]
+];
+
+/* ============================ ÉTAT ============================ */
+const S = { role:null, recording:false, takes:[], chosen:null, mediaRec:null, stream:null,
+  audioCtx:null, analyser:null, raf:null, t0:0, timerRaf:null, levels:[], submitted:false, myName:'', myLang:'fr' };
+const MAXSEC = 20;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2600); }
+
+/* ============================ RÔLES ============================ */
+function renderRoles(){
+  $('#castGrid').innerHTML = ROLES.map(r => `
+    <div class="cast ${S.role===r.id?'':''}" data-role="${r.id}" style="${S.role===r.id?'border-color:#ffb020;box-shadow:0 18px 44px rgba(255,140,50,.14)':''}">
+      <img src="${r.img}" alt="${esc(r.name)}">
+      <div><div class="role">${esc(r.name)}</div><h4>${esc(r.age)} · ${esc(r.desc.split('.')[0])}</h4></div>
+      <div class="line">« ${esc(r.line)} »</div>
+      <div class="voices">${r.voices} voix déjà envoyées · ${r.votes} votes</div>
+      <div class="foot">
+        <button class="btn sm p" data-pick="${r.id}">🎙 Enregistrer</button>
+        <button class="btn sm ghost" data-list="${r.id}">Écouter</button>
+      </div>
+    </div>`).join('');
+  document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => pickRole(b.dataset.pick));
+  document.querySelectorAll('[data-list]').forEach(b => b.onclick = () => toast('Démo : les voix des autres participants ne sont pas lues ici.'));
+}
+
+function pickRole(id){
+  S.role = ROLES.find(r => r.id === id);
+  renderRoles(); renderRecorder(); renderLeaderboard();
+  document.getElementById('enregistrer').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderRecorder(){
+  const r = S.role;
+  $('#recTitle').textContent = r ? `${r.name} — ${r.age}` : 'Choisissez un rôle';
+  $('#recSub').textContent = r ? r.notes : 'Le texte à lire s\'affiche ici';
+  $('#recline').innerHTML = r ? `<b>${esc(r.name)}</b> : « ${esc(r.line)} »` : 'Sélectionnez un rôle ci-dessus pour voir votre réplique.';
+  $('#micBtn').disabled = !r;
+  $('#retryBtn').disabled = S.takes.length === 0;
+  $('#submitBtn').disabled = S.takes.length === 0;
+}
+
+/* ============================ ENREGISTREMENT ============================ */
+let audioOK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+if (!audioOK) { $('#micHint').textContent = 'Enregistrement micro indisponible ici — vous pouvez écouter votre réplique par la synthèse vocale.'; $('#micBtn').textContent = '🔊'; }
+
+$('#micBtn').onclick = async () => {
+  if (!S.role) return toast('Choisissez d\'abord un rôle');
+  if (!audioOK) { speakLine(); return; }
+  if (S.recording) { stopRec(); return; }
+  await startRec();
+};
+
+async function startRec(){
+  try {
+    S.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (e) { toast('Micro refusé — vous pouvez écouter la réplique à la place'); return; }
+  S.takes.length >= 3 && S.takes.shift();
+  S.mediaRec = new MediaRecorder(S.stream);
+  S.chunks = []; S.mediaRec.ondataavailable = e => S.chunks.push(e.data);
+  S.mediaRec.onstop = () => finishRec();
+  S.mediaRec.start();
+  S.recording = true; S.t0 = performance.now(); S.levels = [];
+  $('#micBtn').classList.add('on'); $('#micBtn').textContent = '■';
+  $('#micHint').textContent = 'Enregistrement… parlez maintenant. Cliquez pour arrêter.';
+  // niveau audio
+  S.audioCtx = S.audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  const src = S.audioCtx.createMediaStreamSource(S.stream);
+  S.analyser = S.audioCtx.createAnalyser(); S.analyser.fftSize = 512; src.connect(S.analyser);
+  const buf = new Uint8Array(S.analyser.frequencyBinCount);
+  const loop = () => {
+    if (!S.recording) return;
+    S.analyser.getByteTimeDomainData(buf);
+    let sum = 0; for (let i=0;i<buf.length;i++){ const v=(buf[i]-128)/128; sum += v*v; }
+    const rms = Math.sqrt(sum/buf.length);
+    S.levels.push(rms);
+    $('#level').style.width = Math.min(100, rms*320) + '%';
+    S.raf = requestAnimationFrame(loop);
+  };
+  loop();
+  const tick = () => {
+    const el = (performance.now() - S.t0)/1000;
+    $('#timer').textContent = el.toFixed(1) + 's / ' + MAXSEC + 's';
+    if (el >= MAXSEC) { stopRec(); return; }
+    S.timerRaf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function stopRec(){
+  if (!S.recording) return;
+  S.recording = false;
+  cancelAnimationFrame(S.raf); cancelAnimationFrame(S.timerRaf);
+  $('#micBtn').classList.remove('on'); $('#micBtn').textContent = '●';
+  $('#level').style.width = '0%';
+  const dur = (performance.now() - S.t0)/1000;
+  try { S.mediaRec.stop(); } catch(e){}
+  try { S.stream.getTracks().forEach(t => t.stop()); } catch(e){}
+  S.lastDur = dur;
+}
+
+function finishRec(){
+  const blob = new Blob(S.chunks, { type:'audio/webm' });
+  const url = URL.createObjectURL(blob);
+  const take = { url, dur:S.lastDur, levels:S.levels.slice(), size:blob.size };
+  S.takes.push(take); if (S.takes.length > 3) S.takes.shift();
+  renderTakes(); analyseTake(take);
+  $('#micHint').textContent = 'Enregistrement terminé. Réécoutez, recommencez, ou envoyez.';
+}
+
+/* ------------------------ analyse / coaching (local) --------------------- */
+function analyseTake(t){
+  const need = S.role.line.replace(/[«».,…!?]/g,'').split(/\s+/).filter(Boolean).length;
+  const peak = Math.max(...t.levels, 0.0001);
+  const avg = t.levels.reduce((a,b)=>a+b,0)/Math.max(1,t.levels.length);
+  const silence = t.levels.filter(v => v < Math.max(0.012, peak*0.12)).length / Math.max(1,t.levels.length);
+  const wps = need / Math.max(.5, t.dur);
+  const checks = [
+    { ok: t.dur >= Math.max(2.4, need*0.28), good:'Durée adaptée à la réplique', bad:'Trop court : la réplique mérite plus de souffle' },
+    { ok: wps < 5.2, good:'Débit naturel', bad:'Trop rapide : respirez entre les groupes de mots' },
+    { ok: avg > peak*0.16, good:'Niveau de voix confortable', bad:'Voix trop faible : rapprochez-vous du micro' },
+    { ok: silence < 0.55, good:'Peu de silence', bad:'Beaucoup de silence : osez habiter la réplique' },
+    { ok: t.size > 4000, good:'Fichier exploitable', bad:'Enregistrement trop court pour être exploité' }
+  ];
+  const score = Math.round(checks.filter(c=>c.ok).length / checks.length * 100);
+  const v = $('#verdict');
+  v.className = 'verdict show ' + (score >= 60 ? 'ok' : 'no');
+  v.innerHTML = `<div style="display:flex;align-items:center;gap:10px"><b>Retour du coach : ${score}/100</b>
+      <span class="chip ${score>=60?'good':'bad'}">${score>=80?'Excellent':score>=60?'Bonne prise':'À retravailler'}</span></div>
+    <div style="margin-top:6px;font-size:13px;color:#c7cfe0">${t.dur.toFixed(1)} s · ${need} mots · ${(need/t.dur).toFixed(1)} mots/s</div>
+    <div class="chips">${checks.map(c => `<span class="chip ${c.ok?'good':'bad'}">${c.ok?'✓':'→'} ${esc(c.ok?c.good:c.bad)}</span>`).join('')}</div>`;
+  t.score = score;
+}
+
+function renderTakes(){
+  $('#takes').innerHTML = S.takes.map((t,i) => `
+    <div class="take">
+      <span class="dim" style="font:700 11px ui-monospace,monospace">PRISE ${i+1}</span>
+      <audio controls src="${t.url}"></audio>
+      <span class="chip">${t.dur.toFixed(1)}s</span>
+      <button class="btn sm ghost" data-drop="${i}">✕</button>
+    </div>`).join('');
+  document.querySelectorAll('[data-drop]').forEach(b => b.onclick = () => {
+    S.takes.splice(+b.dataset.drop,1); renderTakes(); renderRecorder(); $('#verdict').className='verdict';
+  });
+  $('#retryBtn').disabled = S.takes.length === 0;
+  $('#submitBtn').disabled = S.takes.length === 0;
+}
+
+/* ------------------------ synthèse vocale (démo du rôle) ------------------ */
+function speakLine(){
+  if (!S.role || !('speechSynthesis' in window)) return toast('Synthèse vocale indisponible');
+  const u = new SpeechSynthesisUtterance(S.role.line);
+  const map = { fr:'fr-FR', en:'en-US', es:'es-ES', ar:'ar-SA', de:'de-DE', pt:'pt-BR', it:'it-IT', ja:'ja-JP', ru:'ru-RU', hi:'hi-IN', ko:'ko-KR', zh:'zh-CN' };
+  u.lang = map[S.myLang] || 'fr-FR';
+  u.rate = .95; speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+/* ============================ ENVOI + PARTAGE ============================ */
+$('#submitBtn').onclick = () => {
+  if (!S.role || !S.takes.length) return;
+  if (!$('#fLang').options.length) LANGS.forEach(([c,l]) => $('#fLang').insertAdjacentHTML('beforeend', `<option value="${c}">${l}</option>`));
+  $('#modal').classList.add('on');
+};
+function closeModal(){ $('#modal').classList.remove('on'); }
+$('#sendBtn').onclick = () => {
+  const name = $('#fName').value.trim() || 'Anonyme';
+  if (!$('#fAuth').checked) return toast('Cochez l\'autorisation de diffusion');
+  S.myName = name; S.myLang = $('#fLang').value;
+  S.submitted = true;
+  closeModal();
+  document.querySelector(`[data-role="${S.role.id}"]`)?.classList.add('taken');
+  ROLES.find(r => r.id === S.role.id).voices++;
+  renderRoles(); renderLeaderboard(); updateStatus();
+  openShare();
+};
+function updateStatus(){
+  $('#myStatus').textContent = S.submitted
+    ? `✓ ${S.myName} — ${S.role.name} candidate`
+    : 'Vous n\'avez pas encore enregistré';
+  $('#myStatus').className = 'pill ' + (S.submitted ? '' : 'blue');
+  if (S.submitted) { const f = LANGS.find(l=>l[0]===S.myLang); if (f) f[2]++; renderLangBars(); }
+}
+function openShare(){
+  const base = location.origin === 'null' ? 'https://cinelingua.example/casting' : location.href.split('#')[0];
+  const url = base + '?r=' + S.role.id + '&u=' + encodeURIComponent(slug(S.myName));
+  $('#shareUrl').value = url;
+  $('#shareModal').classList.add('on');
+  const txt = encodeURIComponent(`J'ai enregistré ma voix pour le rôle de ${S.role.name} dans « Trente Secondes ». Écoute et vote : ${url}`);
+  document.querySelectorAll('[data-share]').forEach(a => {
+    const k = a.dataset.share;
+    const u = {
+      wa:'https://wa.me/?text=' + txt,
+      x:'https://twitter.com/intent/tweet?text=' + txt,
+      fb:'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url),
+      li:'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url)
+    }[k];
+    a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  });
+}
+function closeShare(){ $('#shareModal').classList.remove('on'); toast('Bonne chance ! Votre lien est prêt à partager.'); }
+$('#copyUrl').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#shareUrl').value); toast('Lien copié ✓'); }
+  catch(e){ $('#shareUrl').select(); toast('Copiez le lien affiché'); }
+};
+function slug(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'); }
+
+/* ============================ CLASSEMENT ============================ */
+function renderLeaderboard(){
+  const list = [...ROLES].sort((a,b) => b.votes - a.votes);
+  const max = list[0].votes;
+  $('#leaderboard').innerHTML = list.map((r,i) => `
+    <div class="lbrow ${S.role && S.role.id===r.id ? 'me' : ''}">
+      <span class="rank">${i+1}</span>
+      <span>${esc(r.name)} <span class="dim" style="font-size:12px">· ${r.voices} voix</span></span>
+      <span class="votes">${r.votes}</span>
+      <span class="flag">${'▮'.repeat(Math.max(1, Math.round(r.votes/max*6)))}</span>
+    </div>`).join('');
+}
+function renderLangBars(){
+  const max = Math.max(...LANGS.map(l => l[2]));
+  $('#langBars').innerHTML = LANGS.slice(0,6).map(([c,l,v]) => `
+    <div class="bar"><span class="dim">${l.split(' ')[0]}</span>
+      <span class="track"><i style="width:${Math.round(v/max*100)}%"></i></span>
+      <span class="dim" style="text-align:right">${v}</span></div>`).join('');
+}
+
+/* ============================ FLUX "EN DIRECT" ============================ */
+const NAMES = ['Amina','Lucas','Sofia','Karim','Elena','Tom','Yuki','Fatou','Marco','Léa','Ahmed','Inés','Hugo','Nadia','Jonas','Priya'];
+const COUNTRY = ['🇫🇷 France','🇲🇦 Maroc','🇪🇸 Espagne','🇧🇷 Brésil','🇩🇪 Allemagne','🇯🇵 Japon','🇬🇧 UK','🇮🇹 Italie','🇰🇷 Corée','🇸🇳 Sénégal'];
+function pushLive(){
+  const n = NAMES[Math.floor(Math.random()*NAMES.length)];
+  const c = COUNTRY[Math.floor(Math.random()*COUNTRY.length)];
+  const r = ROLES[Math.floor(Math.random()*ROLES.length)];
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;gap:8px;align-items:center';
+  row.innerHTML = `<b style="color:#ffd8a8">${n}</b><span class="dim">${c}</span><span style="flex:1"></span><span class="chip">${r.name}</span>`;
+  const feed = $('#liveFeed');
+  feed.prepend(row);
+  while (feed.children.length > 4) feed.lastChild.remove();
+  // compteurs qui bougent
+  const sv = $('#sVoices'); sv.textContent = (parseInt(sv.textContent.replace(/\s/g,'')) + 1).toLocaleString('fr-FR');
+}
+pushLive(); pushLive(); pushLive();
+setInterval(() => { if (!document.hidden) pushLive(); }, 6500);
+
+/* ============================ CAPTURE EMAIL ============================ */
+function joinList(e){
+  e.preventDefault();
+  const mail = document.getElementById('capEmail').value.trim();
+  if (!mail) return false;
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem('cl.waiting') || '[]'); } catch(err){}
+  if (!list.includes(mail)) { list.push(mail); try { localStorage.setItem('cl.waiting', JSON.stringify(list)); } catch(err){} }
+  document.getElementById('capOk').classList.add('on');
+  const nb = document.getElementById('nbInscrits');
+  nb.textContent = (parseInt(nb.textContent.replace(/\s/g,'')) + 1).toLocaleString('fr-FR');
+  document.getElementById('capEmail').value = '';
+  toast('Inscrit à l\'avant-première ✓');
+  return false;
+}
+
+/* ============================ DIVERS ============================ */
+$('#retryBtn').onclick = () => { $('#verdict').className='verdict'; startRecOrHint(); };
+function startRecOrHint(){ if (audioOK) startRec(); else speakLine(); }
+$('#recline').addEventListener('dblclick', speakLine);
+
+/* compte à rebours */
+(function countdown(){
+  const end = new Date(); end.setDate(end.getDate() + 21);
+  const upd = () => {
+    const d = Math.max(0, Math.ceil((end - new Date())/86400000));
+    $('#sDays').textContent = d;
+  };
+  upd(); setInterval(upd, 60000);
+})();
+
+/* paramètre ?r=role pour les liens partagés */
+(function fromUrl(){
+  const p = new URLSearchParams(location.search);
+  const r = p.get('r');
+  if (r && ROLES.some(x => x.id === r)) {
+    pickRole(r);
+    setTimeout(() => toast('Vous arrivez par un lien de candidature — enregistrez votre propre version !'), 900);
+  }
+})();
+
+// init
+renderRoles(); renderRecorder(); renderLeaderboard(); renderLangBars();
+</script>
+</body>
+</html>
