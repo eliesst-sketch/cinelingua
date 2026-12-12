@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit du jour J — messages, réponses aux commentaires, objections</title>
+<meta name="description" content="Les 50 messages personnels, les réponses types aux commentaires et les réponses aux objections « c'est de l'IA, ce n'est pas du cinéma ».">
+<style>
+:root{--bg:#080a10;--card:#12151f;--card2:#0f121a;--line:#242a3a;--txt:#eef2fa;--dim:#96a1b9;--acc:#ffb020;--acc2:#ff6a3d;--ok:#37d39b;--blue:#6c93ff;--gold:#ffd8a8;--max:1040px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 460px at 14% -10%,rgba(255,176,32,.10),transparent 60%),var(--bg);color:var(--txt);
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.16;letter-spacing:-.022em;font-weight:800}
+h1{font-size:clamp(25px,3.8vw,40px)}h2{font-size:clamp(19px,2.5vw,28px)}h3{font-size:16px}
+p{margin:0}a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.dim{color:var(--dim)}.grad{background:linear-gradient(100deg,#fff 10%,var(--gold) 55%,var(--acc2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font:800 11.5px ui-monospace,monospace;letter-spacing:.12em;color:#5a6680;text-transform:uppercase}
+section{padding:clamp(26px,4vw,44px) 0}
+header{position:sticky;top:0;z-index:40;background:rgba(8,10,16,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:9px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15.5px;letter-spacing:-.03em;white-space:nowrap;flex:none}
+.mark{width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#1a1206;font-weight:900;font-size:13px;flex:none}
+.nav .sp{margin-left:auto}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#171c28;border:1px solid var(--line);color:#c8d1e2}
+.chip.acc{background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.35);color:var(--gold)}
+.chip.ok{background:rgba(55,211,155,.12);border-color:rgba(55,211,155,.35);color:#9be9c9}
+.chip.blue{background:rgba(108,147,255,.12);border-color:rgba(108,147,255,.35);color:#b9caff}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:13px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;transition:.15s}
+.btn:hover{transform:translateY(-1px);border-color:#3a4560}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#20140a;border:0}
+.lede{color:#c8d1e2;max-width:62ch;font-size:15.5px;margin-top:12px}
+h1.hero{margin-top:14px}
+/* carte message */
+.msg{background:linear-gradient(180deg,#141824,#0e1119);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.msg .h{padding:13px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #1c2230}
+.msg .h h4{font-size:14.5px}
+.msg .h .use{margin-left:auto;font-size:11px;color:var(--dim)}
+.msg .b{padding:14px 16px}
+.bubble{background:#0d1420;border:1px solid #1e2a3c;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:14px;color:#e6ecf8;white-space:pre-wrap;line-height:1.6}
+.bubble .tok{color:var(--gold);font-weight:700}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:11.5px;color:#7f8ba3}
+.meta b{color:#a8b4cb}
+.why{background:rgba(108,147,255,.07);border:1px solid rgba(108,147,255,.24);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#c9d5ec;margin-top:10px}
+.why b{color:#b9caff}
+/* tableau réponses */
+.rep{background:var(--card2);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.rep .q{padding:11px 15px;background:#10141d;border-bottom:1px solid #1c2230;font-size:13.5px;font-weight:700;color:#fff;display:flex;gap:9px;align-items:flex-start}
+.rep .q:before{content:"💬";flex:none}
+.rep .a{padding:13px 15px;font-size:13.8px;color:#dbe2f0;white-space:pre-wrap;line-height:1.62}
+.rep .a .tok{color:var(--gold);font-weight:700}
+.rep .foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 15px 13px}
+.rep .foot .note{font-size:11.5px;color:#7f8ba3}
+/* objections */
+.obj{background:linear-gradient(180deg,#151722,#0e1119);border:1px solid #33283a;border-radius:16px;padding:16px;margin-bottom:14px}
+.obj .tit{font-size:15.5px;font-weight:800;color:#ffb59c;display:flex;gap:9px;align-items:flex-start}
+.obj .tit:before{content:"⚡";flex:none}
+.obj .core{font-size:13px;color:#a8b4cb;margin:8px 0 12px;padding-left:2px}
+.obj .ans{background:#0c1018;border:1px solid #1e2634;border-left:2px solid var(--ok);border-radius:10px;padding:12px 14px;font-size:13.8px;color:#e3eaf7;white-space:pre-wrap;line-height:1.62}
+.obj .ans .tok{color:var(--gold);font-weight:700}
+.obj .never{margin-top:10px;font-size:12.5px;color:#ff9f86;background:rgba(255,106,61,.08);border:1px solid rgba(255,106,61,.28);border-radius:9px;padding:9px 12px}
+.obj .never b{color:#fff}
+/* règles */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rule{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:14px}
+.rule h4{font-size:14px;margin-bottom:7px}
+.rule ul{margin:0;padding-left:17px}
+.rule li{font-size:13px;color:#cfd7e6;margin:4px 0}
+.good{color:#9be9c9}.bad{color:#ff9f86}
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.stories{grid-template-columns:minmax(0,1fr)}}
+.st{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:14px}
+.st .n{font:800 11px ui-monospace,monospace;color:var(--acc);letter-spacing:.08em}
+.st h4{font-size:13.5px;margin:6px 0}
+.st .t{background:#0a0d14;border:1px dashed #2b3346;border-radius:9px;padding:9px 11px;font-size:12.5px;color:#dbe2f0;white-space:pre-wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;background:#1c2333;border:1px solid #303a52;padding:11px 18px;border-radius:11px;font-weight:700;font-size:14px;z-index:99;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:26px 0;border-top:1px solid var(--line);color:#6f7a92;font-size:12.5px;margin-top:12px}
+.foot{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
+@media print{header,.btn,footer{display:none}body{background:#fff;color:#000}.msg,.rep,.obj,.rule,.st{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html"><span class="mark">C</span> CinéLingua</a>
+    <span class="chip acc">Kit jour J</span>
+    <div class="sp"></div>
+    <a class="btn" href="emails.html">Emails</a>
+    <a class="btn p" href="casting.html">Le casting</a>
+  </div>
+</header>
+
+<section class="wrap" style="padding-bottom:4px">
+  <div class="eyebrow">Jour J · messages · réponses · objections</div>
+  <h1 class="hero">Ce qu'il faut écrire <span class="grad">le soir du lancement</span></h1>
+  <p class="lede">Le 19 h – 21 h 30 du jour J n'est pas un moment de production : c'est un moment de conversation. Voici les messages prêts à copier, les réponses aux commentaires et les réponses aux objections. Tout est écrit à la main, à la première personne.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+    <span class="chip">5 messages personnels</span>
+    <span class="chip">12 réponses aux commentaires</span>
+    <span class="chip">7 objections de fond</span>
+    <span class="chip">6 stories</span>
+  </div>
+</section>
+
+<!-- ============ 1. LES 50 MESSAGES ============ -->
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow">Avant 19 h — les 50 messages</div>
+  <h2 style="margin:10px 0 6px">Cinquante messages, pas une diffusion</h2>
+  <p class="dim" style="max-width:64ch">Cinquante personnes prévenues individuellement valent mieux que mille personnes prévenues par un message groupé. Un message groupé se voit, et il ne se répond pas. Ci-dessous : cinq modèles selon le lien que vous avez avec la personne.</p>
+
+  <div style="background:rgba(255,176,32,.08);border:1px solid rgba(255,176,32,.3);border-radius:12px;padding:12px 14px;margin:16px 0;font-size:13px;color:#ffd8a8">
+    <b>Règle absolue :</b> une phrase sur vous, une phrase sur le film, une question. Jamais de lien seul, jamais de « coucou, je te partage ». Le lien arrive <b>après</b> que la personne a répondu — ou en deuxième message.
+  </div>
+
+  <div class="msg">
+    <div class="h"><h4>À un ami proche</h4><div class="use">WhatsApp · SMS · sans lien au début</div></div>
+    <div class="b">
+      <div class="bubble" id="m1">Salut <span class="tok">{{prenom}}</span>, je lance un truc ce soir et j'ai besoin d'un avis honnête, pas d'un encouragement.
+C'est un court métrage participatif : 4 rôles, une phrase chacun, les gens enregistrent leur réplique depuis leur téléphone et le public vote.
+J'ai écrit la scène pour toi. Tu me dis ce que tu en penses si je te l'envoie ?</div>
+      <div class="meta"><span>Temps : <b>15 s</b></span><span>Attendu : <b>1 réponse sur 2</b></span></div>
+      <div class="why"><b>Pourquoi ça marche :</b> vous demandez un avis, pas un service. Et « pas d'un encouragement » désarme la politesse automatique.</div>
+      <div style="margin-top:10px"><button class="btn" data-copy="m1">📋 Copier</button></div>
+    </div>
+  </div>
+
+  <div class="msg">
+    <div class="h"><h4>À quelqu'un du milieu (cinéma, théâtre, vidéo)</h4><div class="use">DM Instagram · LinkedIn</div></div>
+    <div class="b">
+      <div class="bubble" id="m2">Bonjour <span class="tok">{{prenom}}</span>, je ne vous vends rien, je cherche un regard.
+Je produis un court métrage dont les rôles sont distribués par le public : quatre répliques, enregistrées au téléphone, votées en ligne. La contrainte m'intéresse plus que le résultat.
+Est-ce que je peux vous envoyer la scène ? Un avis négatif m'aiderait plus qu'un compliment.</div>
+      <div class="meta"><span>Attendu : <b>1 réponse sur 4</b></span><span>Ne pas relancer <b>avant 5 jours</b></span></div>
+      <div class="why"><b>Pourquoi ça marche :</b> les gens du milieu reçoivent surtout des demandes de service. Une demande d'avis, sans lien commercial, se traite.</div>
+      <div style="margin-top:10px"><button class="btn" data-copy="m2">📋 Copier</button></div>
+    </div>
+  </div>
+
+  <div class="msg">
+    <div class="h"><h4>À un ancien contact perdu de vue</h4><div class="use">SMS · court</div></div>
+    <div class="b">
+      <div class="bubble" id="m3">Salut <span class="tok">{{prenom}}</span>, ça fait un moment. Je sors un projet ce soir qui a besoin d'oreilles, littéralement : un film dont les rôles sont doublés par le public.
+Si tu as 20 secondes ce soir, je te préviens quand c'est en ligne. Zéro obligation, et dis-moi si le timing est mauvais.</div>
+      <div class="meta"><span>Longueur : <b>2 SMS</b></span><span>Atout : <b>« dis-moi si le timing est mauvais »</b></span></div>
+      <div class="why"><b>Pourquoi ça marche :</b> on rend le refus facile. Paradoxalement, c'est ce qui fait répondre.</div>
+      <div style="margin-top:10px"><button class="btn" data-copy="m3">📋 Copier</button></div>
+    </div>
+  </div>
+
+  <div class="msg">
+    <div class="h"><h4>Le message de rappel, à 19 h 05 (le seul autorisé)</h4><div class="use">à ceux qui ont répondu « oui »</div></div>
+    <div class="b">
+      <div class="bubble" id="m4">C'est en ligne : <span class="tok">{{lien}}</span>
+Le rôle qui te correspond le mieux est <span class="tok">{{role}}</span> — une phrase, 20 secondes, depuis ton téléphone.
+Si tu essaies, dis-moi : je pourrai te dire ce que j'entends dans ta prise. Et si tu n'essaies pas, dis-le-moi aussi, ça m'aide.</div>
+      <div class="meta"><span>À envoyer : <b>seulement à ceux qui ont répondu</b></span></div>
+      <div class="why"><b>Pourquoi ça marche :</b> vous personnalisez le rôle, et vous proposez un retour personnalisé. C'est ce qui transforme un curieux en candidat.</div>
+      <div style="margin-top:10px"><button class="btn" data-copy="m4">📋 Copier</button></div>
+    </div>
+  </div>
+
+  <div class="msg">
+    <div class="h"><h4>Le message de fin de soirée (21 h 45)</h4><div class="use">à tous ceux qui ont répondu</div></div>
+    <div class="b">
+      <div class="bubble" id="m5">Petit point de fin de soirée : <span class="tok">{{nb_candidatures}}</span> voix envoyées en deux heures, et deux rôles déjà bien disputés.
+Merci à ceux qui ont joué le jeu. Le casting reste ouvert <span class="tok">{{jours}}</span> jours — et je réponds à chaque prise, même brièvement.
+Bonne nuit.</div>
+      <div class="meta"><span>Effet : <b>preuve sociale réelle</b></span><span>Interdit : <b>gonfler le chiffre</b></span></div>
+      <div class="why"><b>Pourquoi ça marche :</b> un chiffre vrai et modeste rassure plus qu'un chiffre impressionnant. Et « je réponds à chaque prise » est une promesse tenable.</div>
+      <div style="margin-top:10px"><button class="btn" data-copy="m5">📋 Copier</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. RÉPONSES COMMENTAIRES ============ -->
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow">19 h – 21 h 30 — les commentaires</div>
+  <h2 style="margin:10px 0 6px">Douze réponses, prêtes à coller</h2>
+  <p class="dim" style="max-width:64ch;margin-bottom:16px">Répondez à <b style="color:#fff">tout</b>, en moins de 10 minutes, avec des phrases différentes. Un emoji seul ne compte pas comme une réponse ; cinquante fois le même texte non plus.</p>
+
+  <div class="rep"><div class="q">« C'est quoi ce film ? »</div>
+    <div class="a" id="r1">Un court métrage de 3 minutes, « Trente Secondes » : un arrêt de bus, une famille, quatre répliques. Les voix sont choisies par le public — c'est ça le casting.</div>
+    <div class="foot"><button class="btn" data-copy="r1">📋 Copier</button><span class="note">Réponse courte : ne racontez pas tout, donnez envie d'écouter.</span></div></div>
+
+  <div class="rep"><div class="q">« Comment je participe ? »</div>
+    <div class="a" id="r2">Tu choisis un rôle, tu enregistres une phrase (20 s max) depuis ton téléphone, dans la langue que tu veux. Je valide la prise sous 24 h et tu reçois ton lien à partager. Lien en bio 👆</div>
+    <div class="foot"><button class="btn" data-copy="r2">📋 Copier</button><span class="note">Toujours finir par un repère concret (« lien en bio »).</span></div></div>
+
+  <div class="rep"><div class="q">« C'est payant ? »</div>
+    <div class="a" id="r3">Non, gratuit. Participer, voter, écouter : tout est libre. Il n'y a rien à acheter pour entrer dans le casting.</div>
+    <div class="foot"><button class="btn" data-copy="r3">📋 Copier</button><span class="note">Réponse en une ligne. Si on vous demande « alors vous gagnez comment ? », voir l'objection « coup marketing ».</span></div></div>
+
+  <div class="rep"><div class="q">« Je sais pas lire / j'ai peur de mal jouer »</div>
+    <div class="a" id="r4">Il n'y a pas de « bien jouer » : une phrase, 4 secondes. La moitié des gens qui ont envoyé une prise n'avaient jamais fait ça. Essaie chez toi, au calme, et réécoute-toi — c'est souvent meilleur qu'on ne croit.</div>
+    <div class="foot"><button class="btn" data-copy="r4">📋 Copier</button><span class="note">Le frein n°1. Toujours rassurer avec un fait, pas avec « vas-y ! »</span></div></div>
+
+  <div class="rep"><div class="q">« J'ai pas de micro »</div>
+    <div class="a" id="r5">Ton téléphone suffit. Trois choses : une pièce avec des rideaux (pas la salle de bain), le micro sur le côté de la bouche, et une seconde de silence avant et après. C'est tout.</div>
+    <div class="foot"><button class="btn" data-copy="r5">📋 Copier</button><span class="note">Renvoie au tuto de 20 s : « la vidéo d'hier montre exactement ça ».</span></div></div>
+
+  <div class="rep"><div class="q">« C'est en quelle langue ? »</div>
+    <div class="a" id="r6">La tienne. Le film sortira en 12 langues, et la réplique est déjà écrite en français, anglais, espagnol, allemand et arabe. Si tu veux une autre langue, enregistre-la dans la tienne : je m'occupe de la suite.</div>
+    <div class="foot"><button class="btn" data-copy="r6">📋 Copier</button><span class="note">Argument fort : ça donne envie à un public international.</span></div></div>
+
+  <div class="rep"><div class="q">« J'ai écouté, c'est bizarre l'IA » <span class="chip ok">honnête</span></div>
+    <div class="a" id="r7">C'est vrai, et c'est une limite que j'assume : sur une voix, l'IA est encore inégale. C'est justement pour ça que le rôle est confié à une vraie personne et pas à une synthèse. Ce que fait la machine, c'est le doublage et les sous-titres — pas le jeu.</div>
+    <div class="foot"><button class="btn" data-copy="r7">📋 Copier</button><span class="note">Ne jamais nier une faiblesse réelle. La reconnaître donne de la crédibilité sur tout le reste.</span></div></div>
+
+  <div class="rep"><div class="q">« Ça se voit que c'est faux »</div>
+    <div class="a" id="r8">Sur les images, oui, parfois. On ne prétend pas faire du 35 mm : c'est un film à petit budget, et le cadre est assumé. Si une image te paraît fausse, dis-moi laquelle : je la referai.</div>
+    <div class="foot"><button class="btn" data-copy="r8">📋 Copier</button><span class="note">« Dis-moi laquelle : je la referai » coupe presque toujours la critique.</span></div></div>
+
+  <div class="rep"><div class="q">« Je vote où ? »</div>
+    <div class="a" id="r9">Sur la page du casting, lien en bio. Un vote par jour et par appareil — pas plus, c'est ce qui rend le classement honnête.</div>
+    <div class="foot"><button class="btn" data-copy="r9">📋 Copier</button><span class="note">Annoncer la règle AVANT qu'on vous demande si c'est truqué.</span></div></div>
+
+  <div class="rep"><div class="q">« Vous payez les candidats ? »</div>
+    <div class="a" id="r10">Non. Les rôles sont doublés par des bénévoles qui y trouvent autre chose : être au générique, avoir un enregistrement à montrer, participer à un film. Tous les crédits sont publics, et chacun peut retirer sa voix quand il veut.</div>
+    <div class="foot"><button class="btn" data-copy="r10">📋 Copier</button><span class="note">Assumer le bénévolat, mais toujours dire ce qu'on donne en retour.</span></div></div>
+
+  <div class="rep"><div class="q">Un commentaire méchant, sans argument</div>
+    <div class="a" id="r11">Message reçu. Si tu me dis ce qui ne va pas précisément, je le corrige. Sinon, merci d'être passé.</div>
+    <div class="foot"><button class="btn" data-copy="r11">📋 Copier</button><span class="note">Une réponse, jamais deux. Ne supprimez pas, ne bloquez pas : le calme en public inspire confiance.</span></div></div>
+
+  <div class="rep"><div class="q">Un compliment (le plus important, et le plus négligé)</div>
+    <div class="a" id="r12">Merci beaucoup. Si tu veux tenter une prise, le rôle de <span class="tok">{{role}}</span> est encore libre — et tu as le temps, ça ferme dans <span class="tok">{{jours}}</span> jours.</div>
+    <div class="foot"><button class="btn" data-copy="r12">📋 Copier</button><span class="note">Un compliment est une porte ouverte : répondez-y avec une invitation, jamais avec un simple « merci ».</span></div></div>
+</section>
+
+<!-- ============ 3. OBJECTIONS ============ -->
+<section style="background:#0b0d14;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">Les objections de fond</div>
+    <h2 style="margin:10px 0 6px">« C'est de l'IA, ce n'est pas du cinéma »</h2>
+    <p class="dim" style="max-width:64ch;margin-bottom:18px">Sept objections qu'on vous fera, avec une réponse argumentée. Elles sont plus utiles en message privé qu'en public — en public, une réponse courte suffit.</p>
+
+    <div class="obj">
+      <div class="tit">« L'IA, ce n'est pas du cinéma »</div>
+      <div class="core">Le fond : l'outil ne fait pas l'œuvre, et l'IA n'a pas d'intention. Objection légitime.</div>
+      <div class="ans" id="o1">Vous avez raison sur un point : une machine n'a pas d'intention. C'est pour ça que la scène est écrite à la main, que les rôles sont confiés à des personnes et que le montage est un choix, pas un tirage au sort.
+Ce que l'IA fait ici, c'est ce qu'un logiciel de sous-titrage fait depuis vingt ans : un travail technique, fastidieux, que personne ne revendique. Le cinéma, c'est la décision de couper à cet endroit-là. Cette décision reste humaine.</div>
+      <div style="margin-top:10px"><button class="btn" data-copy="o1">📋 Copier la réponse</button></div>
+      <div class="never"><b>À ne jamais dire :</b> « l'IA remplace les comédiens ». C'est faux, et c'est le procès qu'on vous fera.</div>
+    </div>
+
+    <div class="obj">
+      <div class="tit">« Ça vole le travail des comédiens et des techniciens »</div>
+      <div class="core">L'objection la plus sérieuse, et celle qui mérite la réponse la plus précise.</div>
+      <div class="ans" id="o2">C'est une vraie inquiétude, et je ne vais pas la balayer. Deux choses, concrètement.
+Un : ce film n'aurait pas existé autrement. Pas de budget, pas d'équipe, pas de producteur. Ce n'est pas un film qui remplace un film, c'est un film qui n'entrait dans aucune case.
+Deux : le doublage, c'est le poste qu'on automatise le plus vite. Si vous êtes comédien, la question n'est pas « est-ce que l'IA arrive », c'est « qu'est-ce que je fais de plus qu'elle ». La réponse est : le jeu, la présence, le risque. Ça ne s'automatise pas.</div>
+      <div style="margin-top:10px"><button class="btn" data-copy="o2">📋 Copier la réponse</button></div>
+      <div class="never"><b>À ne jamais dire :</b> « de toute façon, les comédiens coûtent trop cher ». C'est la phrase qui vous coûtera votre réputation.</div>
+    </div>
+
+    <div class="obj">
+      <div class="tit">« C'est un coup marketing déguisé en film »</div>
+      <div class="core">Derrière, il y a un vrai soupçon : « vous faites ça pour vendre un logiciel ».</div>
+      <div class="ans" id="o3">Oui, il y a un logiciel derrière, et je ne le cache pas : c'est le studio qui permet de doubler le film en 12 langues. Mais le film sortira, gratuitement, que vous utilisiez le logiciel ou non.
+Le casting n'est pas une campagne : c'est la façon dont ce film a été fabriqué. Si le résultat est mauvais, le logiciel ne le sauvera pas — et c'est moi que ça engagera.</div>
+      <div style="margin-top:10px"><button class="btn" data-copy="o3">📋 Copier la réponse</button></div>
+      <div class="never"><b>À ne jamais dire :</b> « ce n'est pas commercial ». C'est commercial. Assumez-le, c'est plus crédible.</div>
+    </div>
+
+    <div class="obj">
+      <div class="tit">« Et le droit à l'image ? Les voix, elles finissent où ? »</div>
+      <div class="core">Question de quelqu'un qui a raison de la poser.</div>
+      <div class="ans" id="o4">Chaque participant coche une autorisation explicite, et peut retirer sa voix à tout moment, sur simple demande — je dépublie sous 24 h. Pour les mineurs, il faut l'accord écrit du représentant légal, sans exception.
+Les enregistrements ne servent qu'au film et au casting : ils ne sont ni revendus, ni utilisés pour entraîner un modèle.</div>
+      <div style="margin-top:10px"><button class="btn" data-copy="o4">📋 Copier la réponse</button></div>
+      <div class="never"><b>À ne jamais dire :</b> « c'est dans les CGU ». Personne ne les lit, et vous passeriez pour quelqu'un de flou.</div>
+    </div>
+
+    <div class="obj">
+      <div class="tit">« Le film ne sortira jamais »</div>
+      <div class="core">La méfiance la plus répandue, et la plus facile à lever : donnez une date.</div>
+      <div class="ans" id="o5">Date fixée : <span class="tok">{{date_sortie}}</span>. Si le film n'est pas en ligne ce jour-là, vous aurez raison de ne plus jamais me croire — et je l'aurai mérité.
+En attendant, chaque étape est publique : les prises sont écoutables, le classement est visible, et les voix retenues sont annoncées le <span class="tok">{{date_resultat}}</span>.</div>
+      <div style="margin-top:10px"><button class="btn" data-copy="o5">📋 Copier la réponse</button></div>
+      <div class="never"><b>À ne jamais dire :</b> « bientôt ». Une date, ou rien.</div>
+    </div>
+
+    <div class="obj">
+      <div class="tit">« Le vote, c'est truqué »</div>
+      <div class="core">À traiter avant qu'on vous le reproche, pas après.</div>
+      <div class="ans" id="o6">Un vote par appareil et par jour, plafonné à 10 votes quotidiens : c'est technique, pas déclaratif. Et surtout : le vote pèse, mais il ne décide pas seul. La justesse de la prise compte autant. C'est écrit noir sur blanc dans les emails envoyés aux candidats, avant les résultats.</div>
+      <div style="margin-top:10px"><button class="btn" data-copy="o6">📋 Copier la réponse</button></div>
+      <div class="never"><b>À ne jamais dire :</b> « le public décide à 100 % ». Si vous devez ensuite écarter un candidat, tout s'écroule.</div>
+    </div>
+
+    <div class="obj">
+      <div class="tit">« Trois minutes ? C'est un teaser, pas un film »</div>
+      <div class="core">Objection de cinéphile : elle est juste, et elle se retourne facilement.</div>
+      <div class="ans" id="o7">Exact, c'est un court, pas un long. Le format est un choix : quatre répliques, une unité de lieu, une unité de temps — c'est la contrainte qui rend le casting possible.
+Si le résultat tient, la suite est un moyen métrage, avec un budget, une équipe, et des comédiens payés. Ce film est la preuve qu'on peut le faire, pas la fin du chemin.</div>
+      <div style="margin-top:10px"><button class="btn" data-copy="o7">📋 Copier la réponse</button></div>
+      <div class="never"><b>À ne jamais dire :</b> « c'est un long métrage en préparation ». Ne promettez pas ce qui n'existe pas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. STORIES ============ -->
+<section class="wrap">
+  <div class="eyebrow">Pendant la soirée — les stories</div>
+  <h2 style="margin:10px 0 14px">Six stories, une par moment</h2>
+  <div class="stories">
+    <div class="st"><div class="n">STORY 1 · 18 h 50</div><h4>L'annonce</h4>
+      <div class="t" id="s1">Ce soir, 19 h.
+Le casting ouvre.
+4 rôles. 1 phrase.
+20 secondes.</div>
+      <div style="margin-top:9px"><button class="btn" data-copy="s1">📋 Copier</button></div></div>
+
+    <div class="st"><div class="n">STORY 2 · 19 h 05</div><h4>Le lien</h4>
+      <div class="t" id="s2">C'est ouvert 👇
+« Trente secondes. C'est tout ce qu'il nous donne. »
+Tu peux être la voix qui dit ça.
+[lien en story]</div>
+      <div style="margin-top:9px"><button class="btn" data-copy="s2">📋 Copier</button></div></div>
+
+    <div class="st"><div class="n">STORY 3 · 19 h 40</div><h4>La première prise</h4>
+      <div class="t" id="s3">Première voix reçue.
+Je ne savais pas que ça me ferait cet effet.
+Écoute (son ON) 🔊</div>
+      <div style="margin-top:9px"><button class="btn" data-copy="s3">📋 Copier</button></div></div>
+
+    <div class="st"><div class="n">STORY 4 · 20 h 20</div><h4>Le rôle libre</h4>
+      <div class="t" id="s4">Le rôle de YAYA est encore libre.
+Une phrase, lente, presque un sourire :
+« Reste. Le reste, on s'occupe de demain. »</div>
+      <div style="margin-top:9px"><button class="btn" data-copy="s4">📋 Copier</button></div></div>
+
+    <div class="st"><div class="n">STORY 5 · 21 h 15</div><h4>Le chiffre réel</h4>
+      <div class="t" id="s5">37 voix en 2 h 15.
+Merci. Vraiment.
+(Le casting est ouvert 21 jours.)</div>
+      <div style="margin-top:9px"><button class="btn" data-copy="s5">📋 Copier</button></div></div>
+
+    <div class="st"><div class="n">STORY 6 · 21 h 45</div><h4>La clôture douce</h4>
+      <div class="t" id="s6">Je réponds à toutes les prises demain matin.
+Si vous hésitez encore : enregistrez une fois pour vous, sans envoyer.
+C'est déjà un bon début.</div>
+      <div style="margin-top:9px"><button class="btn" data-copy="s6">📋 Copier</button></div></div>
+  </div>
+</section>
+
+<!-- ============ 5. RÈGLES ============ -->
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow">Le cadre</div>
+  <h2 style="margin:10px 0 14px">Cinq règles de conversation</h2>
+  <div class="rules">
+    <div class="rule"><h4>⏱ Temps de réponse</h4><ul>
+      <li>Moins de <b>10 minutes</b> pendant les 2 h 30 du lancement</li>
+      <li>Réponse à <b>100 %</b> des commentaires, pas 80 %</li>
+      <li>Les DM le lendemain matin, jamais le soir même</li>
+      <li>Si vous êtes débordé : « je te réponds en détail demain » — et faites-le</li>
+    </ul></div>
+    <div class="rule"><h4>🎯 Une réponse = une action</h4><ul>
+      <li>Un compliment → une invitation à participer</li>
+      <li>Une question → un lien + un repère concret</li>
+      <li>Un doute → un fait vérifiable, pas une promesse</li>
+      <li>Une critique juste → merci, et ce que vous allez corriger</li>
+    </ul></div>
+    <div class="rule"><h4>🛡 Désescalade</h4><ul>
+      <li><b>Une</b> réponse aux messages agressifs, jamais deux</li>
+      <li>Pas d'ironie, pas de citation méprisante en capture</li>
+      <li>Ne bloquez pas pendant le lancement : ça se voit</li>
+      <li>« Si tu veux, on en parle en privé » ferme 90 % des conflits</li>
+    </ul></div>
+    <div class="rule"><h4>🚫 À ne jamais faire</h4><ul>
+      <li><span class="bad">Inventer un chiffre</span> (candidatures, votes, inscrits)</li>
+      <li><span class="bad">Copier-coller le même commentaire</span> 50 fois</li>
+      <li><span class="bad">Promettre un rôle</span> à quelqu'un en privé</li>
+      <li><span class="bad">Supprimer une critique</span> argumentée</li>
+      <li><span class="bad">Répondre fatigué</span> : fermez l'application, reprenez demain</li>
+    </ul></div>
+    <div class="rule"><h4>📈 Ce que vous notez pendant la soirée</h4><ul>
+      <li>Les <b>10 questions</b> qui reviennent le plus (ce sont vos futures pages FAQ)</li>
+      <li>Les <b>objections exactes</b>, avec les mots des gens</li>
+      <li>Les <b>commentaires qui font rire</b> : ce sont les meilleurs hooks pour la vidéo 2</li>
+      <li>Le nombre de candidatures par heure (pour savoir quand relancer)</li>
+    </ul></div>
+    <div class="rule"><h4>🫶 Ce que vous gardez pour la fin</h4><ul>
+      <li>Un message de remerciement <b>personnel</b> à chaque candidat du soir</li>
+      <li>Un mot à ceux qui ont partagé sans participer</li>
+      <li>Une note à vous-même : ce qui vous a surpris</li>
+      <li>Le lancement est un exercice d'écoute, pas de performance</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="foot">
+    <span class="logo" style="font-size:13px"><span class="mark" style="width:24px;height:24px;border-radius:7px;font-size:11px">C</span> CinéLingua</span>
+    <span class="dim">Kit du jour J · 5 messages · 12 réponses · 7 objections · 6 stories · textes originaux</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script>
+const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2000); };
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.onclick = async () => {
+    const el = document.getElementById(btn.dataset.copy);
+    if (!el) return;
+    const txt = el.innerText.replace(/\u00a0/g, ' ').trim();
+    try { await navigator.clipboard.writeText(txt); toast('Copié ✓'); }
+    catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Sélectionné — Ctrl/Cmd+C'); }
+  };
+});
+</script>
+</body>
+</html>

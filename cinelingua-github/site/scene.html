@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>« Trente Secondes » — la scène, les rôles, le guide d'enregistrement</title>
+<meta name="description" content="La scène du court métrage « Trente Secondes » : 4 rôles, une réplique chacun, un guide d'enregistrement et les répliques en 5 langues.">
+<style>
+:root{--bg:#080a10;--card:#12151f;--line:#242a3a;--txt:#eef2fa;--dim:#96a1b9;--acc:#ffb020;--acc2:#ff6a3d;--ok:#37d39b;--gold:#ffd8a8;--paper:#f5f1e6;--ink:#1a1a1a;--max:1120px}
+*{box-sizing:border-box}
+body>header,body>section,body>footer,body>div{position:relative}
+body{margin:0;background:radial-gradient(1000px 500px at 15% -10%,rgba(255,176,32,.10),transparent 60%),var(--bg);color:var(--txt);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(28px,4.2vw,46px)}h2{font-size:clamp(22px,2.8vw,32px)}h3{font-size:17px}
+p{margin:0}a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.dim{color:var(--dim)}.grad{background:linear-gradient(100deg,#fff 10%,var(--gold) 55%,var(--acc2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{padding:clamp(34px,5vw,60px) 0}
+.eyebrow{font:800 11.5px ui-monospace,monospace;letter-spacing:.12em;color:#5a6680;text-transform:uppercase}
+header{position:sticky;top:0;z-index:40;background:rgba(8,10,16,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.03em}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#1a1206;font-weight:900;font-size:14px}
+.nav .sp{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:700;font-size:14px;padding:10px 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;text-decoration:none;transition:.16s}
+.btn:hover{transform:translateY(-1px);border-color:#3a4560}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#20140a;border:0}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:9px}
+/* ---------- cover ---------- */
+.cover{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,48px);align-items:center;padding-top:clamp(26px,4vw,44px)}
+@media(max-width:900px){.cover{grid-template-columns:minmax(0,1fr)}}
+.title-big{font-size:clamp(38px,7vw,80px);line-height:.92;letter-spacing:-.04em;font-weight:900}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:#171c28;border:1px solid var(--line);color:#c8d1e2}
+.chip.acc{background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.35);color:var(--gold)}
+.logline{margin-top:20px;font-size:clamp(15px,1.6vw,18px);color:#c8d1e2;max-width:48ch}
+.logline b{color:#fff}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frames img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+/* ---------- script paper ---------- */
+.paper{background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(20px,4vw,56px) clamp(18px,5vw,64px);box-shadow:0 30px 70px rgba(0,0,0,.5);font-family:"Courier New",Courier,ui-monospace,monospace;font-size:15px;line-height:1.55}
+.paper .slide{max-width:62ch;margin:0 auto}
+.paper h4{font-family:inherit;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:0}
+.paper .scene-h{font-weight:700;margin:0 0 16px;text-transform:uppercase;letter-spacing:.03em}
+.paper p{margin:0 0 12px}
+.paper .action{margin-bottom:14px}
+.paper .char{text-transform:uppercase;margin:22px 0 2px;font-weight:700;letter-spacing:.06em}
+.paper .paren{margin:0 0 2px;padding-left:2ch;font-size:14px;color:#444}
+.paper .dial{margin:0 0 14px;padding-left:4ch;max-width:52ch}
+.paper .trans{margin:20px 0 14px;text-align:right;text-transform:uppercase;font-weight:700;letter-spacing:.06em}
+.paper .footer-line{text-align:center;margin-top:26px;font-weight:700;letter-spacing:.2em}
+.paper hr{border:0;border-top:1px dashed #c9c2b0;margin:28px 0}
+.paper .num{float:right;font-size:13px;color:#7b7466}
+/* ---------- roles ---------- */
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.roles{grid-template-columns:minmax(0,1fr)}}
+.role{background:linear-gradient(180deg,#141824,#0f121b);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:112px 1fr;gap:16px}
+@media(max-width:520px){.role{grid-template-columns:minmax(0,1fr)}}
+.role img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:13px}
+.role .nm{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.role .sub{font-size:12px;color:var(--acc);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.role .line{margin:10px 0;padding:10px 12px;background:#0c1018;border:1px solid #1e2634;border-left:2px solid var(--acc);border-radius:8px;font-style:italic;font-size:14px;color:#e6ecf8}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;font-size:12.5px;margin-top:10px}
+.specs div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #263042;padding-bottom:4px;min-width:0}
+.specs span:first-child{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.specs span:last-child{color:#e6ecf8;font-weight:600;text-align:right;white-space:nowrap}
+.note{margin-top:10px;font-size:13px;color:#c2cadb}
+.note b{color:var(--gold)}
+.err{margin-top:6px;font-size:12.5px;color:#ff9f86}
+/* ---------- guide ---------- */
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.guide{grid-template-columns:minmax(0,1fr)}}
+.gi{background:#12151f;border:1px solid var(--line);border-radius:13px;padding:14px 16px;display:flex;gap:12px}
+.gi .n{font:800 12px ui-monospace,monospace;color:var(--acc);flex:none;padding-top:2px}
+.gi b{display:block;font-size:14px;margin-bottom:3px}
+.gi p{font-size:13px;color:var(--dim)}
+/* ---------- langues ---------- */
+.ltable{width:100%;border-collapse:collapse;font-size:13.5px;overflow:hidden;border-radius:12px}
+.ltable th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);padding:10px;background:#0f1219;border-bottom:1px solid var(--line)}
+.ltable td{padding:10px;border-bottom:1px solid #1c2130;vertical-align:top;color:#dbe2f0}
+.ltable tr:hover td{background:#141925}
+.ltable .who{font-weight:800;color:var(--gold);white-space:nowrap}
+.ltable .rtl{direction:rtl;text-align:right}
+.warn{background:rgba(255,106,61,.09);border:1px solid rgba(255,106,61,.35);border-radius:14px;padding:16px 18px;font-size:14px;color:#ffd3c6}
+.warn b{color:#fff}
+footer{padding:34px 0;border-top:1px solid var(--line);color:#6f7a92;font-size:13px;margin-top:20px}
+.foot{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+@media print{header,.btn,footer{display:none}body{background:#fff;color:#000}.paper{box-shadow:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html"><span class="mark">C</span> CinéLingua</a>
+    <span class="chip acc">Dossier de production</span>
+    <div class="sp"></div>
+    <a class="btn sm" href="casting.html">🎙 Participer au casting</a>
+    <a class="btn sm p" href="index.html">Le studio →</a>
+  </div>
+</header>
+
+<!-- ============ COUVERTURE ============ -->
+<section class="cover wrap">
+  <div>
+    <div class="eyebrow">Court métrage · drame · 3 minutes</div>
+    <h1 class="title-big" style="margin-top:12px">Trente<br><span class="grad">Secondes</span></h1>
+    <div class="meta">
+      <span class="chip">4 rôles</span><span class="chip">1 réplique par rôle</span>
+      <span class="chip">12 langues</span><span class="chip acc">Casting ouvert</span>
+    </div>
+    <p class="logline"><b>L'arrêt de bus ne dure que trente secondes.</b> Une famille a exactement ce temps-là pour décider qui monte. Quatre personnes, quatre répliques, et une boîte en fer que personne n'ose ouvrir.</p>
+    <p class="dim" style="margin-top:16px;font-size:14px;max-width:52ch">Chaque rôle n'a qu'une phrase à dire. C'est volontaire : n'importe qui peut enregistrer sa version depuis son téléphone, en trois secondes de parole et une seconde de silence.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+      <a class="btn p" href="casting.html">Choisir mon rôle →</a>
+      <a class="btn" href="#guide">Comment enregistrer</a>
+    </div>
+  </div>
+  <div class="frames">
+    <img src="assets/lead1.jpg" alt="Nour, 28 ans">
+    <img src="assets/lead3.jpg" alt="Sami, 12 ans">
+    <img src="assets/lead2.jpg" alt="Idriss, 38 ans">
+    <img src="assets/lead4.jpg" alt="Yaya, 74 ans">
+  </div>
+</section>
+
+<!-- ============ LA SCÈNE ============ -->
+<section id="scene">
+  <div class="wrap">
+    <div style="display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px">
+      <div>
+        <div class="eyebrow">La scène</div>
+        <h2 style="margin-top:10px">Une page. Quatre phrases.</h2>
+      </div>
+      <span class="chip">Version de tournage · v1</span>
+    </div>
+
+    <div class="paper">
+      <div class="slide">
+        <p style="text-align:center;font-weight:700;letter-spacing:.18em;margin-bottom:22px">TRENTE SECONDES</p>
+        <p class="scene-h">EXT. ARRÊT DE BUS — BANLIEUE — NUIT DE PLUIE <span class="num">1.</span></p>
+
+        <p class="action">Une route départementale. Un abribus éclairé au sodium. De l'autre côté, des champs noirs.</p>
+
+        <p class="action">NOUR, 28 ans, attend avec une valise. Elle a rentré ses cheveux derrière les oreilles, comme avant un examen.</p>
+
+        <p class="action">YAYA, 74 ans, est assise sous l'abribus, un chariot de courses à côté d'elle, un sac en plastique sur les genoux. Elle ne regarde pas la route. Elle regarde Nour.</p>
+
+        <p class="action">SAMI, 12 ans, surgit en courant. Trempé. Il serre une boîte en fer contre sa poitrine.</p>
+
+        <p class="action">IDRISS, 38 ans, se tient au bord de la lumière, sous la pluie, sans parapluie. Il ne s'approche pas. Il attend d'être invité.</p>
+
+        <p class="action">Les phares balaient les champs. Le bus arrive, s'arrête. Les portes s'ouvrent. Le chauffeur regarde sa montre.</p>
+
+        <p class="char">SAMI</p>
+        <p class="paren">(tendant la boîte)</p>
+        <p class="dial">C'est ta boîte. Moi, j'ai pas le droit.</p>
+
+        <p class="char">NOUR</p>
+        <p class="paren">(elle ne la prend pas)</p>
+        <p class="dial">Trente secondes. C'est tout ce qu'il nous donne.</p>
+
+        <p class="action">Le chauffeur klaxonne doucement. Une fois.</p>
+
+        <p class="char">IDRISS</p>
+        <p class="paren">(sans bouger)</p>
+        <p class="dial">J'ai écrit sept fins. Aucune où tu restes.</p>
+
+        <p class="action">La pluie. Le moteur. Nour regarde la boîte. La boîte tremble dans les mains de Sami.</p>
+
+        <p class="char">YAYA</p>
+        <p class="paren">(très calme)</p>
+        <p class="dial">Reste. Le reste, on s'occupe de demain.</p>
+
+        <p class="action">Les portes se ferment. Le bus repart.</p>
+
+        <p class="action">Nour est toujours sur le trottoir. Elle prend la boîte.</p>
+
+        <p class="trans">Noir.</p>
+
+        <p class="action">Sur le dernier plan, la boîte est ouverte. Une clé. Une photo. Une pièce de deux euros.</p>
+
+        <p class="footer-line">FIN</p>
+      </div>
+    </div>
+    <p class="dim" style="font-size:12.5px;margin-top:12px">Texte original. Les quatre répliques font 8 à 9 mots : entre 3 et 4 secondes à l'oral, ce qui permet un enregistrement propre au téléphone et un montage sans raccourci.</p>
+  </div>
+</section>
+
+<!-- ============ RÔLES ============ -->
+<section id="roles" style="background:#0b0d14;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">Les rôles</div>
+    <h2 style="margin-top:10px;margin-bottom:8px">Ce que chaque réplique demande</h2>
+    <p class="dim" style="margin-bottom:22px;max-width:60ch">La difficulté n'est pas de « jouer ». C'est de dire une phrase courte avec quelque chose dessous.</p>
+
+    <div class="roles">
+      <div class="role">
+        <img src="assets/lead3.jpg" alt="Sami">
+        <div>
+          <div class="nm">SAMI</div>
+          <div class="sub">12 ans · le frère</div>
+          <div class="line">« C'est ta boîte. Moi, j'ai pas le droit. »</div>
+          <div class="specs">
+            <div><span>Voix cherchée</span><span>claire, essoufflée</span></div>
+            <div><span>Difficulté</span><span>2 / 5</span></div>
+            <div><span>Durée idéale</span><span>3,5 s</span></div>
+            <div><span>Accent</span><span>libre</span></div>
+          </div>
+          <p class="note"><b>Ce qui fait une bonne prise :</b> l'essoufflement dû à la course, et la fierté de faire bien. Il tend un objet important : sa voix doit être plus haute que la situation.</p>
+          <p class="err">Piège : jouer la tristesse. Sami ne sait pas encore ce qu'il perd.</p>
+        </div>
+      </div>
+
+      <div class="role">
+        <img src="assets/lead1.jpg" alt="Nour">
+        <div>
+          <div class="nm">NOUR</div>
+          <div class="sub">28 ans · celle qui part</div>
+          <div class="line">« Trente secondes. C'est tout ce qu'il nous donne. »</div>
+          <div class="specs">
+            <div><span>Voix cherchée</span><span>grave, posée</span></div>
+            <div><span>Difficulté</span><span>3 / 5</span></div>
+            <div><span>Durée idéale</span><span>3,2 s</span></div>
+            <div><span>Accent</span><span>libre</span></div>
+          </div>
+          <p class="note"><b>Ce qui fait une bonne prise :</b> dire « trente » comme un chiffre qu'on refuse, et « donne » avec un dégoût très léger. La colère ne monte jamais.</p>
+          <p class="err">Piège : crier. Si vous criez, il n'y a plus rien à entendre.</p>
+        </div>
+      </div>
+
+      <div class="role">
+        <img src="assets/lead2.jpg" alt="Idriss">
+        <div>
+          <div class="nm">IDRISS</div>
+          <div class="sub">38 ans · celui qui revient</div>
+          <div class="line">« J'ai écrit sept fins. Aucune où tu restes. »</div>
+          <div class="specs">
+            <div><span>Voix cherchée</span><span>douce, fatiguée</span></div>
+            <div><span>Difficulté</span><span>4 / 5</span></div>
+            <div><span>Durée idéale</span><span>3,6 s</span></div>
+            <div><span>Accent</span><span>libre</span></div>
+          </div>
+          <p class="note"><b>Ce qui fait une bonne prise :</b> la pause après « sept ». C'est là que tout se joue. On doit entendre quelqu'un qui n'ose pas bouger.</p>
+          <p class="err">Piège : appuyer sur « aucune ». Ce mot doit être dit plus bas que le reste.</p>
+        </div>
+      </div>
+
+      <div class="role">
+        <img src="assets/lead4.jpg" alt="Yaya">
+        <div>
+          <div class="nm">YAYA</div>
+          <div class="sub">74 ans · celle qui sait</div>
+          <div class="line">« Reste. Le reste, on s'occupe de demain. »</div>
+          <div class="specs">
+            <div><span>Voix cherchée</span><span>lente, chaude</span></div>
+            <div><span>Difficulté</span><span>3 / 5</span></div>
+            <div><span>Durée idéale</span><span>4,0 s</span></div>
+            <div><span>Accent</span><span>libre</span></div>
+          </div>
+          <p class="note"><b>Ce qui fait une bonne prise :</b> un sourire dans la voix, et deux secondes de silence après. Elle ne demande rien, elle affirme.</p>
+          <p class="err">Piège : faire « vieux ». La sagesse n'est pas une voix chevrotante, c'est une voix basse et sûre.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIDE ============ -->
+<section id="guide">
+  <div class="wrap">
+    <div class="eyebrow">Guide d'enregistrement</div>
+    <h2 style="margin-top:10px;margin-bottom:8px">Dix règles, trois minutes</h2>
+    <p class="dim" style="margin-bottom:22px;max-width:62ch">Avec un téléphone, une pièce calme et ces dix règles, vous obtenez une prise qui passe au montage. C'est tout.</p>
+
+    <div class="guide">
+      <div class="gi"><span class="n">01</span><div><b>Le micro, à 15 cm, de côté</b><p>Pas en face de la bouche : sur le côté de la joue. Ça supprime les « p » et les souffles.</p></div></div>
+      <div class="gi"><span class="n">02</span><div><b>Une petite pièce, avec des tissus</b><p>Une chambre avec un lit et des rideaux. Jamais la salle de bain : la réverbération rend le doublage impossible.</p></div></div>
+      <div class="gi"><span class="n">03</span><div><b>Une seconde de silence avant, une après</b><p>C'est ce qui permet de monter proprement. Sans ça, la prise est perdue.</p></div></div>
+      <div class="gi"><span class="n">04</span><div><b>Aucun fond sonore</b><p>Pas de musique, pas de ventilateur, pas de frigo. Coupez tout, même le chauffage.</p></div></div>
+      <div class="gi"><span class="n">05</span><div><b>Trois prises, trois émotions</b><p>Trois fois la même chose ne sert à rien. Essayez : douce, puis amère, puis presque souriante.</p></div></div>
+      <div class="gi"><span class="n">06</span><div><b>Ne chuchotez pas</b><p>La voix doit porter à trois mètres. Un chuchotement ne se rattrape pas au montage.</p></div></div>
+      <div class="gi"><span class="n">07</span><div><b>Le dernier mot ne tombe pas</b><p>Gardez de l'énergie sur « demain », « reste », « donne ». C'est la fin de phrase qui donne le sens.</p></div></div>
+      <div class="gi"><span class="n">08</span><div><b>Respirez avant, pas pendant</b><p>Une vraie respiration au milieu d'une réplique de 9 mots s'entend. Prenez l'air avant d'appuyer.</p></div></div>
+      <div class="gi"><span class="n">09</span><div><b>Réécoutez au casque</b><p>Au haut-parleur, vous n'entendrez ni les bruits de bouche ni le souffle.</p></div></div>
+      <div class="gi"><span class="n">10</span><div><b>Ne jouez pas « l'acteur »</b><p>Dites la phrase comme vous la diriez à quelqu'un que vous aimez, un soir, sans témoin. C'est tout le secret.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LANGUES ============ -->
+<section id="langues" style="background:#0b0d14;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div style="display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px">
+      <div>
+        <div class="eyebrow">Multilingue</div>
+        <h2 style="margin-top:10px">La même scène, dans votre langue</h2>
+        <p class="dim" style="margin-top:8px;max-width:56ch">Le film sortira en 12 langues. Vous enregistrez dans la vôtre : les quatre répliques ont la même longueur dans toutes les versions, pour que le doublage tombe juste.</p>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="ltable">
+        <thead><tr><th style="width:110px">Rôle</th><th>🇫🇷 Français</th><th>🇬🇧 English</th><th>🇪🇸 Español</th><th>🇩🇪 Deutsch</th><th>🇲🇦 العربية</th></tr></thead>
+        <tbody>
+          <tr><td class="who">SAMI</td>
+            <td>C'est ta boîte. Moi, j'ai pas le droit.</td>
+            <td>It's your box. I'm not allowed to.</td>
+            <td>Es tu caja. Yo no tengo permiso.</td>
+            <td>Es ist deine Dose. Ich darf nicht.</td>
+            <td class="rtl">إنها علبتك. أنا لا يحق لي.</td></tr>
+          <tr><td class="who">NOUR</td>
+            <td>Trente secondes. C'est tout ce qu'il nous donne.</td>
+            <td>Thirty seconds. That's all he gives us.</td>
+            <td>Treinta segundos. Es todo lo que nos da.</td>
+            <td>Dreißig Sekunden. Mehr gibt er uns nicht.</td>
+            <td class="rtl">ثلاثون ثانية. هذا كل ما يمنحنا إياه.</td></tr>
+          <tr><td class="who">IDRISS</td>
+            <td>J'ai écrit sept fins. Aucune où tu restes.</td>
+            <td>I wrote seven endings. None where you stay.</td>
+            <td>Escribí siete finales. Ninguno en el que te quedas.</td>
+            <td>Ich habe sieben Enden geschrieben. Keines, in dem du bleibst.</td>
+            <td class="rtl">كتبتُ سبع نهايات. ولا واحدة تبقين فيها.</td></tr>
+          <tr><td class="who">YAYA</td>
+            <td>Reste. Le reste, on s'occupe de demain.</td>
+            <td>Stay. The rest can wait until tomorrow.</td>
+            <td>Quédate. Lo demás lo arreglamos mañana.</td>
+            <td>Bleib. Den Rest schaffen wir morgen.</td>
+            <td class="rtl">ابقي. والباقي نتولاه غداً.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="dim" style="font-size:12.5px;margin-top:12px">Les versions italien, portugais, japonais, coréen, hindi, russe et chinois sont générées par le studio au moment du doublage (onglet « Langues »).</p>
+  </div>
+</section>
+
+<!-- ============ LÉGAL + SUITE ============ -->
+<section>
+  <div class="wrap">
+    <div class="warn">
+      <b>Deux règles non négociables.</b><br>
+      <b>1. Mineurs :</b> le rôle de Sami (12 ans) ne peut être interprété par un enfant qu'avec l'autorisation écrite du représentant légal, et aucune voix de mineur n'est publiée avant vérification.<br>
+      <b>2. Droit à la voix :</b> chaque participant coche une autorisation explicite de diffusion et peut retirer son enregistrement à tout moment, sur simple demande.
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center">
+      <a class="btn p" href="casting.html">🎙 Enregistrer ma réplique</a>
+      <a class="btn" href="index.html">Découvrir le studio</a>
+      <span class="dim" style="font-size:13px">4 rôles · 3 semaines · sortie en 12 langues</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:14px"><span class="mark" style="width:26px;height:26px;border-radius:8px;font-size:12px">C</span> CinéLingua</div>
+    <div class="dim">« Trente Secondes » · scénario original · dossier de production v1</div>
+  </div>
+<div style="max-width:1100px;margin:0 auto;padding:0 20px 26px;font-size:12.5px;color:#8b98ae">Studio : <a href="CineLingua.html" style="color:#ffd8a8;font-weight:700">ouvrir CinéLingua →</a></div></footer>
+
+</body>
+</html>

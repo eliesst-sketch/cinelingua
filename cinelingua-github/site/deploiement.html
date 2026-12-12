@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Déployer, pas à pas — de zéro à une URL publique</title>
+<style>
+:root{--bg:#080a10;--card:#12151f;--card2:#0f121a;--line:#242a3a;--txt:#eef2fa;--dim:#96a1b9;--acc:#ffb020;--acc2:#ff6a3d;--ok:#37d39b;--max:1000px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 460px at 12% -10%,rgba(255,176,32,.10),transparent 60%),var(--bg);color:var(--txt);
+font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.18;letter-spacing:-.022em;font-weight:800}
+h1{font-size:clamp(25px,4vw,40px)}h2{font-size:clamp(20px,2.6vw,27px)}
+p{margin:0}a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.dim{color:var(--dim)}.grad{background:linear-gradient(100deg,#fff 10%,#ffd8a8 55%,var(--acc2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font:800 11.5px ui-monospace,monospace;letter-spacing:.12em;color:#5a6680;text-transform:uppercase}
+section{padding:clamp(22px,3.4vw,38px) 0}
+header{position:sticky;top:0;z-index:40;background:rgba(8,10,16,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:9px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15.5px;white-space:nowrap;flex:none}
+.mark{width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#1a1206;font-weight:900;font-size:13px;flex:none}
+.chip{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#171c28;border:1px solid var(--line);color:#c8d1e2}
+.chip.ok{background:rgba(55,211,155,.12);border-color:rgba(55,211,155,.35);color:#9be9c9}
+.chip.acc{background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.35);color:#ffd8a8}
+.chip.red{background:rgba(255,106,61,.12);border-color:rgba(255,106,61,.35);color:#ffb59c}
+/* étape */
+.step{background:linear-gradient(180deg,#131722,#0d1017);border:1px solid var(--line);border-radius:18px;padding:0;margin-bottom:18px;overflow:hidden}
+.step .head{display:flex;gap:13px;align-items:flex-start;padding:15px 18px;border-bottom:1px solid #1d2331;background:#10141d}
+.num{flex:none;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#20140a;display:grid;place-items:center;font-weight:900;font-size:16px}
+.step .head h3{font-size:17px;margin-bottom:2px}
+.step .head .sub{font-size:12px;color:var(--dim)}
+.time{margin-left:auto;font:800 10.5px ui-monospace,monospace;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:#1a2030;border:1px solid #2a3244;color:#9fb0cf;white-space:nowrap;flex:none}
+.step .body{padding:15px 18px}
+.do{list-style:none;counter-reset:x;margin:0;padding:0}
+.do li{counter-increment:x;position:relative;padding:7px 0 7px 34px;font-size:14.2px;color:#dce4f2;border-bottom:1px dashed #1e2534}
+.do li:last-child{border-bottom:0}
+.do li:before{content:counter(x);position:absolute;left:0;top:8px;width:21px;height:21px;border-radius:6px;background:#1c2434;border:1px solid #2b3548;color:#9fb0cf;font:800 11px/21px ui-monospace,monospace;text-align:center}
+.do b{color:#fff}
+code{font:600 12.8px ui-monospace,SFMono-Regular,Menlo,monospace;background:#0a0d14;border:1px solid #232c3d;border-radius:6px;padding:1.5px 5px;color:#ffd8a8;word-break:break-word}
+.cmd{position:relative;background:#080b11;border:1px solid #232c3d;border-radius:10px;margin:10px 0;padding:11px 13px;font:600 12.6px/1.6 ui-monospace,monospace;color:#c9e3ff;white-space:pre-wrap;word-break:break-word}
+.cmd .copy{position:absolute;top:7px;right:7px;font:800 10px inherit;padding:4px 8px;border-radius:6px;background:#1b2331;border:1px solid #2c3match;border-color:#2c3648;color:#c8d1e2;cursor:pointer}
+.see{background:rgba(55,211,155,.07);border:1px solid rgba(55,211,155,.26);border-radius:10px;padding:10px 13px;margin-top:11px;font-size:13px;color:#c8f0e0}
+.see b{color:#9be9c9}
+.see .out{display:block;margin-top:6px;font:600 12.4px ui-monospace,monospace;color:#eafff6;background:#08120e;border:1px solid #1c3b2f;border-radius:7px;padding:7px 10px;white-space:pre-wrap;word-break:break-all}
+.warn{background:rgba(255,106,61,.08);border:1px solid rgba(255,106,61,.3);border-radius:10px;padding:10px 13px;margin-top:11px;font-size:13px;color:#ffcbb8}
+.warn b{color:#fff}
+.warn.acc{background:rgba(255,176,32,.08);border-color:rgba(255,176,32,.3);color:#ffd8a8}
+.blocks{background:#0a0d14;border:1px solid #232c3d;border-left:2px solid var(--acc);border-radius:9px;padding:10px 13px;margin-top:11px;font-size:13px;color:#ffd8a8}
+.blocks b{color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #1e2534}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7f8ba3}
+td code{font-size:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;background:#1c2333;border:1px solid #303a52;padding:11px 18px;border-radius:11px;font-weight:700;font-size:14px;z-index:99;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:24px 0 34px;border-top:1px solid var(--line);color:#6f7a92;font-size:12.5px;margin-top:14px;display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:640px){.time{margin-left:0}.step .head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="logo" href="index.html"><span class="mark">C</span> CinéLingua</a>
+  <span class="chip acc">Déploiement</span>
+  <span style="margin-left:auto"></span>
+  <span class="chip ok">6 étapes · 20 min</span>
+</div></header>
+
+<div class="wrap" style="padding-top:clamp(28px,5vw,50px)">
+  <div class="eyebrow">De zéro à une URL publique</div>
+  <h1 style="margin-top:14px">Mettre le site en ligne, <span class="grad">pas à pas</span></h1>
+  <p class="dim" style="max-width:62ch;margin-top:13px;font-size:15.5px">Six étapes, dans l'ordre, sans rien sauter. À la fin vous aurez une adresse <code>https://…</code> où le micro fonctionne et où quelqu'un peut vraiment envoyer sa voix. Comptez 20 minutes, dont 5 à attendre.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+    <span class="chip">GitHub</span><span class="chip">Render</span><span class="chip">HTTPS automatique</span><span class="chip">Test sur téléphone</span>
+  </div>
+</div>
+
+<section class="wrap" style="padding-bottom:6px">
+  <div class="blocks">
+    <b>Ce qu'il vous faut avant de commencer :</b> une adresse email, et le fichier <code>deploiement/cinelingua-deploy.zip</code> (1,6 Mo) qui est dans votre espace de travail. Rien d'autre — pas de carte bancaire, pas de terminal.
+  </div>
+  <div class="warn" style="margin-top:12px">
+    <b>La vérité sur l'offre gratuite Render :</b> le disque est <b>éphémère</b>. Les candidatures et les voix sont perdues à chaque redéploiement, et le site s'endort après 15 min d'inactivité. C'est parfait pour <b>valider le parcours</b> — pas pour le lancement public. L'étape 6 vous donne la parade (sauvegarde/restauration), et <code>DEPLOIEMENT.md</code> explique quand passer sur Fly.io.
+  </div>
+</section>
+
+<!-- ÉTAPE 1 -->
+<section class="wrap" style="padding-top:10px">
+  <div class="step">
+    <div class="head"><div class="num">1</div>
+      <div><h3>Mettre le dossier sur GitHub</h3><div class="sub">Render a besoin d'un dépôt pour construire et redéployer</div></div>
+      <div class="time">5 MIN</div>
+    </div>
+    <div class="body">
+      <ol class="do">
+        <li>Aller sur <b>github.com</b> → <b>Sign up</b> (email, mot de passe, pseudo). Valider l'email.</li>
+        <li>En haut à droite : <b>+</b> → <b>New repository</b>.</li>
+        <li>Nom : <code>cinelingua</code> · Visibilité : <b>Private</b> · ne rien cocher d'autre → <b>Create repository</b>.</li>
+        <li>Sur la page du dépôt vide : lien <b>uploading an existing file</b>.</li>
+        <li><b>Glisser le contenu du zip décompressé</b> — pas le zip lui-même : vous devez voir à la racine <code>site/</code>, <code>backend/</code>, <code>package.json</code>, <code>render.yaml</code>.</li>
+        <li>Message de commit : <code>version initiale</code> → <b>Commit changes</b>.</li>
+      </ol>
+      <div class="see"><b>Ce que vous devez voir :</b> à la racine du dépôt, ces 4 entrées côte à côte.
+        <span class="out">site/    backend/    package.json    render.yaml</span></div>
+      <div class="warn"><b>Si ça bloque :</b> si vous voyez un seul dossier <code>cinelingua/</code> qui contient tout, c'est le zip mal décompressé. Render ne trouvera pas <code>render.yaml</code>. Recommencez l'upload en ouvrant le dossier avant de glisser.</div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 2 -->
+  <div class="step">
+    <div class="head"><div class="num">2</div>
+      <div><h3>Créer le compte Render</h3><div class="sub">et autoriser l'accès à votre dépôt</div></div>
+      <div class="time">3 MIN</div>
+    </div>
+    <div class="body">
+      <ol class="do">
+        <li>Aller sur <b>render.com</b> → <b>Get Started</b> → <b>Sign in with GitHub</b>.</li>
+        <li>Autoriser Render (bouton vert). Choisir <b>Only select repositories</b> → <code>cinelingua</code> — c'est plus propre que « All ».</li>
+        <li>Sur le tableau de bord : <b>New</b> → <b>Blueprint</b>.</li>
+        <li>Sélectionner le dépôt <code>cinelingua</code> → Render lit le fichier <code>render.yaml</code> et affiche un service nommé <b>cinelingua</b>.</li>
+      </ol>
+      <div class="see"><b>Ce que vous devez voir :</b> un encadré avec le service « cinelingua », la région <b>Frankfurt</b>, et deux variables déjà remplies automatiquement (<code>MODERATION_TOKEN</code>, <code>VOTE_SALT</code>).</div>
+      <div class="warn"><b>Si ça bloque :</b> si Render dit « no render.yaml found », c'est l'étape 1 (mauvais niveau de dossier).</div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 3 -->
+  <div class="step">
+    <div class="head"><div class="num">3</div>
+      <div><h3>Lancer le déploiement</h3><div class="sub">2 à 4 minutes de construction</div></div>
+      <div class="time">4 MIN</div>
+    </div>
+    <div class="body">
+      <ol class="do">
+        <li>Cliquer <b>Apply</b> puis <b>Deploy Blueprint</b>.</li>
+        <li>Attendre : les lignes défilent en vert (<code>Installing…</code>, <code>Starting…</code>).</li>
+        <li>Quand c'est terminé, Render affiche une adresse du type <code>https://cinelingua-xxxx.onrender.com</code>. <b>Copiez-la.</b></li>
+      </ol>
+      <div class="see"><b>Ce que vous devez voir :</b> le statut <b>Live</b> en vert, et dans les logs :
+        <span class="out">CinéLingua Casting — http://localhost:3000/casting
+Pages : /accueil  /studio  /scene  /videos  /emails  /jour-j  /soir-j1</span></div>
+      <div class="warn"><b>Si ça bloque :</b> un message rouge « MODERATION_TOKEN and VOTE_SALT must be defined » est <b>normal</b> et voulu — c'est le serveur qui refuse de tourner avec les secrets par défaut. Il ne doit pas arriver ici, car Render les a générés. S'il apparaît, ajoutez-les à la main dans <b>Environment</b>.</div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 4 -->
+  <div class="step">
+    <div class="head"><div class="num">4</div>
+      <div><h3>Renseigner l'adresse publique</h3><div class="sub">pour que les liens de partage soient complets</div></div>
+      <div class="time">2 MIN</div>
+    </div>
+    <div class="body">
+      <ol class="do">
+        <li>Dans Render : votre service → onglet <b>Environment</b>.</li>
+        <li>Modifier <code>BASE_URL</code> → coller votre adresse <b>sans slash final</b> : <code>https://cinelingua-xxxx.onrender.com</code>.</li>
+        <li>Laisser <code>ALLOWED_ORIGINS</code> vide pour l'instant (le site et l'API sont sur le même domaine).</li>
+        <li><b>Save Changes</b> → Render redéploie tout seul (1 à 2 min).</li>
+      </ol>
+      <div class="see"><b>Pourquoi c'est indispensable :</b> c'est cette valeur qui fabrique le lien personnel envoyé aux candidats (<code>…/casting/r/entry-…</code>). Si elle est fausse, le lien mort casse le partage — et donc le coefficient K.</div>
+      <table>
+        <tr><th>Variable</th><th>Valeur</th><th>Qui la remplit</th></tr>
+        <tr><td><code>MODERATION_TOKEN</code></td><td>secret long</td><td>Render automatiquement</td></tr>
+        <tr><td><code>VOTE_SALT</code></td><td>secret long</td><td>Render automatiquement</td></tr>
+        <tr><td><code>BASE_URL</code></td><td>votre URL https</td><td><b>vous</b></td></tr>
+        <tr><td><code>ALLOWED_ORIGINS</code></td><td>vide, ou votre domaine</td><td>vous, plus tard</td></tr>
+        <tr><td><code>DATA_DIR</code></td><td>vide sur Render</td><td>utile seulement sur Fly.io</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 5 -->
+  <div class="step">
+    <div class="head"><div class="num">5</div>
+      <div><h3>Vérifier — le test qui compte vraiment</h3><div class="sub">5 minutes, sur un vrai téléphone</div></div>
+      <div class="time">5 MIN</div>
+    </div>
+    <div class="body">
+      <ol class="do">
+        <li>Ouvrir <code>https://votre-adresse/api/health</code> : doit répondre <code>{"ok":true}</code>.</li>
+        <li>Ouvrir <code>https://votre-adresse/</code> : la carte du site doit s'afficher, <b>avec le cadenas</b>.</li>
+        <li><b>Prendre votre téléphone, couper le wifi, ouvrir <code>/casting</code> en 4G.</b></li>
+        <li>Choisir un rôle, enregistrer 4 secondes, envoyer. Accepter l'autorisation micro.</li>
+        <li>Modérer votre prise de test : <code>POST /api/admin/moderate</code> avec l'en-tête <code>x-admin-token</code> (voir <code>backend/README.md</code>) — ou charger <code>/api/admin/entries?status=pending</code> pour la voir.</li>
+        <li>Vérifier que la prise apparaît dans le classement, puis voter une fois (et une seule).</li>
+      </ol>
+      <div class="see"><b>Le seul résultat qui compte :</b> votre voix est enregistrée <b>depuis un téléphone en 4G</b>. Si le micro ne s'ouvre pas, c'est presque toujours un problème de HTTPS — et c'est la raison pour laquelle ce déploiement existe.</div>
+      <div class="warn acc"><b>Si le micro ne s'ouvre pas :</b> vérifiez que l'adresse commence bien par <code>https://</code> et que vous n'êtes pas dans le navigateur intégré d'Instagram ou TikTok. Ouvrez Chrome ou Safari directement.</div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 6 -->
+  <div class="step">
+    <div class="head"><div class="num">6</div>
+      <div><h3>Sauvegarder avant chaque redéploiement</h3><div class="sub">la parade au disque éphémère</div></div>
+      <div class="time">2 MIN</div>
+    </div>
+    <div class="body">
+      <p style="font-size:14px;color:#dce4f2">Sur l'offre gratuite, chaque déploiement repart d'un disque vide. Deux commandes suffisent à ne rien perdre — elles sont protégées par votre <code>MODERATION_TOKEN</code>.</p>
+      <div class="cmd"><button class="copy" data-copy="cmd1">Copier</button><span id="cmd1"># 1. sauvegarder (à faire AVANT chaque déploiement)
+curl -H "x-admin-token: VOTRE_TOKEN" \
+     https://votre-adresse/api/admin/export \
+     -o sauvegarde.json</span></div>
+      <div class="cmd"><button class="copy" data-copy="cmd2">Copier</button><span id="cmd2"># 2. restaurer (après le redéploiement)
+curl -X POST -H "content-type: application/json" \
+     -H "x-admin-token: VOTRE_TOKEN" \
+     --data-binary @sauvegarde.json \
+     https://votre-adresse/api/admin/restore</span></div>
+      <div class="see"><b>Réponses attendues :</b> l'export télécharge un fichier JSON (les voix ne sont pas dedans — elles restent dans <code>backend/data/audio/</code>) ; la restauration répond :
+        <span class="out">{"ok":true,"entries":10,"votes":55}</span></div>
+      <div class="warn"><b>La limite honnête :</b> l'export sauvegarde les <b>candidatures, votes, inscrits et événements</b> — pas les fichiers audio. Pour conserver les voix, il n'y a qu'une solution : un disque persistant. C'est l'étape « Fly.io » de <code>DEPLOIEMENT.md</code>, à faire <b>avant le lancement public</b>.</div>
+    </div>
+  </div>
+
+
+  <div class="step" style="border-color:#3a4560">
+    <div class="head" style="background:#111620"><div class="num" style="background:#1c2434;border:1px solid #2f3a4e;color:#9fb0cf">?</div>
+      <div><h3>Où trouver votre URL — et ce qu'elle n'est pas</h3><div class="sub">la confusion la plus fréquente</div></div>
+      <div class="time">30 S</div>
+    </div>
+    <div class="body">
+      <p style="font-size:14px;color:#dce4f2">Une adresse de site <b>commence toujours par <code>https://</code></b> et se termine par un domaine. Tout le reste est un identifiant interne.</p>
+      <table>
+        <tr><th>Ce que vous voyez</th><th>Ce que c'est</th><th>À quoi ça sert</th></tr>
+        <tr><td><code>https://cinelingua-ab12.onrender.com</code></td><td><b>l'URL publique</b></td><td>à ouvrir, à partager, à mettre dans <code>BASE_URL</code></td></tr>
+        <tr><td><code>github.com/vous/cinelingua</code></td><td>l'adresse du dépôt</td><td>à donner à Render (étape 2)</td></tr>
+        <tr><td><code>b333bbc37c88…</code> (40 caractères)</td><td>une empreinte de commit</td><td>identifie une version dans le dépôt — <b>n'ouvre aucun site</b></td></tr>
+        <tr><td><code>github_pat_…</code>, <code>rnd_…</code></td><td>un jeton d'accès</td><td>à ne jamais partager, à révoquer si exposé</td></tr>
+      </table>
+      <div class="see"><b>Sur Render, l'URL est en haut à gauche</b> de la page de votre service, sous le nom « cinelingua », avec un petit lien « Visit ». C'est exactement cette chaîne, précédée de <code>https://</code>.</div>
+      <div class="warn acc"><b>Si vous n'avez pas encore d'URL :</b> c'est normal, elle n'existe qu'après l'étape 3 (le déploiement). Tant que l'étape 1 n'est pas faite, il n'y a rien à ouvrir — et c'est exactement ce que j'ai vérifié.</div>
+    </div>
+  </div>
+
+  <!-- APRÈS -->
+  <div class="step" style="border-color:#2f4a3c;background:linear-gradient(180deg,#0e1a15,#0b1210)">
+    <div class="head" style="background:#0d1a14;border-color:#1f3a2e"><div class="num" style="background:linear-gradient(135deg,#37d39b,#2aa87a);color:#04251a">✓</div>
+      <div><h3>Après : votre domaine, puis Fly.io</h3><div class="sub">dans cet ordre, sans se presser</div></div>
+      <div class="time">QUAND VOUS VOULEZ</div>
+    </div>
+    <div class="body">
+      <ol class="do">
+        <li><b>Le domaine</b> (~10 €/an) : acheter <code>cinelingua.fr</code>, puis Render → <b>Settings → Custom Domain</b>. Render donne un <code>CNAME</code> à créer chez le registrar. Mettre à jour <code>BASE_URL</code> ensuite.</li>
+        <li><b>Les emails</b> : SPF, DKIM, DMARC chez le fournisseur (Brevo, Resend). Sans ça, vos 13 emails partent en spam — c'est le point le plus souvent oublié.</li>
+        <li><b>Fly.io avant le lancement public</b> : disque persistant, région Paris, pas de mise en veille. Les 5 commandes sont dans <code>DEPLOIEMENT.md</code> §2.</li>
+        <li><b>Le lancement</b> : ouvrir <code>RUNBOOK.md</code> à la semaine J-7, puis <code>Checklist-Soir-J1.pdf</code> le soir J.</li>
+      </ol>
+      <div class="see"><b>Vous saurez que c'est prêt pour de vrai</b> quand : le micro fonctionne sur deux téléphones différents, une candidature survit à un redéploiement, et un email de test arrive en boîte principale.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>CinéLingua · déploiement pas à pas</span>
+  <span class="dim">6 étapes · 20 min · aucune carte bancaire</span>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+const toast = m => { const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2000); };
+document.querySelectorAll('[data-copy]').forEach(b=>{
+  b.onclick = async () => {
+    const el=document.getElementById(b.dataset.copy);
+    try{ await navigator.clipboard.writeText(el.innerText); toast('Copié ✓'); }
+    catch{ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Sélectionné — Ctrl/Cmd+C'); }
+  };
+});
+</script>
+</body>
+</html>

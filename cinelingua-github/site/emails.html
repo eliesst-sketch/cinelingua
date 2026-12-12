@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les 13 emails du casting — textes prêts à envoyer</title>
+<meta name="description" content="12 emails prêts à copier : séquence votants, séquence candidats, séquence abonnés. Objets A/B, aperçus, versions texte, règles de délivrabilité.">
+<style>
+:root{--bg:#080a10;--card:#12151f;--card2:#0f121a;--line:#242a3a;--txt:#eef2fa;--dim:#96a1b9;--acc:#ffb020;--acc2:#ff6a3d;--ok:#37d39b;--blue:#6c93ff;--gold:#ffd8a8;--max:1080px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 460px at 14% -10%,rgba(255,176,32,.10),transparent 60%),var(--bg);color:var(--txt);
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.022em;font-weight:800}
+h1{font-size:clamp(26px,3.9vw,42px)}h2{font-size:clamp(20px,2.6vw,30px)}h3{font-size:17px}
+p{margin:0}a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.dim{color:var(--dim)}.grad{background:linear-gradient(100deg,#fff 10%,var(--gold) 55%,var(--acc2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font:800 11.5px ui-monospace,monospace;letter-spacing:.12em;color:#5a6680;text-transform:uppercase}
+section{padding:clamp(26px,4vw,48px) 0}
+header{position:sticky;top:0;z-index:40;background:rgba(8,10,16,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15.5px;letter-spacing:-.03em;white-space:nowrap;flex:none}
+.mark{width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#1a1206;font-weight:900;font-size:13px;flex:none}
+.nav .sp{margin-left:auto}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#171c28;border:1px solid var(--line);color:#c8d1e2}
+.chip.acc{background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.35);color:var(--gold)}
+.chip.ok{background:rgba(55,211,155,.12);border-color:rgba(55,211,155,.35);color:#9be9c9}
+.chip.blue{background:rgba(108,147,255,.12);border-color:rgba(108,147,255,.35);color:#b9caff}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:13px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;transition:.15s}
+.btn:hover{transform:translateY(-1px);border-color:#3a4560}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#20140a;border:0}
+h1.hero{margin:14px 0 12px}
+.lede{color:#c8d1e2;max-width:60ch;font-size:15.5px}
+.grid{display:grid;gap:12px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.g3{grid-template-columns:minmax(0,1fr)}}
+.sum{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:15px}
+.sum b{display:block;font-size:13px;margin-bottom:6px}
+.sum .line{display:flex;gap:8px;font-size:12.5px;color:#cfd7e6;margin-top:5px}
+.sum .line span:first-child{color:var(--dim);min-width:52px}
+/* séquence */
+.seq{margin-top:10px}
+.seqhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:34px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.seqhead h2{font-size:clamp(18px,2.3vw,24px)}
+.seqhead p{font-size:13px;color:var(--dim)}
+/* carte email */
+.mail{background:linear-gradient(180deg,#141824,#0e1119);border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:hidden}
+.mhead{padding:15px 18px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid #1c2230}
+.mnum{width:36px;height:36px;border-radius:10px;background:#1a2030;border:1px solid #2a3346;color:#8fa0c0;display:grid;place-items:center;font:900 13px ui-monospace,monospace;flex:none}
+.mhead .t{flex:1;min-width:220px}
+.mhead h4{font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mhead .sub{font-size:12.5px;color:var(--dim);margin-top:3px}
+.mbody{padding:16px 18px}
+.fieldrow{display:grid;grid-template-columns:96px 1fr;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px dashed #1e2534}
+.fieldrow:last-of-type{border-bottom:0}
+.fieldrow .k{color:#7f8ba3;font-size:11px;letter-spacing:.07em;text-transform:uppercase;padding-top:3px}
+.fieldrow .v{color:#e6ecf8}
+.fieldrow .v b{color:#fff}
+.pre{background:#0a0d14;border:1px solid #202836;border-radius:10px;padding:13px 15px;font-size:13.5px;color:#dbe2f0;white-space:pre-wrap;margin-top:10px;line-height:1.6}
+.pre .tok{color:var(--gold);font-weight:700}
+.cta-line{color:var(--acc);font-weight:700}
+.copybar{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.copybar .note{font-size:12px;color:var(--dim)}
+details{margin-top:10px}
+summary{cursor:pointer;font-size:12.5px;color:#8f9bb3;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸ ";color:var(--acc)}
+details[open] summary:before{content:"▾ "}
+.plain{background:#0b0e16;border:1px solid #1d2432;border-radius:10px;padding:12px 14px;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b8c6e0;white-space:pre-wrap;margin-top:8px}
+/* tableau AB */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);padding:8px 10px;border-bottom:1px solid var(--line);background:#0f1219}
+td{padding:9px 10px;border-bottom:1px solid #1c2130;vertical-align:top;color:#dbe2f0}
+td.b{font-weight:700;color:#fff;width:34%}
+/* checklist */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rule{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:14px}
+.rule h4{font-size:14px;margin-bottom:7px}
+.rule ul{margin:0;padding-left:17px}
+.rule li{font-size:13px;color:#cfd7e6;margin:4px 0}
+.bad{color:#ff9f86}.good{color:#9be9c9}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;background:#1c2333;border:1px solid #303a52;padding:11px 18px;border-radius:11px;font-weight:700;font-size:14px;z-index:99;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:28px 0;border-top:1px solid var(--line);color:#6f7a92;font-size:12.5px;margin-top:14px}
+.foot{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
+@media print{header,.btn,.copybar,footer{display:none}body{background:#fff;color:#000}.mail,.rule,.sum{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html"><span class="mark">C</span> CinéLingua</a>
+    <span class="chip acc">Kit emails</span>
+    <div class="sp"></div>
+    <a class="btn" href="videos.html">Les vidéos</a>
+    <a class="btn p" href="casting.html">Le casting</a>
+  </div>
+</header>
+
+<section class="wrap" style="padding-bottom:6px">
+  <div class="eyebrow">13 emails · 4 séquences · prêts à copier</div>
+  <h1 class="hero">Les emails qui font <span class="grad">venir, voter, candidater, rester</span></h1>
+  <p class="lede">Trois séquences courtes, écrites à la première personne, sans jargon marketing. Un seul objectif par email. Toutes les variables entre accolades sont à remplacer par votre outil d'envoi.</p>
+
+  <div class="grid g3" style="margin-top:22px">
+    <div class="sum"><b>⓪ Liste d'attente · 1 email</b>
+      <div class="line"><span>But</span><span>provoquer les 30 premières candidatures</span></div>
+      <div class="line"><span>Quand</span><span>J1, 19 h 00</span></div>
+      <div class="line"><span>KPI</span><span>&gt; 15 % de candidatures le premier soir</span></div>
+    </div>
+    <div class="sum"><b>🅐 Votants · 4 emails</b>
+      <div class="line"><span>But</span><span>les transformer en candidats, puis en inscrits avant-première</span></div>
+      <div class="line"><span>Durée</span><span>21 jours</span></div>
+      <div class="line"><span>KPI</span><span>taux de clic vers le casting &gt; 12 %</span></div>
+    </div>
+    <div class="sum"><b>🅑 Candidats · 5 emails</b>
+      <div class="line"><span>But</span><span>faire partager leur lien : c'est le moteur viral</span></div>
+      <div class="line"><span>Durée</span><span>14 jours</span></div>
+      <div class="line"><span>KPI</span><span>partages par candidat &gt; 1,5</span></div>
+    </div>
+    <div class="sum"><b>🅒 Abonnés studio · 3 emails</b>
+      <div class="line"><span>But</span><span>activation puis conversion à l'essai</span></div>
+      <div class="line"><span>Durée</span><span>6 jours</span></div>
+      <div class="line"><span>KPI</span><span>activation &gt; 60 %, essai → payant &gt; 30 %</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SÉQUENCE 0 ================= -->
+<section class="seq wrap" style="padding-top:0">
+  <div class="seqhead">
+    <span class="chip acc">Séquence ⓪</span>
+    <h2>La liste d'attente</h2>
+    <p>Les 50 à 200 personnes prévenues avant tout le monde. Un seul email, le jour de l'ouverture. C'est lui qui crée la première vague.</p>
+  </div>
+
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">L0</div>
+      <div class="t">
+        <h4>Le casting est ouvert <span class="chip acc">J1 · 19 h 00</span></h4>
+        <div class="sub">Objectif : provoquer les 30 premières candidatures en 48 h. Envoyé en même temps que la première vidéo.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet A</div><div class="v"><b>Le casting ouvre ce soir</b></div></div>
+      <div class="fieldrow"><div class="k">Objet B</div><div class="v">Vous êtes les premiers à pouvoir y entrer</div></div>
+      <div class="fieldrow"><div class="k">Aperçu</div><div class="v">4 rôles, 1 phrase chacun, 20 secondes.</div></div>
+      <div class="pre" id="l0">Bonjour <span class="tok">{{prenom}}</span>,
+
+Vous faites partie des <span class="tok">{{nb_inscrits}}</span> personnes prévenues avant tout le monde. Le casting de « Trente Secondes » ouvre maintenant.
+
+Quatre rôles. Une phrase chacun. Vingt secondes d'enregistrement depuis votre téléphone, dans la langue que vous voulez.
+
+<span class="cta-line">Choisir mon rôle → {{lien_casting}}</span>
+
+Comment ça se passe : vous enregistrez, votre prise est publiée après une vérification rapide, vous recevez un lien personnel, et le public vote. Les voix retenues sont doublées dans 12 langues et créditées au générique.
+
+Pourquoi maintenant : le classement se joue beaucoup dans les 48 premières heures. Les premiers arrivés ont une vraie longueur d'avance.
+
+<span class="tok">{{prenom_expediteur}}</span>
+
+Se désinscrire : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar"><button class="btn" data-copy="l0">📋 Copier le texte</button><span class="note">À envoyer à 19 h, jamais le matin : le pic d'écoute est entre 19 h et 21 h 30.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SÉQUENCE A ================= -->
+<section class="seq wrap" style="padding-top:0">
+  <div class="seqhead">
+    <span class="chip acc">Séquence A</span>
+    <h2>Les votants</h2>
+    <p>Ils ont voté sans créer de compte. On ne les relance jamais deux fois de suite sans leur donner quelque chose.</p>
+  </div>
+
+  <!-- A1 -->
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">A1</div>
+      <div class="t">
+        <h4>Bienvenue dans la liste <span class="chip ok">J0 · immédiat</span></h4>
+        <div class="sub">Objectif : confirmer, installer la promesse, donner une date.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet A</div><div class="v"><b>C'est noté — le film arrive avant tout le monde</b></div></div>
+      <div class="fieldrow"><div class="k">Objet B</div><div class="v">Votre place est réservée pour « Trente Secondes »</div></div>
+      <div class="fieldrow"><div class="k">Aperçu</div><div class="v">Sortie en 12 langues, lien 48 h en avance. Un email par mois, pas plus.</div></div>
+      <div class="pre" id="a1">Bonjour <span class="tok">{{prenom}}</span>,
+
+Merci d'avoir voté. Votre voix compte : c'est elle qui décide quels comédiens doubleront le film.
+
+« Trente Secondes » sort le <span class="tok">{{date_sortie}}</span>, en 12 langues. Vous recevrez le lien 48 heures avant tout le monde.
+
+En attendant, deux choses :
+— écouter les nouvelles voix (elles arrivent tous les jours)
+— enregistrer la vôtre si ce n'est pas déjà fait
+
+<span class="cta-line">Voir le casting → {{lien_casting}}</span>
+
+Une seule règle : un vote par jour. Pas plus, c'est ce qui rend le classement honnête.
+
+À très vite,
+<span class="tok">{{prenom_expediteur}}</span>
+
+— Vous recevez cet email parce que vous vous êtes inscrit sur le site. Vous pouvez vous désinscrire à tout moment : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar">
+        <button class="btn" data-copy="a1">📋 Copier le texte</button>
+        <span class="note">Envoyé une seule fois, immédiatement après l'inscription.</span>
+      </div>
+      <details><summary>Version texte brut (pour les outils qui l'exigent)</summary>
+        <pre class="plain" id="a1p">Bonjour {{prenom}},
+
+Merci d'avoir voté. Votre voix compte : c'est elle qui décide quels comédiens doubleront le film.
+
+"Trente Secondes" sort le {{date_sortie}}, en 12 langues. Vous recevrez le lien 48 heures avant tout le monde.
+
+En attendant :
+- écouter les nouvelles voix : {{lien_casting}}
+- enregistrer la vôtre : {{lien_casting}}
+
+Une seule règle : un vote par jour. C'est ce qui rend le classement honnête.
+
+À très vite,
+{{prenom_expediteur}}
+
+Se désinscrire : {{lien_desinscription}}</pre>
+        <button class="btn" data-copy="a1p" style="margin-top:8px">📋 Copier la version texte</button>
+      </details>
+    </div>
+  </div>
+
+  <!-- A2 -->
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">A2</div>
+      <div class="t">
+        <h4>La voix manquante <span class="chip blue">J3</span></h4>
+        <div class="sub">Objectif : passer du vote à la candidature. C'est l'email qui compte le plus dans cette séquence.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet A</div><div class="v"><b>Le rôle de {{role}} n'a pas encore votre voix</b></div></div>
+      <div class="fieldrow"><div class="k">Objet B</div><div class="v">Vous avez voté. Et si vous passiez de l'autre côté ?</div></div>
+      <div class="fieldrow"><div class="k">Aperçu</div><div class="v">20 secondes, votre téléphone, votre langue.</div></div>
+      <div class="pre" id="a2">Bonjour <span class="tok">{{prenom}}</span>,
+
+Vous avez voté pour <span class="tok">{{prenom_candidat}}</span>. Merci — ça compte plus que vous ne le pensez : chaque vote remonte son lien et lui amène d'autres écoutes.
+
+Maintenant, une question honnête : et vous ?
+
+Le rôle de <span class="tok">{{role}}</span> a une seule phrase à dire. Vingt secondes d'enregistrement, depuis votre téléphone, dans la langue que vous voulez. Aucune expérience demandée : la moitié des candidatures reçues sont des premières fois.
+
+<span class="cta-line">Enregistrer ma réplique → {{lien_casting}}</span>
+
+Si vous hésitez, lisez la réplique à voix haute une fois. Si elle vous fait quelque chose, faites-le. Si elle ne vous fait rien, essayez un autre rôle — il y en a quatre.
+
+<span class="tok">{{prenom_expediteur}}</span>
+
+Se désinscrire : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar">
+        <button class="btn" data-copy="a2">📋 Copier le texte</button>
+        <span class="note">3 jours après l'inscription. Ne pas envoyer à ceux qui ont déjà candidaté.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- A3 -->
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">A3</div>
+      <div class="t">
+        <h4>Dernière semaine <span class="chip blue">J17</span></h4>
+        <div class="sub">Objectif : urgence réelle. Aucun faux compte à rebours : le casting ferme vraiment.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet A</div><div class="v"><b>Le casting ferme dans 4 jours</b></div></div>
+      <div class="fieldrow"><div class="k">Objet B</div><div class="v">Après {{date_cloture}}, il sera trop tard pour ce rôle</div></div>
+      <div class="pre" id="a3">Bonjour <span class="tok">{{prenom}}</span>,
+
+Le casting de « Trente Secondes » ferme le <span class="tok">{{date_cloture}}</span>. Après cette date, les rôles sont figés et le doublage commence.
+
+<span class="tok">{{nb_candidatures}}</span> voix ont été envoyées. <span class="tok">{{nb_places}}</span> place reste à prendre dans le rôle de <span class="tok">{{role}}</span>.
+
+Si vous voulez tenter, c'est maintenant — et ça prend moins de temps que de lire cet email deux fois.
+
+<span class="cta-line">Participer avant la fermeture → {{lien_casting}}</span>
+
+Et si vous préférez juste écouter : le classement est serré, votre vote peut tout changer.
+
+<span class="tok">{{prenom_expediteur}}</span>
+
+Se désinscrire : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar"><button class="btn" data-copy="a3">📋 Copier le texte</button><span class="note">À n'envoyer qu'une fois. Le chiffre des places restantes doit être vrai.</span></div>
+    </div>
+  </div>
+
+  <!-- A4 -->
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">A4</div>
+      <div class="t">
+        <h4>Le film est prêt <span class="chip ok">J21 · avant-première</span></h4>
+        <div class="sub">Objectif : tenir la promesse. C'est ce qui fait que la liste suivante convertira.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet A</div><div class="v"><b>Le film est là (48 h avant tout le monde)</b></div></div>
+      <div class="fieldrow"><div class="k">Objet B</div><div class="v">« Trente Secondes », en 12 langues — votre lien</div></div>
+      <div class="pre" id="a4">Bonjour <span class="tok">{{prenom}}</span>,
+
+C'est fait.
+
+« Trente Secondes » est en ligne — et vous êtes parmi les premiers à le voir. Les voix que vous avez départagées sont dans le film, créditées au générique.
+
+<span class="cta-line">Voir le film → {{lien_film}}</span>
+
+Trois minutes. Douze langues disponibles en un clic, en bas du lecteur.
+
+Deux choses si le film vous plaît :
+— partagez-le à une personne, une seule, celle qui aimera
+— le prochain casting ouvre dans quelques semaines : vous serez prévenu en premier
+
+Merci d'avoir joué le jeu. Un film, ce n'est jamais très différent des gens qui le regardent.
+
+<span class="tok">{{prenom_expediteur}}</span>
+
+Se désinscrire : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar"><button class="btn" data-copy="a4">📋 Copier le texte</button><span class="note">Le seul email où l'on demande un partage : parce qu'on vient de donner quelque chose.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SÉQUENCE B ================= -->
+<section class="seq wrap" style="padding-top:0">
+  <div class="seqhead">
+    <span class="chip acc">Séquence B</span>
+    <h2>Les candidats</h2>
+    <p>Ils ont donné leur voix. Le but n'est pas de les remercier : c'est de leur faire partager leur lien. Un candidat qui ne partage pas ne rapporte personne.</p>
+  </div>
+
+  <!-- B1 -->
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">B1</div>
+      <div class="t">
+        <h4>Votre prise est arrivée <span class="chip ok">immédiat</span></h4>
+        <div class="sub">Objectif : rassurer sur le délai de modération et annoncer ce qui va se passer.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet A</div><div class="v"><b>Nous avons écouté {{role}} — merci</b></div></div>
+      <div class="fieldrow"><div class="k">Objet B</div><div class="v">Votre réplique est bien arrivée</div></div>
+      <div class="pre" id="b1">Bonjour <span class="tok">{{prenom}}</span>,
+
+Votre réplique pour <span class="tok">{{role}}</span> est arrivée. Nous l'avons écoutée.
+
+Elle sera publiée après une vérification rapide (généralement sous 24 heures) : on vérifie simplement qu'il n'y a pas de fond sonore gênant et que l'autorisation est bien enregistrée.
+
+Dès qu'elle est en ligne, vous recevrez un lien personnel. Ce lien, c'est tout : il ouvre directement votre enregistrement, et chaque personne qui l'écoute peut voter.
+
+En attendant, rien à faire. Votre voix est entre nos mains.
+
+<span class="cta-line">Écouter les autres candidatures → {{lien_casting}}</span>
+
+<span class="tok">{{prenom_expediteur}}</span>
+
+Se désinscrire : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar"><button class="btn" data-copy="b1">📋 Copier le texte</button></div>
+    </div>
+  </div>
+
+  <!-- B2 -->
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">B2</div>
+      <div class="t">
+        <h4>Le lien qui fait la différence <span class="chip acc">+2 h après publication</span></h4>
+        <div class="sub">L'email le plus important de tout le dispositif. Objectif unique : un partage.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet A</div><div class="v"><b>Votre voix est en ligne — voilà votre lien</b></div></div>
+      <div class="fieldrow"><div class="k">Objet B</div><div class="v">Vous êtes candidat. Le premier jour décide de tout.</div></div>
+      <div class="fieldrow"><div class="k">Aperçu</div><div class="v">Les trois premières heures font 80 % des votes.</div></div>
+      <div class="pre" id="b2">Bonjour <span class="tok">{{prenom}}</span>,
+
+Ça y est : votre version de <span class="tok">{{role}}</span> est en ligne.
+
+Voici votre lien personnel :
+<span class="cta-line">{{lien_personnel}}</span>
+
+Il ouvre directement votre enregistrement. Un clic, on écoute, on vote.
+
+Une chose que presque personne ne sait : le classement se joue dans les trois premières heures. Les candidats qui partagent tout de suite finissent devant ceux qui attendent le lendemain — même avec une meilleure prise.
+
+Alors simplement, maintenant :
+— envoyez-le à une personne qui vous aime bien
+— mettez-le en story ou en bio
+— et répondez à ce mail si vous voulez, je vous dirai ce que j'entends
+
+Astuce qui marche vraiment : ne dites pas « votez pour moi ». Dites « écoute, 4 secondes, et dis-moi si c'est juste ». Les gens écoutent plus qu'ils ne votent par politesse.
+
+<span class="tok">{{prenom_expediteur}}</span>
+
+Se désinscrire : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar"><button class="btn" data-copy="b2">📋 Copier le texte</button><span class="note">Ne pas envoyer avant la validation : un lien qui renvoie vers une prise invisible tue la confiance.</span></div>
+    </div>
+  </div>
+
+  <!-- B3 -->
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">B3</div>
+      <div class="t">
+        <h4>Votre compteur <span class="chip blue">J2</span></h4>
+        <div class="sub">Objectif : relancer une fois, avec un chiffre personnel et un conseil concret.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet A</div><div class="v"><b>{{nb_votes}} votes — {{place}}e pour l'instant</b></div></div>
+      <div class="fieldrow"><div class="k">Objet B</div><div class="v">Deux votes d'écart avec le premier</div></div>
+      <div class="pre" id="b3">Bonjour <span class="tok">{{prenom}}</span>,
+
+<span class="tok">{{nb_votes}}</span> personnes ont écouté et voté pour votre <span class="tok">{{role}}</span>. Vous êtes <span class="tok">{{place}}</span>e du classement, à <span class="tok">{{ecart}}</span> votes du premier.
+
+Ce qui marche le mieux à ce stade : une deuxième vague, ce soir, entre 19 h et 21 h. Un message simple, pas un rappel de vote :
+
+« J'ai enregistré ça pour un film. 4 secondes. Tu me dis ce que tu en penses ? »
+
+Les gens répondent à une question. Ils ignorent une demande.
+
+Votre lien reste le même :
+<span class="cta-line">{{lien_personnel}}</span>
+
+<span class="tok">{{prenom_expediteur}}</span>
+
+Se désinscrire : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar"><button class="btn" data-copy="b3">📋 Copier le texte</button></div>
+    </div>
+  </div>
+
+  <!-- B4 -->
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">B4</div>
+      <div class="t">
+        <h4>Les finalistes <span class="chip blue">J10</span></h4>
+        <div class="sub">Objectif : maintenir l'attention jusqu'à la décision, sans promettre ce qui n'est pas décidé.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet A</div><div class="v"><b>Les 8 finalistes sont là</b></div></div>
+      <div class="fieldrow"><div class="k">Objet B</div><div class="v">Dernière ligne droite avant le doublage</div></div>
+      <div class="pre" id="b4">Bonjour <span class="tok">{{prenom}}</span>,
+
+Le vote se termine dans 4 jours, et le niveau est plus haut que prévu : <span class="tok">{{nb_candidatures}}</span> voix pour 4 rôles.
+
+Les finalistes sont en ligne. Allez les écouter — y compris ceux des autres rôles, c'est là qu'on entend la différence entre « bien dit » et « juste ».
+
+<span class="cta-line">Écouter les finalistes → {{lien_casting}}</span>
+
+Une précision que je préfère écrire noir sur blanc : le vote du public pèse, mais il ne décide pas seul. Les deux critères sont la justesse de la prise et la cohérence de la voix avec le personnage. Un candidat peut donc ne pas être choisi avec beaucoup de votes, et c'est assumé — c'est ce qui protège le film.
+
+<span class="tok">{{prenom_expediteur}}</span>
+
+Se désinscrire : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar"><button class="btn" data-copy="b4">📋 Copier le texte</button><span class="note">Cette transparence évite les accusations de triche si le classement n'est pas suivi à la lettre.</span></div>
+    </div>
+  </div>
+
+  <!-- B5 -->
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">B5</div>
+      <div class="t">
+        <h4>Le résultat <span class="chip blue">J14</span></h4>
+        <div class="sub">Objectif : annoncer les retenus ET remercier les autres avec respect — ce sont eux qui reviendront au prochain casting.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet (retenus)</div><div class="v"><b>Vous doublez le rôle de {{role}}</b></div></div>
+      <div class="fieldrow"><div class="k">Objet (autres)</div><div class="v">Merci — et voilà ce que votre voix a permis</div></div>
+      <div class="pre" id="b5">Bonjour <span class="tok">{{prenom}}</span>,
+
+Les quatre rôles sont attribués. Voici où vous en êtes.
+
+{VARIANTE RETENU}
+<span class="cta-line">Vous doublez le rôle de {{role}}.</span>
+
+Votre voix part au doublage dans les 12 langues, votre nom est au générique, et je vous enverrai le film avant sa sortie publique. Ce n'est pas une faveur : votre prise était juste.
+
+{VARIANTE NON RETENU}
+Votre voix n'a pas été retenue pour ce rôle.
+
+Je veux vous dire ce que ça n'est pas : un jugement sur votre timbre. Il y avait <span class="tok">{{nb_candidatures}}</span> candidatures pour 4 places, et la décision s'est jouée sur des détails de souffle autant que sur la justesse.
+
+Ce que ça a été en revanche : <span class="tok">{{nb_votes}}</span> personnes ont écouté votre version. Elles ont découvert le film par vous. C'est loin d'être rien.
+
+Le prochain casting ouvre dans quelques semaines, avec des rôles plus faciles à aborder. Vous serez prévenu en premier — et votre prise aura changé entre-temps, c'est la seule chose à retenir.
+
+Commun :
+<span class="cta-line">Écouter les voix retenues → {{lien_casting}}</span>
+
+<span class="tok">{{prenom_expediteur}}</span>
+
+Se désinscrire : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar"><button class="btn" data-copy="b5">📋 Copier le texte</button><span class="note">Deux variantes, un seul email : la liste de refus est la plus précieuse pour le casting suivant.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SÉQUENCE C ================= -->
+<section class="seq wrap" style="padding-top:0">
+  <div class="seqhead">
+    <span class="chip acc">Séquence C</span>
+    <h2>Les abonnés du studio</h2>
+    <p>Séquences basées sur un seul principe : on ne demande jamais de payer avant d'avoir montré le résultat.</p>
+  </div>
+
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">C1</div>
+      <div class="t">
+        <h4>Bienvenue — votre premier film <span class="chip ok">J0 · immédiat</span></h4>
+        <div class="sub">Objectif : activation. Un utilisateur qui a créé un projet a 5× plus de chances de payer.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet A</div><div class="v"><b>Votre premier film est à 3 clics</b></div></div>
+      <div class="fieldrow"><div class="k">Objet B</div><div class="v">90 secondes, montre en main</div></div>
+      <div class="pre" id="c1">Bonjour <span class="tok">{{prenom}}</span>,
+
+Votre compte est ouvert. Un projet de démonstration est déjà chargé : « Deux Mondes », quatre scènes, 12 langues prêtes à générer.
+
+Pour voir ce que fait CinéLingua, un seul bouton :
+
+<span class="cta-line">Ouvrir mon projet → {{lien_studio}}</span>
+
+Cliquez sur « Analyser & découper ». Le scénario se transforme en liste de plans, avec durées, mouvements de caméra et prompts prêts pour Midjourney ou Runway. C'est la partie qui prend d'ordinaire deux jours.
+
+90 secondes, chrono en main. Si vous bloquez, répondez à cet email : c'est moi qui lis.
+
+<span class="tok">{{prenom_expediteur}}</span>
+
+Se désinscrire : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar"><button class="btn" data-copy="c1">📋 Copier le texte</button></div>
+    </div>
+  </div>
+
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">C2</div>
+      <div class="t">
+        <h4>Le même plan, quatre langues <span class="chip blue">J2</span></h4>
+        <div class="sub">Objectif : désir. Montrer le résultat, pas expliquer la fonction.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet A</div><div class="v"><b>Un plan. Quatre langues. Douze minutes.</b></div></div>
+      <div class="fieldrow"><div class="k">Objet B</div><div class="v">C'est ce que ça donne quand on double avec l'IA</div></div>
+      <div class="pre" id="c2">Bonjour <span class="tok">{{prenom}}</span>,
+
+Une seule chose à regarder aujourd'hui : le même plan, en français, en anglais, en arabe et en japonais.
+
+<span class="cta-line">Voir les quatre versions → {{lien_demo}}</span>
+
+Ce qui est intéressant n'est pas la traduction. C'est que les quatre répliques ont la même durée — c'est ce qui permet de doubler un film sans que les lèvres soient désynchronisées. CinéLingua calibre les traductions pour ça.
+
+Pour un réalisateur, ça change une chose simple : un court métrage peut exister dans quatre pays avant Noël, sans tourner une seconde de plus.
+
+<span class="tok">{{prenom_expediteur}}</span>
+
+Se désinscrire : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar"><button class="btn" data-copy="c2">📋 Copier le texte</button></div>
+    </div>
+  </div>
+
+  <div class="mail">
+    <div class="mhead">
+      <div class="mnum">C3</div>
+      <div class="t">
+        <h4>« Je n'ai pas d'équipe » <span class="chip blue">J5</span></h4>
+        <div class="sub">Objectif : lever les trois objections, une par paragraphe. Puis une seule invitation.</div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="fieldrow"><div class="k">Objet A</div><div class="v"><b>« Je n'ai pas d'équipe, ni le temps »</b></div></div>
+      <div class="fieldrow"><div class="k">Objet B</div><div class="v">Trois raisons de ne pas y arriver (et pourquoi elles sont fausses)</div></div>
+      <div class="pre" id="c3">Bonjour <span class="tok">{{prenom}}</span>,
+
+Trois phrases que je lis chaque semaine. Je réponds aux trois.
+
+« Je n'ai pas d'équipe. »
+CinéLingua n'en demande pas : le découpage, les prompts, les traductions et les sous-titres sont générés. Vous restez seul juge, jamais seul exécutant.
+
+« Je ne sais pas monter. »
+Le montage se fait dans l'outil : durée des plans, ordre, prévisualisation dans la langue choisie. Pour le fichier final, une commande ffmpeg est fournie — copier-coller, rien de plus.
+
+« Et si je veux arrêter ? »
+Vous arrêtez en un clic. Pas de crédits qui expirent, pas de frais de sortie. Et vos films restent les vôtres : vos fichiers ne sont pas stockés chez nous.
+
+Si vous voulez tester sans engagement, l'essai est de 7 jours et ne demande pas de carte.
+
+<span class="cta-line">Reprendre là où je m'étais arrêté → {{lien_studio}}</span>
+
+<span class="tok">{{prenom_expediteur}}</span>
+
+Se désinscrire : <span class="tok">{{lien_desinscription}}</span></div>
+      <div class="copybar"><button class="btn" data-copy="c3">📋 Copier le texte</button><span class="note">Aucune fausse urgence, aucun compte à rebours. Un produit qui doit convaincre par la peur ne convainc pas longtemps.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= A/B OBJETS ================= -->
+<section class="wrap">
+  <div class="eyebrow">Optimisation</div>
+  <h2 style="margin:10px 0 6px">Les objets : ce qui décide de l'ouverture</h2>
+  <p class="dim" style="margin-bottom:16px;max-width:62ch">Testez un objet sur deux moitiés de liste. Le gagnant se juge au <b style="color:#fff">taux d'ouverture</b>, mais surtout au taux de clic : un objet curieux qui n'intéresse pas les bonnes personnes ne sert à rien.</p>
+  <table>
+    <thead><tr><th>Email</th><th>Objet A (direct)</th><th>Objet B (personnel)</th></tr></thead>
+    <tbody>
+      <tr><td class="b">A1 Bienvenue</td><td>C'est noté — le film arrive avant tout le monde</td><td>Votre place est réservée</td></tr>
+      <tr><td class="b">A2 La voix manquante</td><td>Le rôle de {{role}} n'a pas encore votre voix</td><td>Vous avez voté. Et si vous passiez de l'autre côté ?</td></tr>
+      <tr><td class="b">A3 Dernière semaine</td><td>Le casting ferme dans 4 jours</td><td>Après {{date}}, il sera trop tard</td></tr>
+      <tr><td class="b">A4 Le film</td><td>Le film est là (48 h avant)</td><td>« Trente Secondes », en 12 langues</td></tr>
+      <tr><td class="b">B2 Votre lien</td><td>Votre voix est en ligne — voilà votre lien</td><td>Vous êtes candidat. Le premier jour décide de tout.</td></tr>
+      <tr><td class="b">B3 Compteur</td><td>{{nb_votes}} votes — {{place}}e</td><td>Deux votes d'écart avec le premier</td></tr>
+      <tr><td class="b">C1 Activation</td><td>Votre premier film est à 3 clics</td><td>90 secondes, montre en main</td></tr>
+    </tbody>
+  </table>
+  <div style="background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:14px;font-size:13.5px;color:#cfd7e6">
+    <b style="color:var(--gold)">Ce qui ne marche jamais :</b> « Ne manquez pas… », « Dernière chance ! », les majuscules dans l'objet, les emojis en début d'objet, et les objets de plus de 55 caractères (coupés sur mobile). Le meilleur objet ressemble à un message d'une personne que l'on connaît.
+  </div>
+</section>
+
+<!-- ================= RÈGLES ================= -->
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow">Avant d'envoyer</div>
+  <h2 style="margin:10px 0 14px">Délivrabilité et conformité</h2>
+  <div class="rules">
+    <div class="rule"><h4>📮 Technique</h4><ul>
+      <li>Un sous-domaine d'envoi dédié (ex. <i>mail.cinelingua.fr</i>)</li>
+      <li>SPF, DKIM et DMARC configurés — sans ça, 30 % des emails partent en spam</li>
+      <li>Un lien de désinscription visible dans chaque email</li>
+      <li>Un vrai expéditeur : <i>Prénom &lt;bonjour@…&gt;</i>, pas « noreply »</li>
+      <li>Réponses possibles : c'est le meilleur signal de qualité pour les messageries</li>
+    </ul></div>
+    <div class="rule"><h4>⚖️ Conformité (RGPD)</h4><ul>
+      <li>Consentement explicite à l'inscription, horodaté</li>
+      <li>Un seul clic pour se désinscrire, sans justification</li>
+      <li>Suppression totale sur demande (données + audio)</li>
+      <li>Autorisation parentale conservée pour les candidats mineurs</li>
+      <li>Ne jamais envoyer la même adresse à une liste achetée : illégal et destructeur</li>
+    </ul></div>
+    <div class="rule"><h4>✍️ Ton</h4><ul>
+      <li>Un seul objectif par email, une seule action</li>
+      <li>Phrases courtes, pas de superlatifs, aucune promesse floue</li>
+      <li>On dit « je », on répond vraiment aux réponses</li>
+      <li>La personnalisation sert à <b>aider</b> (le rôle, le compteur), jamais à manipuler</li>
+      <li>Chiffres réels uniquement</li>
+    </ul></div>
+    <div class="rule"><h4>📊 Ce qu'il faut mesurer</h4><ul>
+      <li>Ouverture (<span class="good">&gt; 45 %</span> sur une liste chaude)</li>
+      <li>Clic (<span class="good">&gt; 12 %</span> séquence votants, <span class="good">&gt; 25 %</span> sur B2)</li>
+      <li>Désinscription (<span class="bad">&gt; 0,8 % = trop de fréquence</span>)</li>
+      <li>Candidatures issues d'un email (le seul chiffre qui compte vraiment)</li>
+      <li>Réponses reçues — le meilleur indice de qualité d'une séquence</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="foot">
+    <span class="logo" style="font-size:13px"><span class="mark" style="width:24px;height:24px;border-radius:7px;font-size:11px">C</span> CinéLingua</span>
+    <span class="dim">Kit emails v1 · 12 emails · textes originaux · variables à remplacer avant envoi</span>
+  </div>
+<div style="max-width:1100px;margin:0 auto;padding:0 20px 26px;font-size:12.5px;color:#8b98ae">Studio : <a href="CineLingua.html" style="color:#ffd8a8;font-weight:700">ouvrir CinéLingua →</a></div></footer>
+
+<div class="toast" id="toast"></div>
+<script>
+const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2200); };
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.onclick = async () => {
+    const el = document.getElementById(btn.dataset.copy);
+    if (!el) return;
+    const txt = el.innerText.replace(/\u00a0/g, ' ').trim();
+    try { await navigator.clipboard.writeText(txt); toast('Copié ✓ — remplacez les {{variables}}'); }
+    catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Texte sélectionné — Ctrl/Cmd+C'); }
+  };
+});
+</script>
+</body>
+</html>

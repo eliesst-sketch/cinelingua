@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CinéLingua — Créez et doublez vos films en 12 langues | Studio IA</title>
+<meta name="description" content="Du scénario au film fini, en 12 langues. Créez vos films avec l'IA, doublez-les en quelques minutes et exportez sous-titres, storyboard et doublage. Essai gratuit.">
+<style>
+:root{
+  --bg:#080910;--bg2:#0c0e16;--card:#12151f;--line:#232838;--txt:#eef2fa;--dim:#98a3bb;
+  --acc:#ffb020;--acc2:#ff6a3d;--ok:#37d39b;--blue:#6c93ff;--gold:#ffd8a8;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;line-height:1.1;letter-spacing:-.025em;font-weight:800}
+h1{font-size:clamp(34px,5.4vw,68px)}
+h2{font-size:clamp(26px,3.6vw,44px)}
+h3{font-size:19px}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.grad{background:linear-gradient(100deg,#fff 10%,var(--gold) 55%,var(--acc2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dim{color:var(--dim)}
+.center{text-align:center}
+section{padding:clamp(56px,8vw,110px) 0;position:relative}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);background:rgba(8,9,16,.72);border-bottom:1px solid rgba(35,40,56,.8)}
+.nav{max-width:var(--max);margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:26px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em;font-size:17px}
+.logo .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));
+  display:grid;place-items:center;color:#1a1206;font-weight:900;box-shadow:0 8px 22px rgba(255,106,61,.35)}
+.nav .links{display:flex;gap:24px;margin-left:auto;font-size:14.5px;color:var(--dim)}
+.nav .links a:hover{color:var(--txt)}
+@media(max-width:820px){.nav .links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;
+  padding:12px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;
+  transition:.18s;white-space:nowrap;font-family:inherit;color:var(--txt)}
+.btn:hover{transform:translateY(-2px);border-color:#39425c}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#20140a;border:0;box-shadow:0 12px 30px rgba(255,140,50,.3)}
+.btn.p:hover{filter:brightness(1.07)}
+.btn.lg{padding:16px 28px;font-size:16.5px;border-radius:14px}
+.btn.sm{padding:9px 14px;font-size:14px;border-radius:10px}
+.btn.ghost{background:transparent}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(40px,6vw,78px) 0 clamp(50px,7vw,90px);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto -10%;height:80%;
+  background:radial-gradient(60% 60% at 20% 0%,rgba(255,176,32,.16),transparent 70%),radial-gradient(55% 55% at 85% 10%,rgba(108,147,255,.14),transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,4vw,56px);align-items:center;position:relative}
+@media(max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.badge{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.02em;
+  padding:7px 14px;border-radius:999px;border:1px solid #2c3348;background:rgba(255,176,32,.07);color:var(--gold)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.hero h1{margin:20px 0 18px}
+.hero .sub{font-size:clamp(16px,1.6vw,19.5px);color:#c2cadb;max-width:33ch}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 16px}
+.microcopy{font-size:13px;color:#7b87a1;display:flex;gap:16px;flex-wrap:wrap}
+.microcopy span:before{content:"✓ ";color:var(--ok)}
+
+/* mock player */
+.player{position:relative;border-radius:18px;overflow:hidden;border:1px solid #2a3145;box-shadow:0 40px 90px rgba(0,0,0,.6);background:#000}
+.player img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.player:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.72))}
+.pbar{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;z-index:2}
+.track{height:5px;border-radius:6px;background:rgba(255,255,255,.24);overflow:hidden}
+.track i{display:block;height:100%;width:38%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:6px}
+.pmeta{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:#cfd6e6}
+.sub-chip{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:3px 9px;font-weight:700}
+.caption{position:absolute;left:0;right:0;bottom:76px;text-align:center;padding:0 18px;font-weight:700;
+  text-shadow:0 2px 14px #000,0 0 3px #000;z-index:2;font-size:clamp(13px,1.5vw,17px);line-height:1.35}
+.caption .who{display:block;font-size:.78em;letter-spacing:.06em;color:var(--gold);margin-bottom:2px}
+.dubs{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.dubs button{font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:8px;border:1px solid var(--line);
+  background:#11141d;color:#a9b3c9;cursor:pointer;transition:.15s}
+.dubs button:hover{color:#fff;border-color:#39425c}
+.dubs button.on{background:linear-gradient(135deg,rgba(255,176,32,.2),rgba(255,106,61,.16));border-color:var(--acc);color:#ffe0b3}
+
+/* ---------- logos / stats ---------- */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);padding:22px 0}
+.strip .in{display:flex;gap:14px 34px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13px;color:#7d879e}
+.strip b{color:#dfe5f2;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat b{display:block;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;background:linear-gradient(135deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{color:var(--dim);font-size:13px}
+
+/* ---------- cards ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:linear-gradient(180deg,#141824,#0f121b);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.2s}
+.card:hover{border-color:#333d56;transform:translateY(-3px)}
+.card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+  background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.24);margin-bottom:14px}
+.card p{color:var(--dim);font-size:14.5px;margin-top:8px}
+.step-n{font:800 13px/1 ui-monospace,monospace;color:#4b5670;letter-spacing:.1em}
+
+/* ---------- showcase ---------- */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.shot img{aspect-ratio:16/9;object-fit:cover;transition:.5s}
+.shot:hover img{transform:scale(1.06)}
+.shot .ov{position:absolute;inset:auto 0 0 0;padding:10px 12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));font-size:11.5px;color:#cfd6e6}
+.shot .tagx{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.14);
+  border-radius:6px;padding:2px 7px;font:700 10px ui-monospace,monospace;color:var(--acc)}
+
+/* ---------- pricing ---------- */
+.lchip{display:inline-flex;align-items:center;gap:7px;background:#171c28;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:#cdd5e6}
+.lchip b{font:800 10.5px ui-monospace,monospace;letter-spacing:.08em;color:var(--acc)}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+@media(max-width:900px){.prices{grid-template-columns:minmax(0,1fr)}}
+.price{background:linear-gradient(180deg,#141824,#0d1018);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;position:relative}
+.price.best{border-color:var(--acc);box-shadow:0 24px 60px rgba(255,140,50,.16);background:linear-gradient(180deg,#1a1720,#0f1119)}
+.price .flag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--acc),var(--acc2));
+  color:#20140a;font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:5px 13px;border-radius:999px;text-transform:uppercase}
+.price h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.price .amt{font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-.03em;margin:10px 0 2px}
+.price .amt small{font-size:14px;font-weight:600;color:var(--dim);letter-spacing:0}
+.price ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:9px;font-size:14.2px;color:#c7cfe0}
+.price ul li:before{content:"✓";color:var(--ok);font-weight:800;margin-right:9px}
+.price ul li.no{color:#5c6579}.price ul li.no:before{content:"–";color:#4b5468}
+.price .btn{width:100%;margin-top:auto}
+.year{font-size:12.5px;color:var(--ok);font-weight:700}
+
+/* ---------- faq ---------- */
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--acc);font-weight:800;font-size:19px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--dim);font-size:14.5px;margin-top:10px}
+
+/* ---------- final cta ---------- */
+.final{background:
+  radial-gradient(70% 90% at 50% 0%,rgba(255,176,32,.16),transparent 70%),
+  linear-gradient(180deg,#0c0e16,#080910);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.field{display:flex;gap:10px;max-width:520px;margin:26px auto 12px;flex-wrap:wrap}
+.field input{flex:1;min-width:220px;font:inherit;padding:15px 17px;border-radius:13px;border:1px solid #2b3346;background:#0c0f17;color:var(--txt);outline:none}
+.field input:focus{border-color:#46527a}
+.field .btn{flex:none}
+footer{padding:38px 0;color:#6f7a92;font-size:13.5px}
+.foot-in{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.foot-in a:hover{color:var(--txt)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;background:#1c2333;border:1px solid #303a52;
+  padding:11px 20px;border-radius:11px;font-weight:700;font-size:14px;z-index:99;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top"><span class="mark">C</span> CinéLingua</a>
+    <nav class="links">
+      <a href="#comment">Comment ça marche</a>
+      <a href="#langues">Langues</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn sm" href="casting.html">Le casting</a>
+    <a class="btn sm" href="CineLingua.html">Ouvrir le studio</a>
+    <a class="btn sm p" href="#tarifs">Essai gratuit</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> Nouveau : doublage automatique en 12 langues</span>
+      <h1>Faites votre film.<br><span class="grad">Dans 12 langues.</span></h1>
+      <p class="sub">CinéLingua transforme un scénario en film sous-titré et doublé : découpage, storyboard, voix, montage et export. <b style="color:#fff">Sans équipe, sans studio.</b></p>
+      <div class="cta-row">
+        <a class="btn p lg" href="#tarifs">Commencer gratuitement →</a>
+        <a class="btn lg ghost" href="CineLingua.html">Voir le studio en 2 min</a>
+      </div>
+      <div class="microcopy">
+        <span>Sans carte bancaire</span><span>Prêt en 5 minutes</span><span>Vos droits conservés</span>
+      </div>
+      <div class="dubs">
+        <button class="on" data-lang="fr">🇫🇷 Français</button>
+        <button data-lang="en">🇬🇧 English</button>
+        <button data-lang="es">🇪🇸 Español</button>
+        <button data-lang="ar">🇲🇦 العربية</button>
+        <button data-lang="de">🇩🇪 Deutsch</button>
+        <button data-lang="ja">🇯🇵 日本語</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="player">
+        <img src="assets/hero.jpg" alt="Scène du film de démonstration Deux Mondes : une femme écrit dans un carnet dans un café parisien, la nuit">
+        <div class="caption" id="cap"><span class="who">MARIE</span>Tu avais dit huit heures. Il est neuf.</div>
+        <div class="pbar">
+          <div class="track"><i></i></div>
+          <div class="pmeta">
+            <span class="sub-chip" id="chip">FR</span>
+            <span>Deux Mondes</span><span class="dim">·</span><span class="dim">court métrage · 1:57</span>
+          </div>
+        </div>
+      </div>
+      <p class="center" style="font-size:12.5px;color:#6f7a92;margin-top:12px">Démo réelle générée dans CinéLingua — changez de langue ci-contre.</p>
+    </div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap in">
+    <span>Compatible avec vos outils :</span>
+    <b>Runway</b><b>Kling</b><b>Veo</b><b>Sora</b><b>Midjourney</b><b>ElevenLabs</b><b>HeyGen</b><b>CapCut</b><b>Premiere</b>
+  </div>
+</div>
+
+<!-- ============ STATS ============ -->
+<section id="resultats">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>-92 %</b><small>de temps sur le découpage et les sous-titres</small></div>
+      <div class="stat"><b>12</b><small>langues prêtes à l'export</small></div>
+      <div class="stat"><b>8 étapes</b><small>du scénario au fichier final</small></div>
+      <div class="stat"><b>0 €</b><small>pour commencer, sans carte</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMENT ============ -->
+<section style="padding:0 0 clamp(40px,6vw,70px)">
+  <div class="wrap">
+    <div style="background:linear-gradient(135deg,rgba(255,176,32,.14),rgba(255,106,61,.08));border:1px solid rgba(255,176,32,.32);border-radius:20px;padding:clamp(20px,3vw,32px);display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <div style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#ffd8a8;background:rgba(255,176,32,.14);border:1px solid rgba(255,176,32,.32);border-radius:999px;padding:5px 12px">🎬 Casting ouvert</div>
+        <h2 style="font-size:clamp(22px,3vw,32px);margin-top:14px">Et si votre voix était dans le film ?</h2>
+        <p style="color:#c2cadb;margin-top:10px;max-width:56ch;font-size:15px">« Trente Secondes » : le premier court métrage dont les rôles sont distribués par le public. Enregistrez 20 secondes depuis votre téléphone, dans votre langue — et entrez peut-être au générique.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn p lg" href="casting.html">Participer au casting →</a><a class="btn lg ghost" href="scene.html">Lire la scène</a></div>
+    </div>
+  </div>
+</section>
+<section id="comment" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="center" style="max-width:720px;margin:0 auto 46px">
+      <span class="step-n">COMMENT ÇA MARCHE</span>
+      <h2 style="margin-top:12px">Huit étapes. Un film.<br><span class="grad">Zéro logiciel à installer.</span></h2>
+      <p class="dim" style="margin-top:14px">Tout se passe dans votre navigateur. Vos données restent chez vous, vous gardez les droits sur vos oeuvres.</p>
+    </div>
+    <div class="grid3">
+      <div class="card reveal"><div class="ic">📝</div><h3>1. Scénario</h3><p>Collez votre script au format scénario. CinéLingua détecte scènes, décors et répliques en un clic.</p></div>
+      <div class="card reveal"><div class="ic">🎬</div><h3>2. Découpage</h3><p>Plans, mouvements de caméra et durées générés automatiquement, modifiables ligne par ligne.</p></div>
+      <div class="card reveal"><div class="ic">🖼️</div><h3>3. Storyboard</h3><p>Un prompt image et un prompt vidéo optimisés par plan, prêts pour Midjourney, Runway ou Kling.</p></div>
+      <div class="card reveal"><div class="ic">🌍</div><h3>4. Traduction</h3><p>Le scénario passe en 12 langues avec un simple prompt à valider. Import en un clic.</p></div>
+      <div class="card reveal"><div class="ic">🎙️</div><h3>5. Doublage</h3><p>Une voix par personnage, écoute immédiate, export des lignes pour ElevenLabs.</p></div>
+      <div class="card reveal"><div class="ic">✂️</div><h3>6. Montage</h3><p>Timeline visuelle, prévisualisation plan par plan dans la langue choisie, réordonnancement.</p></div>
+      <div class="card reveal"><div class="ic">💬</div><h3>7. Sous-titres</h3><p>SRT et VTT par langue, contrôle du rythme de lecture pour un confort parfait.</p></div>
+      <div class="card reveal"><div class="ic">📦</div><h3>8. Export</h3><p>Scénario, découpage CSV, storyboard, sous-titres, doublage et projet complet.</p></div>
+      <div class="card reveal" style="background:linear-gradient(135deg,rgba(255,176,32,.12),rgba(255,106,61,.07));border-color:rgba(255,176,32,.3)">
+        <div class="ic">⚡</div><h3>Et votre film avec ffmpeg</h3><p style="color:#d7c7ae">Les commandes prêtes à copier pour assembler plans, doublage et sous-titres en un fichier MP4.</p>
+        <a class="btn sm" style="margin-top:16px" href="CineLingua.html">Ouvrir le studio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOWCASE ============ -->
+<section id="langues">
+  <div class="wrap">
+    <div style="display:flex;gap:24px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:32px">
+      <div>
+        <span class="step-n">LE MÊME FILM, PARTOUT</span>
+        <h2 style="margin-top:12px">Une scène, douze publics</h2>
+        <p class="dim" style="margin-top:10px;max-width:52ch">Chaque langue est une piste de doublage et un fichier de sous-titres. Idéal pour les festivals, la VOD et les réseaux sociaux.</p>
+      </div>
+      <a class="btn" href="#tarifs">Essayer gratuitement →</a>
+    </div>
+    <div class="gallery">
+      <div class="shot reveal"><img src="assets/hero.jpg" alt="Plan 1 : le café"><span class="tagx">PL 01</span><div class="ov">Le café des Deux Mondes · nuit</div></div>
+      <div class="shot reveal"><img src="assets/still2.jpg" alt="Plan 2 : les toits de Paris à l'aube"><span class="tagx">PL 02</span><div class="ov">Les toits de Paris · aube</div></div>
+      <div class="shot reveal"><img src="assets/still4.jpg" alt="Plan 3 : le marché de nuit"><span class="tagx">PL 03</span><div class="ov">Marché de nuit · Marrakech</div></div>
+      <div class="shot reveal"><img src="assets/still3.jpg" alt="Plan 4 : le pont sur la Seine"><span class="tagx">PL 04</span><div class="ov">Pont sur la Seine · jour</div></div>
+    </div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card"><h3>Langues disponibles</h3>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">
+          <span class="lchip"><b>FR</b> Français</span><span class="lchip"><b>EN</b> English</span>
+          <span class="lchip"><b>ES</b> Español</span><span class="lchip"><b>DE</b> Deutsch</span>
+          <span class="lchip"><b>IT</b> Italiano</span><span class="lchip"><b>PT</b> Português</span>
+          <span class="lchip"><b>AR</b> العربية</span><span class="lchip"><b>ZH</b> 中文</span>
+          <span class="lchip"><b>JA</b> 日本語</span><span class="lchip"><b>RU</b> Русский</span>
+          <span class="lchip"><b>HI</b> हिन्दी</span><span class="lchip"><b>KO</b> 한국어</span>
+        </div>
+      </div>
+      <div class="card"><h3>Pour qui ?</h3>
+        <p style="margin-top:12px;color:var(--dim);font-size:14.5px">
+          Réalisateurs indépendants · agences et studios · créateurs YouTube et TikTok · écoles de cinéma · marques et associations · producteurs qui veulent tester un marché avant de tourner.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="tarifs" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="center" style="max-width:680px;margin:0 auto 44px">
+      <span class="step-n">TARIFS</span>
+      <h2 style="margin-top:12px">Commencez gratuitement.<br><span class="grad">Passez à la vitesse supérieure quand vous voulez.</span></h2>
+      <p class="dim" style="margin-top:14px">Sans engagement, résiliable en un clic. <span class="year">-20 % avec le paiement annuel.</span></p>
+    </div>
+    <div class="prices">
+      <div class="price reveal">
+        <h3>Découverte</h3>
+        <div class="amt">0 € <small>/ pour toujours</small></div>
+        <p class="dim" style="font-size:13.5px">Pour tester le studio complet.</p>
+        <ul>
+          <li>1 projet actif</li>
+          <li>Découpage et storyboard illimités</li>
+          <li>3 langues</li>
+          <li>Sous-titres SRT / VTT</li>
+          <li class="no">Voix clonées</li>
+          <li class="no">Export vidéo assisté</li>
+        </ul>
+        <a class="btn" href="CineLingua.html">Ouvrir le studio</a>
+      </div>
+      <div class="price best reveal">
+        <span class="flag">Le plus choisi</span>
+        <h3>Créateur</h3>
+        <div class="amt">19 € <small>/ mois</small></div>
+        <p class="dim" style="font-size:13.5px">Pour les créateurs et réalisateurs indépendants.</p>
+        <ul>
+          <li>Projets illimités</li>
+          <li>12 langues, doublage inclus</li>
+          <li>Voix clonées et voix par personnage</li>
+          <li>Traduction assistée illimitée</li>
+          <li>Storyboard et prompts avancés</li>
+          <li>Support prioritaire par email</li>
+        </ul>
+        <a class="btn p" href="#essai">Essayer 7 jours →</a>
+      </div>
+      <div class="price reveal">
+        <h3>Studio</h3>
+        <div class="amt">79 € <small>/ mois</small></div>
+        <p class="dim" style="font-size:13.5px">Pour les agences et les équipes de production.</p>
+        <ul>
+          <li>Tout Créateur, en illimité</li>
+          <li>5 membres d'équipe</li>
+          <li>Export vidéo assisté (ffmpeg)</li>
+          <li>Rendu vertical 9:16 automatique</li>
+          <li>Modèles de films et chartes de marque</li>
+          <li>Accompagnement dédié</li>
+        </ul>
+        <a class="btn" href="#essai">Réserver une démo →</a>
+      </div>
+    </div>
+    <p class="center dim" style="font-size:13px;margin-top:22px">Prix de lancement. Les générations d'images et de vidéos sont facturées par les outils tiers (Runway, Kling, Midjourney…), jamais par CinéLingua.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap" style="max-width:840px">
+    <div style="margin-bottom:34px">
+      <span class="step-n">QUESTIONS FRÉQUENTES</span>
+      <h2 style="margin-top:12px">Tout ce qu'on nous demande</h2>
+    </div>
+    <details open><summary>Faut-il savoir monter ou parler plusieurs langues ?</summary><p>Non. CinéLingua génère le découpage, les prompts, les traductions et les sous-titres. Vous validez, vous ajustez, vous exportez. La courbe d'apprentissage est de quelques minutes.</p></details>
+    <details><summary>Mes droits sur le film sont-ils protégés ?</summary><p>Oui. Vous restez propriétaire de vos scénarios, de vos images et de vos exports. L'application fonctionne dans votre navigateur : vos fichiers ne sont pas stockés sur nos serveurs.</p></details>
+    <details><summary>Combien coûte la génération des images et des vidéos ?</summary><p>Les plans animés sont générés par des outils tiers (Runway, Kling, Veo…), facturés à l'usage. Comptez 150 à 600 € pour 5 minutes de film généré. CinéLingua optimise vos prompts pour réduire les essais ratés.</p></details>
+    <details><summary>Est-ce que je peux importer mon propre tournage ?</summary><p>Oui : importez vos images par plan, gardez vos rushes pour le montage final. CinéLingua sert alors de chef d'orchestre : découpage, langues, doublage, sous-titres.</p></details>
+    <details><summary>Combien de temps pour un court métrage doublé ?</summary><p>Un projet de 5 minutes se découpe, se traduit et se sous-titre en une à deux heures. La génération des plans par les outils tiers reste l'étape la plus longue.</p></details>
+    <details><summary>Puis-je résilier à tout moment ?</summary><p>Oui, en un clic depuis votre compte. Aucun engagement, aucun frais de sortie. L'offre Découverte reste gratuite pour toujours.</p></details>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section id="essai" class="final">
+  <div class="wrap center">
+    <span class="badge"><span class="dot"></span> Essai gratuit de 7 jours — sans carte bancaire</span>
+    <h2 style="margin:20px auto 0;max-width:20ch">Votre premier film multilingue <span class="grad">dès ce soir.</span></h2>
+    <p class="dim" style="margin-top:16px;max-width:50ch;margin-left:auto;margin-right:auto">Ouvrez le studio, collez votre scénario, choisissez vos langues. Le reste, c'est nous.</p>
+    <form class="field" onsubmit="return signup(event)">
+      <input id="email" type="email" required placeholder="votre@email.com" aria-label="Votre email">
+      <button class="btn p" type="submit">Créer mon compte →</button>
+    </form>
+    <p style="font-size:12.5px;color:#6f7a92">En continuant, vous acceptez nos conditions d'utilisation. Désinscription en un clic.</p>
+    <div style="margin-top:34px"><a class="btn lg ghost" href="CineLingua.html">Ou explorer librement le studio →</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="logo" style="font-size:15px"><span class="mark" style="width:26px;height:26px;border-radius:8px;font-size:13px">C</span> CinéLingua</div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <a href="#comment">Fonctionnement</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a>
+      <a href="scene.html">La scène</a>
+    </div>
+    <div>© 2026 CinéLingua · Fait pour les réalisateurs</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- démo de doublage dans le hero ---------- */
+const CAPTIONS = {
+  fr: ['Tu avais dit huit heures. Il est neuf.', 'MARIE'],
+  en: ["You said eight o'clock. It's nine.", 'MARIE'],
+  es: ['Dijiste a las ocho. Son las nueve.', 'MARIE'],
+  ar: ['قلتِ الثامنة. إنها التاسعة.', 'ماري'],
+  de: ['Du sagtest acht Uhr. Es ist neun.', 'MARIE'],
+  ja: ['８時って言ったでしょ。もう９時よ。', 'マリー']
+};
+const CHIPS = { fr: 'FR', en: 'EN', es: 'ES', ar: 'AR', de: 'DE', ja: 'JP' };
+function setLang(code) {
+  const [txt, who] = CAPTIONS[code];
+  const cap = document.getElementById('cap');
+  cap.innerHTML = '<span class="who">' + who + '</span>' + txt;
+  cap.style.direction = code === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('chip').textContent = CHIPS[code];
+  document.querySelectorAll('.dubs button').forEach(b => b.classList.toggle('on', b.dataset.lang === code));
+  let i = 0;
+  clearInterval(window._typeT);
+  window._typeT = setInterval(() => {
+    i += 2;
+    cap.innerHTML = '<span class="who">' + who + '</span>' + txt.slice(0, i) + (i < txt.length ? '<span style="opacity:.4">▌</span>' : '');
+    if (i >= txt.length) clearInterval(window._typeT);
+  }, 28);
+}
+document.querySelectorAll('.dubs button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+setTimeout(() => setLang('fr'), 500);
+// rotation automatique douce
+let rot = ['fr', 'en', 'es', 'ar', 'de', 'ja'], ri = 0;
+setInterval(() => {
+  if (document.hidden) return;
+  ri = (ri + 1) % rot.length;
+  const b = document.querySelector('.dubs button[data-lang="' + rot[ri] + '"]');
+  if (b) b.click();
+}, 5200);
+
+/* ---------- animation d'apparition ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- formulaire ---------- */
+function signup(e) {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  if (!email) return false;
+  const t = document.getElementById('toast');
+  t.textContent = 'Merci ! Ouverture du studio pour ' + email;
+  t.classList.add('on');
+  setTimeout(() => { window.location.href = 'CineLingua.html'; }, 1100);
+  return false;
+}
+
+/* ---------- preuve sociale dynamique (démo) ---------- */
+(function social() {
+  const names = ['Amina', 'Lucas', 'Sofia', 'Karim', 'Elena', 'Tom', 'Yuki', 'Fatou'];
+  const acts = ['vient de doubler un court métrage en 4 langues', 'a exporté un storyboard de 42 plans', 'a terminé un film de 12 minutes', 'vient de publier sa version sous-titrée en 6 langues'];
+  let n = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const el = document.createElement('div');
+    el.style.cssText = 'position:fixed;left:20px;bottom:20px;z-index:80;background:#141824;border:1px solid #2a3145;border-radius:12px;padding:11px 16px;font-size:13px;color:#cfd6e6;box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(14px);transition:.35s;max-width:300px';
+    el.innerHTML = '<b style="color:#ffd8a8">' + names[n % names.length] + '</b> ' + acts[(n * 3) % acts.length];
+    document.body.appendChild(el);
+    requestAnimationFrame(() => { el.style.opacity = 1; el.style.transform = 'none'; });
+    setTimeout(() => { el.style.opacity = 0; el.style.transform = 'translateY(14px)'; setTimeout(() => el.remove(), 400); }, 4200);
+    n++;
+  }, 11000);
+})();
+</script>
+</body>
+</html>

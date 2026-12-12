@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CinéLingua — le site est en ligne</title>
+<style>
+:root{--bg:#080a10;--card:#12151f;--line:#242a3a;--txt:#eef2fa;--dim:#96a1b9;--acc:#ffb020;--acc2:#ff6a3d;--ok:#37d39b;--max:1080px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1000px 520px at 12% -12%,rgba(255,176,32,.12),transparent 62%),radial-gradient(760px 420px at 92% 4%,rgba(255,106,61,.10),transparent 60%),var(--bg);
+color:var(--txt);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+h1{margin:0;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.025em;font-weight:800}
+p{margin:0}a{color:inherit;text-decoration:none}
+.grad{background:linear-gradient(100deg,#fff 8%,#ffd8a8 52%,var(--acc2) 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font:800 11.5px ui-monospace,monospace;letter-spacing:.14em;color:#5f6b83;text-transform:uppercase}
+header{border-bottom:1px solid var(--line);background:rgba(8,10,16,.8);backdrop-filter:blur(12px)}
+.nav{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15.5px;white-space:nowrap;flex:none}
+.mark{width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#1a1206;font-weight:900;font-size:13px;flex:none}
+.chip{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(55,211,155,.13);border:1px solid rgba(55,211,155,.4);color:#9be9c9}
+.hero{padding:clamp(34px,6vw,64px) 0 clamp(24px,3vw,34px)}
+.lede{color:#c3ccdd;max-width:60ch;margin-top:14px;font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;padding:12px 18px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--txt);transition:.15s}
+.btn:hover{transform:translateY(-1px);border-color:#3d4a68}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#20140a;border:0;box-shadow:0 10px 26px rgba(255,140,50,.22)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;padding-bottom:20px}
+.card{background:linear-gradient(180deg,#141824,#0e1119);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:7px;transition:.16s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-2px);border-color:#3a4560;box-shadow:0 16px 36px rgba(0,0,0,.4)}
+.card .n{font:800 11px ui-monospace,monospace;color:var(--acc);letter-spacing:.1em}
+.card h3{margin:0;font-size:15.5px;letter-spacing:-.01em}
+.card p{font-size:12.8px;color:var(--dim);line-height:1.5}
+.card .u{margin-top:auto;font:700 11.5px ui-monospace,monospace;color:#6f8bc4;padding-top:6px}
+.card .tag{position:absolute;top:12px;right:12px;font-size:9.5px;font-weight:900;letter-spacing:.08em;padding:2px 7px;border-radius:999px;background:rgba(55,211,155,.15);color:#9be9c9;border:1px solid rgba(55,211,155,.35)}
+.card .tag.s{background:rgba(108,147,255,.14);color:#b9caff;border-color:rgba(108,147,255,.35)}
+.card .tag.o{background:rgba(255,176,32,.14);color:#ffd8a8;border-color:rgba(255,176,32,.35)}
+.note{background:rgba(255,176,32,.08);border:1px solid rgba(255,176,32,.3);border-radius:14px;padding:15px 17px;font-size:13.2px;color:#ffd8a8;margin:8px 0 30px;line-height:1.6}
+.note b{color:#fff}
+footer{border-top:1px solid var(--line);padding:20px 0 30px;color:#6f7a92;font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:640px){.nav .hide{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="/bienvenue"><span class="mark">C</span> CinéLingua</a>
+  <span class="chip">en ligne</span>
+  <span style="margin-left:auto"></span>
+  <a class="btn" href="/accueil">Le site public</a>
+  <a class="btn p" href="/casting">Le casting</a>
+</div></header>
+
+<div class="wrap hero">
+  <div class="eyebrow">Serveur actif · tout est branché</div>
+  <h1 style="margin-top:14px">Le site est <span class="grad">en ligne</span></h1>
+  <p class="lede">Les pages sont servies par le même serveur que l'API du casting. Le classement est branché sur de vrais enregistrements, les votes sont comptés en base. Voici la carte du site.</p>
+  <div class="cta">
+    <a class="btn p" href="/accueil">Voir le site public →</a>
+    <a class="btn" href="/casting">Participer au casting</a>
+    <a class="btn" href="/studio">Ouvrir le studio</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="note">
+    <b>Avant d'ouvrir au public :</b> changez <code style="color:#fff">MODERATION_TOKEN</code> et <code style="color:#fff">VOTE_SALT</code> (variables d'environnement), et servez le site en <b>HTTPS</b> — sans HTTPS, le micro du navigateur refuse de s'activer. La liste est dans <code style="color:#fff">RUNBOOK.md</code>, semaine J-7.
+  </div>
+
+  <div class="grid">
+    <a class="card" href="/accueil"><span class="tag">PUBLIC</span><div class="n">01</div><h3>Le site public</h3><p>Promesse, comment ça marche, 12 langues, tarifs, FAQ, formulaire d'essai.</p><div class="u">/accueil</div></a>
+    <a class="card" href="/casting"><span class="tag">PUBLIC</span><div class="n">02</div><h3>Le casting</h3><p>Choisir un rôle, enregistrer 4 secondes, écouter les autres, voter. Le classement vient de l'API.</p><div class="u">/casting</div></a>
+    <a class="card" href="/scene"><span class="tag">PUBLIC</span><div class="n">03</div><h3>La scène</h3><p>Les 4 répliques, le guide d'enregistrement en 3 réglages, les conseils de prise.</p><div class="u">/scene</div></a>
+    <a class="card" href="/studio"><span class="tag s">APP</span><div class="n">04</div><h3>Le studio CinéLingua</h3><p>9 onglets : scénario, doublage, sous-titres, montage, 12 langues. Fonctionne hors ligne.</p><div class="u">/studio</div></a>
+    <a class="card" href="/videos"><span class="tag o">KIT</span><div class="n">05</div><h3>Les 4 vidéos</h3><p>Scripts de tournage au téléphone, hooks, sous-titres, plan de publication.</p><div class="u">/videos</div></a>
+    <a class="card" href="/emails"><span class="tag o">KIT</span><div class="n">06</div><h3>Les 13 emails</h3><p>Séquences votants, candidats, abonnés. Bouton Copier sur chaque email.</p><div class="u">/emails</div></a>
+    <a class="card" href="/jour-j"><span class="tag o">KIT</span><div class="n">07</div><h3>Kit du jour J</h3><p>50 messages personnels, 12 réponses aux commentaires, 7 réponses aux objections.</p><div class="u">/jour-j</div></a>
+    <a class="card" href="/soir-j1"><span class="tag o">KIT</span><div class="n">08</div><h3>Checklist du soir J</h3><p>Une page A4 imprimable, 18 créneaux, cases à cocher, les 3 chiffres de 22 h.</p><div class="u">/soir-j1</div></a>
+    <a class="card" href="/deploiement"><span class="tag s">GUIDE</span><div class="n">09</div><h3>Déployer pas à pas</h3><p>Six étapes de zéro à une URL publique : GitHub, Render, HTTPS, test micro, sauvegarde.</p><div class="u">/deploiement</div></a>
+    <a class="card" href="/api/leaderboard"><span class="tag s">API</span><div class="n">10</div><h3>Le classement (JSON)</h3><p>Ce que la page de vote affiche, en clair : rôles, prises publiées, votes.</p><div class="u">/api/leaderboard</div></a>
+    <a class="card" href="/api/metrics"><span class="tag s">API</span><div class="n">11</div><h3>Les métriques (JSON)</h3><p>Candidatures, votes, inscrits, et le coefficient K — affiché honnêtement même quand il vaut 0.</p><div class="u">/api/metrics</div></a>
+  </div>
+</div>
+
+<div class="wrap footer">
+  <span>CinéLingua · casting « Trente Secondes »</span>
+  <span>Site + API servis sur un seul port</span>
+</div>
+</body>
+</html>
