@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 vidéos pour remplir le casting — kit de tournage</title>
+<meta name="description" content="Quatre vidéos verticales de 12 à 20 secondes, scripts seconde par seconde, pour faire venir des candidats au casting « Trente Secondes ».">
+<style>
+:root{--bg:#080a10;--card:#12151f;--card2:#0f121a;--line:#242a3a;--txt:#eef2fa;--dim:#96a1b9;--acc:#ffb020;--acc2:#ff6a3d;--ok:#37d39b;--blue:#6c93ff;--gold:#ffd8a8;--max:1140px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1000px 520px at 12% -10%,rgba(255,176,32,.10),transparent 60%),radial-gradient(900px 480px at 92% 0%,rgba(108,147,255,.09),transparent 60%),var(--bg);
+color:var(--txt);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;line-height:1.13;letter-spacing:-.022em;font-weight:800}
+h1{font-size:clamp(27px,4vw,44px)}h2{font-size:clamp(21px,2.7vw,31px)}h3{font-size:17px}
+p{margin:0}a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.dim{color:var(--dim)}.grad{background:linear-gradient(100deg,#fff 10%,var(--gold) 55%,var(--acc2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font:800 11.5px ui-monospace,monospace;letter-spacing:.12em;color:#5a6680;text-transform:uppercase}
+section{padding:clamp(30px,4.4vw,58px) 0}
+header{position:sticky;top:0;z-index:40;background:rgba(8,10,16,.84);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.03em;margin:0;white-space:nowrap;flex:none}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#1a1206;font-weight:900;font-size:14px;flex:none}
+.nav .sp{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:700;font-size:14px;padding:10px 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;text-decoration:none;transition:.16s}
+.btn:hover{transform:translateY(-1px);border-color:#3a4560}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#20140a;border:0}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#171c28;border:1px solid var(--line);color:#c8d1e2}
+.chip.acc{background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.35);color:var(--gold)}
+.chip.ok{background:rgba(55,211,155,.12);border-color:rgba(55,211,155,.35);color:#9be9c9}
+.chip.blue{background:rgba(108,147,255,.12);border-color:rgba(108,147,255,.35);color:#b9caff}
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,3.5vw,44px);align-items:center;padding-top:clamp(24px,3.5vw,40px)}
+@media(max-width:900px){.intro{grid-template-columns:minmax(0,1fr)}}
+.intro h1{margin:12px 0 14px}
+.lede{font-size:clamp(15px,1.6vw,17.5px);color:#c8d1e2;max-width:52ch}
+.kpis{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;min-width:96px}
+.kpi b{display:block;font-size:19px}.kpi small{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+/* phone mock */
+.phone{width:min(268px,72vw);margin:0 auto;aspect-ratio:9/19.5;border-radius:32px;border:1px solid #2c3448;background:#05070c;
+  position:relative;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.phone .inner{position:absolute;inset:0;background:linear-gradient(180deg,#11151f,#05070c)}
+.phone video,.phone .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.phone .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 35%,rgba(0,0,0,.86))}
+.phone .txt{position:absolute;left:14px;right:14px;top:44%;transform:translateY(-50%);text-align:center;font-weight:900;font-size:clamp(15px,4.4vw,21px);line-height:1.15;letter-spacing:-.02em;text-shadow:0 3px 18px #000}
+.phone .txt span{display:block;margin-bottom:4px}
+.phone .bottom{position:absolute;left:12px;right:12px;bottom:14px;display:grid;gap:7px}
+.phone .bottom .u{font-size:10.5px;color:#cfd6e6;display:flex;gap:6px;align-items:center}
+.phone .cta{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#20140a;font-weight:800;font-size:11.5px;text-align:center;border-radius:8px;padding:6px 8px}
+.play{position:absolute;inset:0;display:grid;place-items:center;z-index:3}
+.play button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.45);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(4px)}
+/* vidéo cards */
+.vcard{background:linear-gradient(180deg,#141824,#0e1119);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.6vw,26px);margin-bottom:18px}
+.vhead{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.vnum{width:44px;height:44px;border-radius:12px;background:rgba(255,176,32,.13);border:1px solid rgba(255,176,32,.32);color:var(--acc);display:grid;place-items:center;font:900 17px ui-monospace,monospace;flex:none}
+.vhead h3{font-size:clamp(17px,2.2vw,21px)}
+.vhead .sub{font-size:13px;color:var(--dim);margin-top:3px}
+.vhead .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hook{background:#0a0d14;border:1px solid #202836;border-left:3px solid var(--acc);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.hook b{color:var(--gold);font-size:11px;letter-spacing:.09em;text-transform:uppercase;display:block;margin-bottom:4px}
+.hook p{font-size:15px;color:#fff;font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);padding:8px 9px;border-bottom:1px solid var(--line);background:#0f1219}
+td{padding:9px;border-bottom:1px solid #1c2130;vertical-align:top;color:#dbe2f0}
+td.t{font:700 12px ui-monospace,monospace;color:var(--acc);white-space:nowrap}
+td.scr{font-weight:600;color:#fff}
+tr:hover td{background:#141925}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.box b{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#7f8ba3;display:block;margin-bottom:6px}
+.box p,.box li{font-size:13.5px;color:#cfd7e6}
+.box ul{margin:0;padding-left:17px}
+.box ul li{margin:3px 0}
+.caption{background:#0a0d14;border:1px dashed #2b3346;border-radius:10px;padding:11px 13px;font-size:13.5px;color:#dbe2f0;white-space:pre-wrap}
+.err{background:rgba(255,106,61,.09);border:1px solid rgba(255,106,61,.32);border-radius:10px;padding:11px 13px;font-size:13px;color:#ffd3c6;margin-top:12px}
+.err b{color:#fff}
+/* checklist */
+.check{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:880px){.check{grid-template-columns:minmax(0,1fr)}}
+.ck{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:14px}
+.ck h4{font-size:14px;margin-bottom:8px}
+.ck ul{margin:0;padding-left:16px}
+.ck li{font-size:13px;color:#cfd7e6;margin:4px 0}
+/* calendrier */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+@media(max-width:820px){.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.day{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px;min-height:76px}
+.day .d{font:800 10.5px ui-monospace,monospace;color:#5f6b85;letter-spacing:.06em}
+.day .v{font-size:12px;color:#dbe2f0;margin-top:4px;line-height:1.35}
+.day.empty{opacity:.32}
+/* ab */
+.ab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.ab{grid-template-columns:1fr 1fr}}
+.abcard{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px}
+.abcard b{display:block;font-size:12px;color:var(--gold);margin-bottom:4px}
+.abcard p{font-size:12.5px;color:#c3cbdd}
+footer{padding:32px 0;border-top:1px solid var(--line);color:#6f7a92;font-size:13px;margin-top:14px}
+.foot{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+@media(max-width:560px){.nav{gap:8px;padding:10px 14px}.nav .chip{display:none}.nav .btn.sm{padding:7px 10px;font-size:12.5px}}
+@media print{header,.btn,footer,.phone{display:none}body{background:#fff;color:#000}.vcard,.box,.ck,.day{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html"><span class="mark">C</span> CinéLingua</a>
+    <span class="chip acc">Kit de tournage</span>
+    <div class="sp"></div>
+    <a class="btn sm" href="scene.html">La scène</a>
+    <a class="btn sm p" href="casting.html">Le casting →</a>
+  </div>
+</header>
+
+<section class="intro wrap">
+  <div>
+    <div class="eyebrow">Campagne de lancement · 14 jours</div>
+    <h1 style="margin-top:12px">4 vidéos<br><span class="grad">pour remplir le casting</span></h1>
+    <p class="lede">Quatre formats verticaux de 12 à 20 secondes, écrits pour être tournés avec un téléphone en une après-midi. Chacun a un seul travail : faire cliquer vers la page du casting.</p>
+    <p class="dim" style="margin-top:12px;font-size:13.5px;max-width:50ch">Aucune n'essaie de vendre le studio. Elles vendent une chose : <b style="color:#fff">être la voix d'un rôle</b>. C'est ce qui fait agir.</p>
+    <div class="kpis">
+      <div class="kpi"><b>4</b><small>vidéos</small></div>
+      <div class="kpi"><b>12–20 s</b><small>durée</small></div>
+      <div class="kpi"><b>9:16</b><small>format</small></div>
+      <div class="kpi"><b>1</b><small>après-midi</small></div>
+    </div>
+  </div>
+  <div>
+    <div class="phone">
+      <div class="inner"></div>
+      <img class="still" src="assets/lead1.jpg" alt="Aperçu d'une vidéo verticale">
+      <div class="ov"></div>
+      <div class="txt"><span>Et c'est toi</span><span>qui doubles.</span></div>
+      <div class="play"><button title="Lecture de la démo">▶</button></div>
+      <div class="bottom">
+        <div class="u">👤 @cinelingua</div>
+        <div class="cta">🎙 Qui veut être la voix de Nour ?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIDÉO 1 ==================== -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="vcard">
+      <div class="vhead">
+        <div class="vnum">01</div>
+        <div style="flex:1;min-width:240px">
+          <h3>Le chiffre</h3>
+          <div class="sub">But : faire comprendre en 12 secondes que le film existe — et qu'il est fait autrement.</div>
+          <div class="tags"><span class="chip">12 s</span><span class="chip blue">Texte plein écran</span><span class="chip ok">Sans caméra</span><span class="chip acc">Sans parler</span></div>
+        </div>
+      </div>
+      <div class="hook"><b>Hook — 2 premières secondes</b><p>« J'ai fait un film. Personne n'a joué dedans. »</p></div>
+      <table>
+        <thead><tr><th style="width:70px">Temps</th><th style="width:32%">Image</th><th>Texte à l'écran</th><th style="width:22%">Son</th></tr></thead>
+        <tbody>
+          <tr><td class="t">0,0–1,5</td><td>Noir. Seulement la pluie, très près.</td><td class="scr">J'ai fait un film.</td><td>Pluie + un souffle</td></tr>
+          <tr><td class="t">1,5–4,0</td><td>Le café (plan 01), lumière rose des néons.</td><td class="scr">0 comédien.</td><td>Pluie qui s'éloigne</td></tr>
+          <tr><td class="t">4,0–6,5</td><td>Les toits à l'aube (plan 02).</td><td class="scr">0 studio.</td><td>Nappe douce</td></tr>
+          <tr><td class="t">6,5–9,0</td><td>Le marché de nuit (plan 03), mouvement.</td><td class="scr">4 langues.</td><td>Ambiance marché, lointaine</td></tr>
+          <tr><td class="t">9,0–12,0</td><td>Le pont (plan 04) + retour sur le café. Fondu au noir final.</td><td class="scr">Et c'est toi qui doubles.<span style="color:var(--gold)"> → casting ouvert</span></td><td>Un accord, puis silence</td></tr>
+        </tbody>
+      </table>
+      <div class="cols">
+        <div class="box"><b>À filmer / préparer</b><ul>
+          <li>4 images du film (déjà disponibles dans les assets)</li>
+          <li>1 son de pluie très proche (téléphone sous un parapluie)</li>
+          <li>Rien à dire : tout est écrit à l'écran</li>
+        </ul></div>
+        <div class="box"><b>Légende à publier</b>
+          <div class="caption">J'ai fait un film sans comédien et sans studio. Il sort en 12 langues.
+Et les rôles ? C'est le public qui les double.
+Casting ouvert → lien en bio.
+#courtmétrage #IA #doublage #casting</div>
+        </div>
+      </div>
+      <div class="err"><b>L'erreur à éviter :</b> mettre un logo au début. Les deux premières secondes doivent être une phrase, pas une marque. Le nom arrive à la fin, quand la personne est déjà curieuse.</div>
+    </div>
+
+<!-- ==================== VIDÉO 2 ==================== -->
+    <div class="vcard">
+      <div class="vhead">
+        <div class="vnum">02</div>
+        <div style="flex:1;min-width:240px">
+          <h3>Qui veut être la voix de Nour ?</h3>
+          <div class="sub">But : provoquer la candidature. C'est la vidéo qui doit remplir le casting.</div>
+          <div class="tags"><span class="chip">15 s</span><span class="chip blue">Face caméra ou plan du personnage</span><span class="chip ok">Sous-titres brûlés</span></div>
+        </div>
+      </div>
+      <div class="hook"><b>Hook — 2 premières secondes</b><p>« Elle a une phrase à dire. Une seule. Et elle n'a pas encore de voix. »</p></div>
+      <table>
+        <thead><tr><th style="width:70px">Temps</th><th style="width:32%">Image</th><th>Texte à l'écran / voix</th><th style="width:22%">Son</th></tr></thead>
+        <tbody>
+          <tr><td class="t">0,0–2,0</td><td>Gros plan sur le portrait de Nour, très légère respiration.</td><td class="scr">Elle a une phrase à dire. Une seule.</td><td>Nappe grave</td></tr>
+          <tr><td class="t">2,0–5,0</td><td>Le personnage « respire » (léger zoom 105 %).</td><td class="scr">Et elle n'a pas encore de voix.</td><td>La nappe monte</td></tr>
+          <tr><td class="t">5,0–9,5</td><td>La réplique s'écrit à l'écran, mot par mot, sur fond du portrait.</td><td class="scr">« Trente secondes. C'est tout ce qu'il nous donne. »</td><td>Silence, puis 1 respiration</td></tr>
+          <tr><td class="t">9,5–13,0</td><td>Écran noir, puis le texte du casting.</td><td class="scr">20 secondes. Ton téléphone. Ta langue.</td><td>Un cœur qui bat, doux</td></tr>
+          <tr><td class="t">13,0–15,0</td><td>Bouton « Participer » + flèche vers le bas.</td><td class="scr">Casting ouvert → lien en bio</td><td>Accord final</td></tr>
+        </tbody>
+      </table>
+      <div class="cols">
+        <div class="box"><b>À filmer</b><ul>
+          <li>Le portrait de Nour en 9:16 (recadré serré)</li>
+          <li>Variante plus forte : vous, face caméra, qui lisez la réplique en regardant l'objectif, sans sourire</li>
+          <li>3 prises maximum : une sobre, une amère, une presque souriante</li>
+        </ul></div>
+        <div class="box"><b>Légende à publier</b>
+          <div class="caption">Nour n'a qu'une phrase à dire : « Trente secondes. C'est tout ce qu'il nous donne. »
+Tu peux être sa voix — 20 secondes, depuis ton téléphone, dans ta langue.
+Casting ouvert, lien en bio.
+#casting #courtmétrage #voix #doublage #cinema</div>
+        </div>
+      </div>
+      <div class="err"><b>L'erreur à éviter :</b> demander « abonnez-vous ». Le seul appel à l'action autorisé est « enregistre ta réplique ». Un CTA clair bat trois CTA confus.</div>
+    </div>
+
+<!-- ==================== VIDÉO 3 ==================== -->
+    <div class="vcard">
+      <div class="vhead">
+        <div class="vnum">03</div>
+        <div style="flex:1;min-width:240px">
+          <h3>Le duel des voix</h3>
+          <div class="sub">But : engagement maximum. C'est ce format qui génère des commentaires — donc de la portée gratuite.</div>
+          <div class="tags"><span class="chip">18 s</span><span class="chip blue">Split screen</span><span class="chip ok">Vote en commentaire</span><span class="chip acc">Le plus viral</span></div>
+        </div>
+      </div>
+      <div class="hook"><b>Hook — 2 premières secondes</b><p>« Une de ces deux voix est une vraie personne. Devine laquelle. »</p></div>
+      <table>
+        <thead><tr><th style="width:70px">Temps</th><th style="width:32%">Image</th><th>Texte à l'écran / voix</th><th style="width:22%">Son</th></tr></thead>
+        <tbody>
+          <tr><td class="t">0,0–2,0</td><td>Écran coupé en deux. Deux portraits identiques, deux couleurs.</td><td class="scr">Une de ces deux voix est une vraie personne.</td><td>Silence</td></tr>
+          <tr><td class="t">2,0–6,5</td><td>Gauche s'éclaire. La réplique de Nour, version A.</td><td class="scr">A</td><td>Voix A (synthèse)</td></tr>
+          <tr><td class="t">6,5–11,0</td><td>Droite s'éclaire. La même réplique, version B.</td><td class="scr">B</td><td>Voix B (humaine)</td></tr>
+          <tr><td class="t">11,0–15,0</td><td>Les deux portraits côte à côte, léger flottement.</td><td class="scr">Alors ? A ou B ?</td><td>Nappe tendue</td></tr>
+          <tr><td class="t">15,0–18,0</td><td>Révélation + texte du casting.</td><td class="scr">Réponse en commentaire.<br>Et si c'était toi, la voix C ?</td><td>Accord</td></tr>
+        </tbody>
+      </table>
+      <div class="cols">
+        <div class="box"><b>À préparer</b><ul>
+          <li>Voix A : la synthèse du studio (onglet « Voix ») sur la réplique de Nour</li>
+          <li>Voix B : vous, enregistré proprement (guide d'enregistrement de la scène)</li>
+          <li>Publier la réponse en commentaire épinglé 2 h après — pas dans la vidéo</li>
+        </ul></div>
+        <div class="box"><b>Légende à publier</b>
+          <div class="caption">A ou B ? Une seule est une vraie personne.
+Réponds en commentaire, je donnerai la réponse ce soir.
+(Et la voix C, celle du film… elle est encore libre.)
+Casting → lien en bio.
+#duel #voix #IA #casting #cinema</div>
+        </div>
+      </div>
+      <div class="err"><b>L'erreur à éviter :</b> révéler la réponse dans la vidéo. Le commentaire est le but : chaque « A ou B » remonte la vidéo dans l'algorithme. Répondez à tous les commentaires pendant les 2 premières heures.</div>
+    </div>
+
+<!-- ==================== VIDÉO 4 ==================== -->
+    <div class="vcard">
+      <div class="vhead">
+        <div class="vnum">04</div>
+        <div style="flex:1;min-width:240px">
+          <h3>Enregistrer proprement en 20 secondes</h3>
+          <div class="sub">But : lever le dernier frein (« je ne saurai pas faire ») et générer des enregistrements sauvegardés.</div>
+          <div class="tags"><span class="chip">20 s</span><span class="chip blue">Tuto</span><span class="chip ok">À sauvegarder</span></div>
+        </div>
+      </div>
+      <div class="hook"><b>Hook — 2 premières secondes</b><p>« Trois erreurs rendent un enregistrement inutilisable. La deuxième, tout le monde la fait. »</p></div>
+      <table>
+        <thead><tr><th style="width:70px">Temps</th><th style="width:32%">Image</th><th>Texte à l'écran</th><th style="width:22%">Son</th></tr></thead>
+        <tbody>
+          <tr><td class="t">0,0–2,5</td><td>Vous, téléphone en main, dans une pièce avec des rideaux.</td><td class="scr">3 erreurs qui ruinent une prise</td><td>Voix naturelle</td></tr>
+          <tr><td class="t">2,5–7,0</td><td>Plan sur la salle de bain (erreur), puis la chambre (correct).</td><td class="scr">1. Jamais la salle de bain</td><td>Réverbération exagérée puis propre</td></tr>
+          <tr><td class="t">7,0–12,0</td><td>Le micro face à la bouche (erreur), puis sur le côté (correct).</td><td class="scr">2. Le micro sur le côté, à 15 cm</td><td>Souffle « pff » puis clair</td></tr>
+          <tr><td class="t">12,0–16,5</td><td>Vous appuyez, attendez 1 s, parlez, attendez 1 s, arrêtez.</td><td class="scr">3. Une seconde de silence avant et après</td><td>Silence, réplique, silence</td></tr>
+          <tr><td class="t">16,5–20,0</td><td>La réplique finale, dite simplement.</td><td class="scr">C'est tout. Maintenant, à toi.</td><td>Fin nette</td></tr>
+        </tbody>
+      </table>
+      <div class="cols">
+        <div class="box"><b>À filmer</b><ul>
+          <li>Une seule pièce, deux positions de téléphone : c'est tout</li>
+          <li>Filmez en vertical, lumière venant de la fenêtre</li>
+          <li>Gardez les erreurs : elles rendent la vidéo crédible et drôle</li>
+        </ul></div>
+        <div class="box"><b>Légende à publier</b>
+          <div class="caption">3 erreurs ruinent 90 % des enregistrements au téléphone :
+1. la salle de bain (réverbération)
+2. le micro face à la bouche (souffles)
+3. démarrer sans silence avant/après (impossible à monter)
+Sauvegarde ce post, tu en auras besoin.
+#tuto #audio #cinema #casting</div>
+        </div>
+      </div>
+      <div class="err"><b>L'erreur à éviter :</b> faire un tutoriel trop long. 20 secondes, trois règles, zéro introduction. Si vous dépassez 25 s, coupez la deuxième règle.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CHECKLIST ==================== -->
+<section style="background:#0b0d14;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">Avant de tourner</div>
+    <h2 style="margin-top:10px;margin-bottom:16px">La checklist technique</h2>
+    <div class="check">
+      <div class="ck"><h4>📱 Réglages</h4><ul>
+        <li>Vertical 9:16 · 1080 × 1920</li>
+        <li>30 images/seconde, pas 60</li>
+        <li>Verrouillez l'exposition et la mise au point</li>
+        <li>Nettoyez l'objectif (vraiment)</li>
+      </ul></div>
+      <div class="ck"><h4>🔊 Son</h4><ul>
+        <li>Silence total autour (frigo, ventilo, chauffage)</li>
+        <li>Enregistrez la voix séparément si possible</li>
+        <li>Pas de musique : elle viendra au montage</li>
+        <li>Écoutez au casque avant de valider</li>
+      </ul></div>
+      <div class="ck"><h4>💡 Image</h4><ul>
+        <li>Lumière d'un côté, jamais derrière vous</li>
+        <li>Fond simple (mur, rideau, pas de désordre)</li>
+        <li>Laissez 1,5 s de marge avant et après chaque plan</li>
+        <li>Un seul plan par idée : coupez au montage</li>
+      </ul></div>
+      <div class="ck"><h4>✂️ Montage</h4><ul>
+        <li>Sous-titres brûlés, gros, en haut du cadre</li>
+        <li>Pas de transition : coupes franches</li>
+        <li>Le texte apparaît mot par mot (rythme)</li>
+        <li>Export en haute qualité, sans filigrane</li>
+      </ul></div>
+      <div class="ck"><h4>📣 Publication</h4><ul>
+        <li>Le lien en bio pointe vers le casting</li>
+        <li>Réponse à tous les commentaires 2 h durant</li>
+        <li>Republiez la même vidéo 10 jours après</li>
+        <li>Déclinaison en story avec autocollant lien</li>
+      </ul></div>
+      <div class="ck"><h4>📊 À noter chaque jour</h4><ul>
+        <li>Vues à 3 s (taux de rétention du hook)</li>
+        <li>Clics vers le lien</li>
+        <li>Candidats ayant enregistré</li>
+        <li>Mots-clés des commentaires (le vrai or)</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CALENDRIER ==================== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Publication</div>
+    <h2 style="margin-top:10px;margin-bottom:8px">14 jours, une seule plateforme principale</h2>
+    <p class="dim" style="margin-bottom:18px;max-width:60ch">Choisissez TikTok <b style="color:#fff">ou</b> Reels et tenez-le 14 jours. Les autres plateformes reçoivent la même vidéo, sans effort supplémentaire.</p>
+    <div class="cal">
+      <div class="day"><div class="d">J1</div><div class="v">Vidéo 1<br><span class="dim">19 h</span></div></div>
+      <div class="day"><div class="d">J2</div><div class="v">Vidéo 1 en story + réponse aux commentaires</div></div>
+      <div class="day"><div class="d">J3</div><div class="v">Vidéo 2<br><span class="dim">19 h</span></div></div>
+      <div class="day"><div class="d">J4</div><div class="v">Vidéo 3<br><span class="dim">12 h 30</span></div></div>
+      <div class="day"><div class="d">J5</div><div class="v">Réponse du duel en commentaire épinglé + story</div></div>
+      <div class="day"><div class="d">J6</div><div class="v">Vidéo 4 (tuto)<br><span class="dim">18 h</span></div></div>
+      <div class="day"><div class="d">J7</div><div class="v">Bilan : quelle vidéo a fait le plus de clics ?</div></div>
+      <div class="day"><div class="d">J8</div><div class="v">Refilmage de la gagnante, variante de hook</div></div>
+      <div class="day"><div class="d">J9</div><div class="v">Vidéo 2 (autre rôle : Sami)</div></div>
+      <div class="day"><div class="d">J10</div><div class="v">Vidéo 3 avec deux vraies voix de candidats</div></div>
+      <div class="day"><div class="d">J11</div><div class="v">Coulisses : les 10 meilleures prises reçues</div></div>
+      <div class="day"><div class="d">J12</div><div class="v">Vidéo 1 republiée (elle vieillit bien)</div></div>
+      <div class="day"><div class="d">J13</div><div class="v">Annonce : les 4 finalistes</div></div>
+      <div class="day"><div class="d">J14</div><div class="v">Annonce des rôles retenus + ouverture « créez votre casting »</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== A/B ==================== -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Optimisation</div>
+    <h2 style="margin-top:10px;margin-bottom:8px">Les 4 hooks à tester en priorité</h2>
+    <p class="dim" style="margin-bottom:16px;max-width:62ch">Le hook décide de 80 % du résultat. Testez-en un par jour sur la même vidéo, en changeant uniquement les 2 premières secondes.</p>
+    <div class="ab">
+      <div class="abcard"><b>A — La question</b><p>« Tu savais qu'on peut doubler un film avec un téléphone ? »</p></div>
+      <div class="abcard"><b>B — Le chiffre</b><p>« 0 comédien. 0 studio. 4 langues. 12 minutes. »</p></div>
+      <div class="abcard"><b>C — La preuve</b><p>« Voilà ce que le public a envoyé en 48 h. »</p></div>
+      <div class="abcard"><b>D — L'invitation</b><p>« Il reste un rôle. Il n'a pas encore de voix. »</p></div>
+    </div>
+    <div style="background:#0f121a;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:13.5px;color:#cfd7e6">
+      <b style="color:var(--gold)">Comment lire les résultats :</b> gardez le hook qui apporte le plus de <b>clics vers le casting</b>, pas celui qui fait le plus de vues. Une vidéo à 40 000 vues et 3 candidats vaut moins qu'une vidéo à 4 000 vues et 40 candidats.
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <a class="btn p" href="casting.html">🎙 Ouvrir le casting</a>
+    <a class="btn" href="scene.html">Relire la scène</a>
+    <a class="btn" href="emails.html">Les emails</a>
+    <a class="btn" href="index.html">Le studio</a>
+    <span class="dim" style="font-size:13px">Kit v1 · 4 vidéos · 14 jours</span>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:14px"><span class="mark" style="width:26px;height:26px;border-radius:8px;font-size:12px">C</span> CinéLingua</div>
+    <div class="dim">Kit de tournage « Trente Secondes » · scripts originaux</div>
+  </div>
+<div style="max-width:1100px;margin:0 auto;padding:0 20px 26px;font-size:12.5px;color:#8b98ae">Studio : <a href="CineLingua.html" style="color:#ffd8a8;font-weight:700">ouvrir CinéLingua →</a></div></footer>
+
+</body>
+</html>

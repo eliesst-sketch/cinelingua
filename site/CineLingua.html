@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CinéLingua — Studio IA de films multilingues</title>
+<style>
+:root{
+  --bg:#0a0b10; --bg2:#0f1118; --panel:#141722; --panel2:#1a1e2b; --line:#252a3a;
+  --txt:#e8ecf6; --dim:#8f9bb3; --acc:#ffb020; --acc2:#ff6b3d; --ok:#37d39b; --blue:#5b8cff;
+  --rad:14px; --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(255,176,32,.09), transparent 60%),
+    radial-gradient(1000px 500px at 95% 0%, rgba(91,140,255,.10), transparent 60%),
+    var(--bg);
+  color:var(--txt);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0 0 .4em;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+h1{font-size:22px}.h2{font-size:18px}
+a{color:var(--blue)}
+p{margin:.3em 0}
+small,.dim{color:var(--dim)}
+.hide{display:none!important}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1420px;margin:0 auto;padding:0 20px 80px}
+#view,.panel,.card,.step,.shot{min-width:0}
+.panel{overflow-wrap:anywhere}
+.timeline{max-width:100%}
+header.top{
+  position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(10,11,16,.78);border-bottom:1px solid var(--line);
+}
+.top-in{max-width:1420px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.03em}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));
+  display:grid;place-items:center;color:#1a1206;font-size:15px;font-weight:900;box-shadow:0 6px 18px rgba(255,107,61,.35)}
+.brand span.t{background:linear-gradient(90deg,#fff,#ffd39b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* ---------- buttons / inputs ---------- */
+button,.btn{
+  font:inherit;font-weight:600;color:var(--txt);background:var(--panel2);border:1px solid var(--line);
+  padding:9px 14px;border-radius:10px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:7px;
+}
+button:hover,.btn:hover{background:#232838;border-color:#333a4f;transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#20140a;border:0;box-shadow:0 8px 22px rgba(255,140,50,.28)}
+button.primary:hover{filter:brightness(1.06)}
+button.ghost{background:transparent}
+button.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+button.danger{color:#ff8a8a;border-color:#4a2530;background:#2a1620}
+button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+input,select,textarea{
+  font:inherit;color:var(--txt);background:var(--bg2);border:1px solid var(--line);
+  border-radius:10px;padding:10px 12px;width:100%;outline:none;transition:.15s;
+}
+input:focus,select,textarea:focus{border-color:#3c4560}
+textarea{resize:vertical;min-height:90px;line-height:1.5}
+label.f{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:14px 0 6px;font-weight:700}
+
+/* ---------- tabs ---------- */
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 0;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{
+  white-space:nowrap;background:transparent;border:1px solid transparent;color:var(--dim);
+  padding:9px 14px;border-radius:10px;font-size:14px
+}
+.tab.on{background:var(--panel);border-color:var(--line);color:var(--txt);box-shadow:var(--shadow)}
+.tab .n{opacity:.5;font-size:12px;margin-right:6px}
+
+/* ---------- panels ---------- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:960px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.pill{font-size:11px;padding:3px 9px;border-radius:999px;background:#20263a;color:var(--dim);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.pill.ok{background:rgba(55,211,155,.14);color:var(--ok)}
+.pill.warn{background:rgba(255,176,32,.14);color:var(--acc)}
+.pill.blue{background:rgba(91,140,255,.14);color:var(--blue)}
+
+/* ---------- script scenes ---------- */
+.scene{border-left:3px solid var(--acc);padding:12px 0 12px 14px;margin:0 0 12px;background:linear-gradient(90deg,rgba(255,176,32,.05),transparent)}
+.scene .sh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.scene .num{font:700 12px/1 ui-monospace,monospace;color:var(--acc)}
+.scene .loc{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+.scene .act{color:#cdd6ea;white-space:pre-wrap}
+.scene .dlg{margin-top:8px;padding-left:10px;border-left:2px solid var(--line)}
+.scene .dlg b{color:#ffd8a8;text-transform:uppercase;font-size:13px;letter-spacing:.03em}
+.scene .dlg p{margin:2px 0 6px;color:#e5eaf6}
+.scene .par{font-size:11px;color:var(--dim);font-style:italic}
+
+/* ---------- shot list / storyboard ---------- */
+.shot{display:grid;grid-template-columns:112px 1fr;gap:14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.shot .thumb{aspect-ratio:16/9;border-radius:9px;background:#0b0d14 center/cover no-repeat;border:1px solid var(--line);
+  display:grid;place-items:center;color:#3c4660;font-size:11px;text-align:center;padding:6px;overflow:hidden;cursor:pointer;position:relative}
+.shot .thumb .lbl{position:absolute;top:5px;left:5px;background:rgba(0,0,0,.62);padding:1px 6px;border-radius:5px;font:700 10px ui-monospace,monospace;color:var(--acc)}
+.shot .meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-size:11px;padding:2px 8px;border-radius:6px;background:#1e2333;color:#a9b4cc;border:1px solid var(--line)}
+.tag b{color:#fff;font-weight:600}
+.shot .prompt{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9fd6c0;background:#0c1119;border:1px solid #1b2534;border-radius:8px;padding:9px;white-space:pre-wrap;word-break:break-word}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid #1c2130;vertical-align:middle}
+tr:hover td{background:#171b26}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+
+/* ---------- timeline / editing ---------- */
+.editor{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}
+@media(max-width:1100px){.editor{grid-template-columns:minmax(0,1fr)}}
+.preview{height:clamp(180px,34vw,400px);background:#000 center/cover no-repeat;border-radius:12px;border:1px solid var(--line);
+  position:relative;overflow:hidden;display:grid;place-items:center}
+.preview .cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;padding:0 20px;
+  font-weight:700;text-shadow:0 2px 10px #000,0 0 3px #000;font-size:clamp(13px,2.1vw,20px);line-height:1.3}
+.preview .cap.action{font-weight:500;color:#b9c3d8;font-size:.82em;font-style:italic}
+.preview .cap .par{display:block;font-weight:500;font-size:.78em;opacity:.72;margin-top:3px;font-style:italic}
+.preview .empty{color:#39425a;text-align:center;padding:24px;font-size:13px}
+.preview .badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);border-radius:6px;padding:2px 8px;font:700 11px ui-monospace,monospace;color:var(--acc)}
+.player{display:flex;align-items:center;gap:10px;margin-top:10px}
+.player input[type=range]{flex:1;padding:0;height:4px;-webkit-appearance:none;background:#242a3a;border-radius:4px;border:0}
+.player input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(255,176,32,.22);cursor:pointer}
+.timeline{margin-top:14px;background:#0c0e15;border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+.tl-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tl-name{width:74px;flex:none;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);font-weight:700}
+.tl-track{display:flex;gap:2px;height:26px;flex:1;min-width:200px}
+.clip{position:relative;border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:#eff3ff;cursor:grab;border:1px solid rgba(255,255,255,.09);background-size:cover;background-position:center;flex:none}
+.clip.sel{outline:2px solid var(--acc);outline-offset:-2px}
+.clip span{background:rgba(0,0,0,.55);padding:0 4px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.wave{height:26px;border-radius:5px;background:linear-gradient(180deg,#1b2436,#121826);border:1px solid #1e2a3e;display:flex;align-items:center;gap:1px;padding:0 2px;flex:none;overflow:hidden}
+.wave i{display:block;width:2px;background:#4a7bd8;border-radius:2px;opacity:.85}
+
+/* ---------- code / prompt blocks ---------- */
+pre.code{background:#0b0f17;border:1px solid #1d2433;border-radius:10px;padding:14px;overflow:auto;max-height:340px;
+  font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b8c6e0;white-space:pre-wrap;word-break:break-word}
+.copy{float:right;margin-top:-4px}
+.langsel{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;user-select:none;transition:.15s}
+.chip:hover{border-color:#3a4460}
+.chip.on{background:linear-gradient(135deg,rgba(255,176,32,.2),rgba(255,107,61,.16));border-color:var(--acc);color:#ffd8a8;font-weight:600}
+
+/* ---------- workflow / guide ---------- */
+.flow{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.flow{grid-template-columns:1fr}}
+.step{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.step .si{font:800 26px/1 ui-monospace,monospace;color:#303a52;margin-bottom:8px}
+.step h4{font-size:14px;margin-bottom:4px}
+.step p{font-size:13px;color:var(--dim);margin:0}
+.step .tool{display:inline-block;margin-top:8px;font-size:11px;color:var(--blue);background:rgba(91,140,255,.1);padding:2px 8px;border-radius:6px}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel2);margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;font-size:14px}
+details p,details li{font-size:13.5px;color:#c6cfe2}
+ul.tight{margin:6px 0 0;padding-left:18px}
+ul.tight li{margin:3px 0}
+
+/* ---------- misc ---------- */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;
+  background:#1d2432;border:1px solid #2e3950;color:#e8ecf6;padding:10px 18px;border-radius:10px;
+  box-shadow:0 12px 34px rgba(0,0,0,.5);font-weight:600;font-size:14px;z-index:999;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(5,7,12,.8);backdrop-filter:blur(6px);z-index:200;display:grid;place-items:center;padding:20px}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:640px;width:100%;max-height:86vh;overflow:auto;box-shadow:var(--shadow)}
+.kpi{display:flex;gap:8px;flex-wrap:wrap}
+.kpi div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:104px}
+.kpi b{display:block;font-size:19px;letter-spacing:-.02em}
+.kpi small{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em}
+footer.ft{text-align:center;color:#4d566d;font-size:12px;padding:34px 0 0}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 8px var(--ok)}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px}
+@media(max-width:1000px){.split{grid-template-columns:minmax(0,1fr)}}
+.sticky{position:sticky;top:76px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo">C</div>
+      <div><span class="t">CinéLingua</span> <small class="dim" style="font-weight:500">Studio IA de films multilingues</small></div>
+    </div>
+    <div class="top-actions">
+      <span class="pill ok"><span class="dot"></span> hors-ligne</span>
+      <button class="sm" onclick="UI.save()">💾 Enregistrer</button>
+      <button class="sm" onclick="UI.load()">📂 Charger</button>
+      <button class="sm" onclick="UI.demo()">✨ Projet démo</button>
+      <button class="sm ghost" onclick="UI.help()">?</button>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:0">
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="view" style="padding-top:22px"></main>
+  <footer class="ft">CinéLingua · application locale, aucune donnée envoyée sur Internet · les prompts IA sont prêts à coller dans ChatGPT, Claude, Gemini, Runway, Kling, Sora, ElevenLabs…</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="modalRoot"></div>
+
+<script>
+/* =========================================================================
+   CinéLingua — Studio IA de films multilingues
+   Application 100% locale (fonctionne hors-ligne, aperçu Arena compatible).
+   ========================================================================= */
+'use strict';
+
+/* ----------------------------- 1. UTILITAIRES ----------------------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = p => (p || 'id') + '-' + Math.random().toString(36).slice(2, 9);
+const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2400);
+}
+async function copyText(txt) {
+  try { await navigator.clipboard.writeText(txt); toast('Copié dans le presse-papiers ✓'); }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = txt;
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); toast('Copié ✓'); } catch (_) { toast('Copie impossible'); }
+    ta.remove();
+  }
+}
+function download(name, content, mime = 'text/plain') {
+  const b = new Blob([content], { type: mime + ';charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const fmtTime = s => {
+  s = Math.max(0, Math.round(s || 0));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+};
+
+/* ------------------------------ 2. LANGUES ------------------------------- */
+const LANGS = {
+  fr: { name: 'Français', flag: '🇫🇷', code: 'fr-FR', tts: 'fr-FR' },
+  en: { name: 'English', flag: '🇬🇧', code: 'en-US', tts: 'en-US' },
+  es: { name: 'Español', flag: '🇪🇸', code: 'es-ES', tts: 'es-ES' },
+  de: { name: 'Deutsch', flag: '🇩🇪', code: 'de-DE', tts: 'de-DE' },
+  it: { name: 'Italiano', flag: '🇮🇹', code: 'it-IT', tts: 'it-IT' },
+  pt: { name: 'Português (BR)', flag: '🇧🇷', code: 'pt-BR', tts: 'pt-BR' },
+  ar: { name: 'العربية', flag: '🇲🇦', code: 'ar-MA', tts: 'ar-SA' },
+  zh: { name: '中文', flag: '🇨🇳', code: 'zh-CN', tts: 'zh-CN' },
+  ja: { name: '日本語', flag: '🇯🇵', code: 'ja-JP', tts: 'ja-JP' },
+  ru: { name: 'Русский', flag: '🇷🇺', code: 'ru-RU', tts: 'ru-RU' },
+  hi: { name: 'हिन्दी', flag: '🇮🇳', code: 'hi-IN', tts: 'hi-IN' },
+  ko: { name: '한국어', flag: '🇰🇷', code: 'ko-KR', tts: 'ko-KR' }
+};
+
+/* ------------------------------- 3. ÉTAT --------------------------------- */
+const STORE = 'cinelingua.v1';
+const state = {
+  project: null,
+  ui: { tab: 'script', lang: 'fr', shotSel: null, subLang: 'fr', ttsVoice: 0, playT: 0, playing: false }
+};
+
+function newProject() {
+  return {
+    v: 1,
+    title: 'Sans titre',
+    lang: 'fr',
+    synopsis: '',
+    script: '',
+    scenes: [],
+    shots: [],
+    langs: ['fr', 'en', 'es', 'ar'],
+    translations: {},        // { lang: { sceneId: { action, dialogue:[..] } } }
+    subtitles: {},           // { lang: [ {start,end,text} ] }
+    voice: { rate: 1, pitch: 1, voiceURI: '' },
+    shotsTiming: {},         // { shotId: {dur} }
+    updated: Date.now()
+  };
+}
+
+function calcStats(p) {
+  const dur = p.shots.reduce((a, s) => a + (s.dur || 4), 0);
+  const words = p.scenes.reduce((a, s) => a + (s.action || '').split(/\s+/).filter(Boolean).length
+    + s.dialogue.reduce((b, d) => b + (d.text || '').split(/\s+/).filter(Boolean).length, 0), 0);
+  return { dur, words, scenes: p.scenes.length, shots: p.shots.length, langs: p.langs.length };
+}
+
+/* --------------------------- 4. PARSER DE SCRIPT -------------------------- */
+/* Format attendu (style scénario) :
+   INT. CAFÉ — PARIS - NUIT
+   Description de l'action…
+   MARIE (VO) : texte dit, s'il est précédé d'une virgule c'est la suite…
+   Notes libres entre parenthèses au début d'une ligne -> didascalie
+*/
+const RE_SCENE = /^\s*(INT\.?|EXT\.?|INT\/EXT\.?|EXT\/INT\.?)\s*(.*)$/i;
+const RE_DLG = /^\s*([A-ZÀ-ÖØ-Þ0-9][A-ZÀ-ÖØ-Þ0-9 .'’\-]{0,34}?)\s*(?:\(([^)]*)\))?\s*[:\-–]\s*(.+)$/;
+const LOC_HINT = {
+  café: 'café parisien chaleureux', cafe: 'café parisien chaleureux', rue: 'rue urbaine', rue_: 'rue',
+  marché: 'marché coloré', marche: 'marché coloré', toit: 'toits de Paris', chambre: 'chambre intime',
+  gare: 'gare animée', forêt: 'forêt brumeuse', foret: 'forêt brumeuse', plage: 'plage', désert: 'désert',
+  desert: 'désert', bureau: 'bureau moderne', voiture: 'intérieur de voiture', métro: 'métro',
+  metro: 'métro', hôpital: 'hôpital', hopital: 'hôpital', cuisine: 'cuisine', atelier: 'atelier d’artiste',
+  pont: 'pont sur la Seine', espace: 'espace', vaisseau: 'vaisseau spatial', château: 'château'
+};
+
+function cleanLoc(raw) {
+  // "INT. CAFÉ — PARIS - NUIT"  => { intExt:'INT', place:'CAFÉ', city:'PARIS', moment:'NUIT' }
+  let s = raw.replace(/^\.\s*/, '').trim();
+  let intExt = 'INT';
+  const m = s.match(RE_SCENE); // déjà validé
+  s = m ? m[2] : s;
+  const parts = s.split(/\s+[—–\-]\s+|\s{2,}/).filter(Boolean);
+  const place = (parts[0] || 'LIEU').trim();
+  let moment = parts.length > 1 ? parts[parts.length - 1].trim() : '';
+  const hour = moment.match(/^(JOUR|NUIT|AUBE|AURORE|MATIN|MIDI|SOIR|CRÉPUSCULE|CREPUSCULE|AUBE|DAWN|NIGHT|DAY)$/i);
+  if (!hour) moment = '';
+  const city = parts.length > 2 ? parts[1].trim() : '';
+  return { intExt, place, city, moment: moment.toUpperCase() };
+}
+
+function parseScript(text) {
+  const lines = String(text || '').replace(/\r/g, '').split('\n');
+  const scenes = [];
+  let cur = null, pending = '', blank = false;
+  lines.forEach(raw => {
+    const line = raw.trim();
+    if (!line) { blank = true; return; }
+    if (RE_SCENE.test(line)) {
+      const loc = cleanLoc(line);
+      blank = false; pending = '';
+      cur = {
+        id: uid('sc'), raw: line, ...loc,
+        action: '',
+        dialogue: [],
+        note: ''
+      };
+      scenes.push(cur);
+      return;
+    }
+    if (!cur) {
+      // texte avant le premier décor : préambule / logline
+      cur = { id: uid('sc'), raw: 'INT. SCÈNE 1 — JOUR', intExt: 'INT', place: 'SCÈNE 1', city: '', moment: 'JOUR', action: '', dialogue: [], note: '' };
+      scenes.push(cur);
+    }
+    if (/^\(.*\)$/.test(line)) {           // didascalie seule sur sa ligne
+      const txt = line.replace(/^\(|\)$/g, '').trim();
+      if (blank && cur && cur.action.trim()) {          // suite de l'action
+        cur.action = cur.action.trimEnd() + ' (' + txt + ')';
+      } else { pending = txt; }                          // sinon : indication pour la réplique qui suit
+      blank = false;
+      return;
+    }
+    const d = line.match(RE_DLG);
+    if (d && d[3] && d[1].length >= 2) {
+      const par = (d[2] || '').trim() || pending;
+      pending = ''; blank = false;
+      cur.dialogue.push({ id: uid('dl'), who: d[1].trim(), par, text: d[3].trim() });
+    } else {
+      cur.action = (cur.action ? cur.action.trimEnd() + '\n' : '') + line + (pending ? ' (' + pending + ')' : '');
+      pending = '';
+    }
+  });
+  return scenes.filter(s => s.action.trim() || s.dialogue.length || s.place);
+}
+
+/* --------------------- 5. PLANIFICATION DES PLANS ----------------------- */
+const SHOT_TYPES = ['Plan d’ensemble', 'Plan large', 'Plan moyen', 'Plan américain', 'Plan rapproché', 'Gros plan', 'Très gros plan', 'Contre-plongée', 'Plongée', 'Plan subjectif'];
+const MOUVEMENTS = ['caméra fixe', 'panoramique lent', 'travelling avant', 'travelling latéral', 'grue descendante', 'caméra portée'];
+const LUMIERES = {
+  NUIT: ['éclairage nocturne bleu lune, néons', 'clair-obscur, lampadaires, reflets humides'],
+  'CRÉPUSCULE': ['heure bleue, lumière rasante dorée', 'ciel orangé, silhouettes'],
+  CREPUSCULE: ['heure bleue, lumière rasante dorée', 'ciel orangé, silhouettes'],
+  'AUBE': ['lumière douce du matin, brume légère'],
+  AURORE: ['lumière douce du matin, brume légère'],
+  MATIN: ['lumière naturelle fraîche du matin'],
+  JOUR: ['lumière naturelle, ombres douces', 'soleil haut, contraste doux'],
+  MIDI: ['soleil zénithal, ombres courtes'],
+  SOIR: ['lumière chaude de fin de journée', 'lampes allumées, ambiance feutrée']
+};
+function pick(arr, seed) { return arr[Math.abs(seed) % arr.length]; }
+function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+
+function splitSentences(txt) {
+  return String(txt).split(/(?<=[.!?…])\s+|\n+/).map(s => s.trim()).filter(s => s.length > 1);
+}
+
+function buildShots(proj) {
+  const shots = [];
+  proj.scenes.forEach((sc, si) => {
+    const seed = hash(sc.raw + si);
+    const base = [];
+    // 1) plan d'établissement de la scène
+    base.push({
+      kind: 'ETABLISSEMENT',
+      action: `Découverte du lieu : ${sc.place.toLowerCase()}${sc.city ? ' à ' + sc.city : ''}${sc.moment ? ', ' + sc.moment.toLowerCase() : ''}.` +
+        (sc.note ? ` (${sc.note})` : ''),
+      dialogue: []
+    });
+    // 2) un plan par phrase d'action
+    const sentences = splitSentences(sc.action);
+    sentences.forEach(s => base.push({ kind: 'ACTION', action: s, dialogue: [] }));
+    // 3) dialogue : regrouper par réplique
+    sc.dialogue.forEach(d => {
+      base.push({
+        kind: 'DIALOGUE', action: `${d.who} ${d.par ? '(' + d.par + ') ' : ''}parle.`,
+        dialogue: [d]
+      });
+      // réaction / contre-champ une fois sur deux
+      if (base.length % 2 === 0) {
+        base.push({ kind: 'RÉACTION', action: `Gros plan sur le visage de ${d.who}, émotion à fleur de peau.`, dialogue: [] });
+      }
+    });
+    if (base.length < 2) base.push({ kind: 'ACTION', action: 'Ambiance, détails du décor.', dialogue: [] });
+
+    base.forEach((b, bi) => {
+      const forced = { 'ETABLISSEMENT': 'Plan d’ensemble', 'DIALOGUE': 'Plan rapproché', 'RÉACTION': 'Gros plan' }[b.kind];
+      const type = forced || pick(SHOT_TYPES, seed + bi);
+      const dur = b.dialogue.length
+        ? Math.max(2.5, Math.round((b.dialogue[0].text.split(/\s+/).length / 2.6) * 10) / 10)
+        : pick([3, 3.5, 4, 4.5, 5], seed + bi * 7);
+      shots.push({
+        id: uid('pl'),
+        sceneId: sc.id,
+        sceneIndex: si,
+        kind: b.kind,
+        type,
+        mouvement: pick(MOUVEMENTS, seed + bi * 3),
+        moment: sc.moment || 'JOUR',
+        lieu: sc.place, ville: sc.city, intExt: sc.intExt,
+        action: b.action,
+        dialogue: b.dialogue,
+        dur,
+        prompt: '',          // généré à la demande (PromptLab)
+        thumb: ''            // dataURL si l'utilisateur choisit une image
+      });
+    });
+  });
+  return shots;
+}
+
+function buildImagePrompt(proj, sh, style) {
+  const L = LUMIERES[sh.moment] || LUMIERES.JOUR;
+  const light = pick(L, hash(sh.id));
+  const loc = (sh.lieu || '').toLowerCase();
+  const amb = Object.keys(LOC_HINT).find(k => loc.includes(k));
+  const decor = amb ? LOC_HINT[amb] : loc;
+  return [
+    `Plan cinématographique : ${sh.type.toLowerCase()}, ${sh.mouvement}.`,
+    `Lieu : ${sh.intExt === 'EXT' ? 'extérieur' : 'intérieur'} — ${decor}${sh.ville ? ', ' + sh.ville : ''}.`,
+    `Action : ${sh.action}`,
+    `Lumière : ${light}.`,
+    `Style : ${style || 'cinéma réaliste, 35 mm, colorimétrie filmique, profondeur de champ, grain fin'}.`,
+    `Cadre 16:9, haute définition, pas de texte ni de logo dans l’image.`
+  ].join(' ');
+}
+function buildVideoPrompt(proj, sh) {
+  return [
+    `Plan de ${sh.dur.toFixed(1)} s, ${sh.type.toLowerCase()}, ${sh.mouvement}.`,
+    `${sh.intExt === 'EXT' ? 'Extérieur' : 'Intérieur'} ${sh.lieu}${sh.ville ? ' (' + sh.ville + ')' : ''}, ${sh.moment.toLowerCase()}.`,
+    `Action : ${sh.action}`,
+    `Ambiance lumineuse : ${(LUMIERES[sh.moment] || LUMIERES.JOUR)[0]}.`,
+    `Mouvement fluide, cohérence du personnage, pas de morphing.`
+  ].join(' ');
+}
+
+/* -------------------- 6. PROMPTS (traduction / voix / etc) ---------------- */
+function buildTranslationPrompt(proj, lang) {
+  const idx = state.ui.lang;
+  const src = LANGS[idx].name, dst = LANGS[lang].name;
+  const schema = {
+    scenes: proj.scenes.map(s => ({
+      id: s.id,
+      action: s.action || '',
+      dialogue: s.dialogue.map(d => ({ id: d.id, who: d.who, par: d.par, text: d.text }))
+    }))
+  };
+  return `Tu es chef de plateau et traducteur de scénarios. Traduis le scénario JSON du ${src} vers le ${dst}.
+
+RÈGLES
+1. Garde EXACTEMENT les mêmes ids de scènes et de répliques.
+2. Garde les noms des personnages tels quels.
+3. Traduis "action", "par" (didascalie) et "text" (réplique).
+4. Ton naturel de cinéma, pas de traduction mot à mot.
+5. La durée d'une réplique doit rester proche du texte source (même nombre de syllabes environ) pour que le doublage cale.
+6. Réponds UNIQUEMENT avec un JSON valide, au même format, sans commentaire ni markdown.
+
+SOURCE
+${JSON.stringify(schema, null, 1)}`;
+}
+function buildVoicePrompt(proj, lang) {
+  const lines = [];
+  proj.scenes.forEach(sc => sc.dialogue.forEach(d => {
+    const tr = state.translations[lang] && state.translations[lang][sc.id];
+    const txt = tr ? (tr.dialogue.find(x => x.id === d.id) || {}).text || d.text : d.text;
+    lines.push(`${d.who} | ${d.par || 'normal'} | ${txt}`);
+  }));
+  return `Enregistre la bande-son du film « ${proj.title} » en ${LANGS[lang].name}.
+
+Voix à produire : ${landsVoices(proj).join(', ') || 'UNE voix par personnage'}.
+Pour chaque ligne ci-dessous, génère un fichier audio séparé, nommé "<personnage>_<numero>.mp3".
+Jeu d'acteur : naturel, cinéma, respirations légères, pas de sur-jeu. Débit ~2,6 mots/seconde.
+
+LIGNES (personnage | intention | texte)
+${lines.join('\n') || '(pas de dialogue)'}`;
+}
+function landsVoices(proj) {
+  const s = new Set();
+  proj.scenes.forEach(sc => sc.dialogue.forEach(d => s.add(d.who)));
+  return [...s];
+}
+function buildSubtitlePrompt(proj, lang) {
+  return `Crée les sous-titres SRT en ${LANGS[lang].name} pour le film « ${proj.title} » à partir du découpage ci-dessous.
+Contraintes : 1 à 2 lignes, max 42 caractères par ligne, 12 à 42 caractères/seconde, jamais plus de 2 lignes, point final supprimé. Durées fournies en secondes.
+
+${proj.shots.map((s, i) => `PLAN ${i + 1} — ${s.dur.toFixed(1)}s — ${s.dialogue.length ? s.dialogue.map(d => d.who + ': ' + d.text).join(' / ') : '(sans dialogue) ' + s.action}`).join('\n')}`;
+}
+
+/* ------------------------- 7. EXPORTS (SRT/VTT/CSV) --------------------- */
+function shotsForLang(proj, lang) {
+  // retourne [{start,end,text}] à partir des plans, en utilisant la traduction si dispo
+  let t = 0; const out = [];
+  proj.shots.forEach(sh => {
+    const dur = sh.dur || 4;
+    let text = '';
+    if (sh.dialogue.length) {
+      text = sh.dialogue.map(d => {
+        const scTr = proj.translations[lang] && proj.translations[lang][sh.sceneId];
+        if (lang === state.ui.lang || !scTr) return d.text;
+        const x = (scTr.dialogue || []).find(z => z.id === d.id);
+        return x && x.text ? x.text : d.text;
+      }).join(' ');
+    }
+    out.push({ start: t, end: t + dur, text: text.trim(), shot: sh });
+    t += dur;
+  });
+  return out;
+}
+function toSrt(cues) {
+  const ts = s => {
+    const ms = Math.round(s * 1000);
+    const h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000), sec = Math.floor(ms % 60000 / 1000), r = ms % 1000;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')},${String(r).padStart(3, '0')}`;
+  };
+  let n = 0;
+  return cues.filter(c => c.text).map(c => `${++n}\n${ts(c.start)} --> ${ts(c.end)}\n${c.text}\n`).join('\n');
+}
+function toVtt(cues) {
+  const ts = s => {
+    const ms = Math.round(s * 1000);
+    const h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000), sec = Math.floor(ms % 60000 / 1000), r = ms % 1000;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}.${String(r).padStart(3, '0')}`;
+  };
+  return 'WEBVTT\n\n' + cues.filter(c => c.text).map(c => `${ts(c.start)} --> ${ts(c.end)}\n${c.text}\n`).join('\n');
+}
+function shotsCsv(proj) {
+  const rows = [['#', 'Scène', 'Type', 'Mouvement', 'Durée (s)', 'Int/Ext', 'Lieu', 'Moment', 'Action', 'Dialogue', 'Prompt image']];
+  proj.shots.forEach((s, i) => rows.push([i + 1, s.sceneIndex + 1, s.type, s.mouvement, s.dur.toFixed(1), s.intExt, s.lieu, s.moment,
+    s.action.replace(/\n/g, ' '), s.dialogue.map(d => d.who + ': ' + d.text).join(' / '), s.prompt || buildImagePrompt(proj, s)]));
+  return rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+}
+
+/* ---------------------------- 8. ÉCHANTILLON ---------------------------- */
+const DEMO_SCRIPT = `INT. CAFÉ DES DEUX MONDES — PARIS - NUIT
+Des néons roses se reflètent dans les vitres embuées. MARIE, 30 ans, dessine dans un carnet.
+Un serveur dépose deux tasses. En face d'elle, une chaise vide.
+
+MARIE (murmurant) : Tu avais dit huit heures. Il est neuf.
+(Elle regarde la porte battante.)
+Le carnet est rempli de la même silhouette, cent fois.
+
+EXT. TOITS DE PARIS - AUBE
+Marie court sur les toits, son écharpe vole. La ville s'éveille dans une brume dorée.
+
+MARIE (essoufflée) : Si tu n'es pas là-haut, je redescends. Et je ne répondrai plus.
+
+INT. ATELIER D'ARTISTE — PARIS - AUBE
+Des toiles partout. L'HOMME écrit à la machine, dos à la porte. Il ne se retourne pas.
+
+L'HOMME (sans se retourner) : J'ai écrit sept fins. Aucune où tu restes.
+Marie s'approche. Sur la toile : le café, deux tasses, une chaise vide.
+
+MARIE : Alors change la première ligne.
+
+EXT. PONT SUR LA SEINE - JOUR
+Ils marchent côte à côte, sans se toucher. Une valise posée entre eux.
+L'HOMME (souriant) : On recommence. Page blanche.
+
+MARIE : Non. Page à deux.`;
+
+function demoProject() {
+  const p = newProject();
+  p.title = 'Deux Mondes';
+  p.lang = 'fr';
+  p.synopsis = 'Dans un Paris qui n’existe qu’entre deux cafés, Marie cherche un homme qui n’écrit que des fins. Un film sur les secondes chances, en cinq tableaux.';
+  p.langue_orig = 'fr';
+  p.langs = ['fr', 'en', 'es', 'ar'];
+  p.script = DEMO_SCRIPT;
+  p.scenes = parseScript(p.script);
+  p.shots = buildShots(p);
+  // traductions de démonstration (robustes : on écrit uniquement les lignes existantes)
+  const sc0 = p.scenes[0], scN = p.scenes[p.scenes.length - 1];
+  const en0 = [["You said eight o'clock. It's nine."]];
+  const ar0 = [["قلت الثامنة. إنها التاسعة."]];
+  const mkT = (scene, actionTxt, lineTxt) => ({
+    action: actionTxt,
+    dialogue: scene.dialogue.map((d, i) => ({ id: d.id, who: d.who, par: d.par, text: lineTxt[i] || d.text }))
+  });
+  if (sc0) {
+    p.translations.en = p.translations.en || {};
+    p.translations.en[sc0.id] = mkT(sc0,
+      'Pink neon reflects in the fogged-up windows. MARIE, 30, sketches in a notebook. A waiter sets down two cups. Opposite her, an empty chair.',
+      en0[0]);
+    p.translations.ar = p.translations.ar || {};
+    p.translations.ar[sc0.id] = mkT(sc0,
+      'أضواء نيون وردية تنعكس على النوافذ المبللة. ماري، ثلاثون عاماً، ترسم في دفتر. نادل يضع فنجانين. أمامها كرسي فارغ.',
+      ar0[0]);
+  }
+  if (scN && scN !== sc0) {
+    p.translations.en[scN.id] = mkT(scN,
+      'They walk side by side, not touching. A suitcase stands between them.',
+      ['We start over. Blank page.', 'No. A page for two.']);
+    p.translations.ar[scN.id] = mkT(scN,
+      'يمشيان جنباً إلى جنب، دون أن يتلامسا. حقيبة بينهما.',
+      ['نبدأ من جديد. صفحة بيضاء.', 'لا. صفحة لاثنين.']);
+  }
+  return p;
+}
+
+/* ------------------------------ 9. MENU --------------------------------- */
+const TABS = [
+  { k: 'script', n: '01', t: '📝 Scénario' },
+  { k: 'decoupage', n: '02', t: '🎬 Découpage' },
+  { k: 'storyboard', n: '03', t: '🖼️ Storyboard' },
+  { k: 'langues', n: '04', t: '🌍 Langues' },
+  { k: 'voix', n: '05', t: '🎙️ Voix' },
+  { k: 'montage', n: '06', t: '✂️ Montage' },
+  { k: 'soustitres', n: '07', t: '💬 Sous-titres' },
+  { k: 'export', n: '08', t: '📦 Export' },
+  { k: 'aide', n: '09', t: '🚀 Guide & outils' }
+];
+
+function renderTabs() {
+  $('#tabs').innerHTML = TABS.map(t =>
+    `<button class="tab ${state.ui.tab === t.k ? 'on' : ''}" data-tab="${t.k}"><span class="n">${t.n}</span>${t.t}</button>`
+  ).join('');
+}
+function go(tab) { state.ui.tab = tab; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+
+/* =========================================================================
+   CinéLingua — VUES, ACTIONS, LECTURE (partie 2)
+   ========================================================================= */
+'use strict';
+
+/* ------------------------------ A. RENDER ------------------------------- */
+function render() {
+  renderTabs();
+  if (!state.project) state.project = newProject();
+  const p = state.project;
+  const v = $('#view');
+  const map = {
+    script: viewScript, decoupage: viewDecoupage, storyboard: viewStoryboard,
+    langues: viewLangues, voix: viewVoix, montage: viewMontage,
+    soustitres: viewSoustitres, export: viewExport, aide: viewAide
+  };
+  v.innerHTML = (map[state.ui.tab] || viewScript)(p);
+  $$('#tabs .tab').forEach(b => b.onclick = () => go(b.dataset.tab));
+  afterRender(p);
+}
+
+function afterRender(p) {
+  // navigation
+  $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  // boutons de copie génériques
+  $$('[data-copy]').forEach(b => b.onclick = () => copyText(decodeURIComponent(b.dataset.copy)));
+  // sauvegarde auto
+  scheduleSave();
+}
+
+let saveT = null;
+function scheduleSave() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify(state.project)); } catch (e) { } }, 600);
+}
+
+/* ------------------------------ B. SCÉNARIO ----------------------------- */
+function viewScript(p) {
+  const st = calcStats(p);
+  return `
+  <div class="split">
+    <div>
+      <div class="panel">
+        <div class="row" style="align-items:flex-start">
+          <div style="flex:1;min-width:220px">
+            <label class="f">Titre du film</label>
+            <input value="${esc(p.title)}" oninput="state.project.title=this.value;scheduleSave()" placeholder="Ex. Deux Mondes">
+          </div>
+          <div style="flex:1;min-width:220px">
+            <label class="f">Langue d'origine</label>
+            <select onchange="state.project.lang=this.value;state.ui.lang=this.value;render()">
+              ${Object.entries(LANGS).map(([k, l]) => `<option value="${k}" ${p.lang === k ? 'selected' : ''}>${l.flag} ${l.name}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <label class="f">Logline / synopsis</label>
+        <textarea style="min-height:70px" oninput="state.project.synopsis=this.value;scheduleSave()" placeholder="Une phrase qui résume le film…">${esc(p.synopsis)}</textarea>
+
+        <label class="f">Scénario (format scénario : INT./EXT. puis action, puis PERSONNAGE : réplique)</label>
+        <textarea id="scriptBox" style="min-height:300px;font-family:ui-monospace,Menlo,monospace;font-size:13px"
+          oninput="state.project.script=this.value;scheduleSave()">${esc(p.script)}</textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="primary" onclick="Actions.analyse()">⚡ Analyser & découper</button>
+          <label class="btn sm" style="cursor:pointer">📄 Importer .txt/.md
+            <input type="file" accept=".txt,.md,.fountain,text/plain" style="display:none" onchange="Actions.importScript(this)">
+          </label>
+          <button class="sm" onclick="Actions.scriptPrompt()">🤖 Prompt « scénariste IA »</button>
+          <div class="spacer"></div>
+          <button class="sm" onclick="UI.demo()">✨ Charger la démo</button>
+        </div>
+        <p style="margin-top:10px"><small>Astuce : l'analyse découpe chaque phrase d'action en plan, chaque réplique en plan de dialogue, et ajoute un plan d'établissement par scène.</small></p>
+        <div class="kpi" style="margin-top:14px">
+          <div><b>${st.scenes}</b><small>scènes</small></div>
+          <div><b>${st.shots}</b><small>plans</small></div>
+          <div><b>${st.words}</b><small>mots</small></div>
+          <div><b>${fmtTime(st.dur)}</b><small>durée estimée</small></div>
+          <div><b>${st.langs}</b><small>langues</small></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="panel sticky" style="max-height:calc(100vh - 120px);overflow:auto">
+        <h3 class="h2">Aperçu scénario</h3>
+        <small class="dim">${p.scenes.length ? p.scenes.length + ' scène(s) détectée(s)' : 'Aucune scène analysée pour le moment.'}</small>
+        <div style="margin-top:14px">
+          ${p.scenes.map((s, i) => `
+            <div class="scene">
+              <div class="sh">
+                <span class="num">SC ${String(i + 1).padStart(2, '0')}</span>
+                <span class="loc">${esc(s.intExt)}. ${esc(s.place)}${s.city ? ' — ' + esc(s.city) : ''}${s.moment ? ' - ' + esc(s.moment) : ''}</span>
+              </div>
+              ${s.action ? `<div class="act">${esc(s.action)}</div>` : ''}
+              ${s.dialogue.length ? `<div class="dlg">${s.dialogue.map(d => `
+                  <b>${esc(d.who)}</b>${d.par ? ` <span class="par">(${esc(d.par)})</span>` : ''}
+                  <p>${esc(d.text)}</p>`).join('')}</div>` : ''}
+            </div>`).join('') || '<p class="dim">Collez un scénario à gauche, puis cliquez sur « Analyser ».</p>'}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ------------------------------ C. DÉCOUPAGE ---------------------------- */
+function viewDecoupage(p) {
+  const st = calcStats(p);
+  if (!p.shots.length) return emptyPanel('Aucun plan', 'Analysez d’abord le scénario dans l’onglet 01.', 'script');
+  return `
+  <div class="panel">
+    <div class="row">
+      <div><h2 class="h2">Découpage technique</h2><small class="dim">${p.shots.length} plans · ${fmtTime(st.dur)} · vos choix sont sauvegardés</small></div>
+      <div class="spacer"></div>
+      <button class="sm" onclick="Actions.analyse(true)">🔄 Recalculer</button>
+      <button class="sm" onclick="Actions.csv()">⬇️ CSV</button>
+      <button class="sm" onclick="Actions.shotPrompts()">🤖 Prompt « chef opérateur »</button>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Sc.</th><th>Type de plan</th><th>Mouvement</th><th>Durée</th><th>Lieu / moment</th><th>Action</th><th>Dialogue</th><th></th></tr></thead>
+        <tbody>
+        ${p.shots.map((s, i) => `
+          <tr>
+            <td><b>${String(i + 1).padStart(2, '0')}</b></td>
+            <td>${s.sceneIndex + 1}</td>
+            <td>
+              <select onchange="Actions.updShot('${s.id}','type',this.value)" style="padding:5px 8px;font-size:13px">
+                ${SHOT_TYPES.map(t => `<option ${s.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+                ${s.type === 'Plan rapproché' ? '' : ''}
+              </select>
+            </td>
+            <td>
+              <select onchange="Actions.updShot('${s.id}','mouvement',this.value)" style="padding:5px 8px;font-size:13px">
+                ${MOUVEMENTS.map(t => `<option ${s.mouvement === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </td>
+            <td><input type="number" min="0.5" max="60" step="0.5" value="${s.dur}" style="width:74px;padding:5px 8px;font-size:13px"
+                 onchange="Actions.updShot('${s.id}','dur',parseFloat(this.value)||4)"></td>
+            <td>${esc(s.lieu)}<br><small class="dim">${esc(s.moment)}</small></td>
+            <td style="max-width:280px"><small>${esc(s.action)}</small></td>
+            <td style="max-width:220px">${s.dialogue.map(d => `<small><b style="color:#ffd8a8">${esc(d.who)}</b> : ${esc(d.text)}</small>`).join('') || '<small class="dim">—</small>'}</td>
+            <td><button class="sm" onclick="Actions.openShot('${s.id}')">🔍</button></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+/* ------------------------------ D. STORYBOARD --------------------------- */
+function viewStoryboard(p) {
+  if (!p.shots.length) return emptyPanel('Aucun plan', 'Analysez d’abord le scénario.', 'script');
+  const style = p.style || 'cinéma réaliste, 35 mm, colorimétrie filmique, profondeur de champ, grain fin';
+  return `
+  <div class="panel">
+    <div class="row">
+      <div><h2 class="h2">Storyboard & prompts de génération</h2>
+        <small class="dim">Prompt image = Midjourney / DALL·E / Flux. Prompt vidéo = Runway / Kling / Veo / Sora / Luma.</small></div>
+      <div class="spacer"></div>
+      <button class="sm" onclick="Actions.allPrompts()">⚡ Générer tous les prompts</button>
+      <button class="sm" onclick="Actions.storyboardMd()">⬇️ Storyboard .md</button>
+    </div>
+    <label class="f">Style visuel du film (utilisé dans tous les prompts)</label>
+    <input value="${esc(style)}" onchange="state.project.style=this.value;render()" placeholder="ex. film noir, pellicule 16 mm, palette désaturée">
+    <p style="margin-top:8px"><small class="dim">Pour la cohérence d’un long métrage avec l’IA : gardez exactement la même phrase de style + une « feuille de personnage » dans chaque prompt, et générez 2–3 variantes par plan.</small></p>
+  </div>
+  <div style="margin-top:18px">
+    ${p.shots.map((s, i) => `
+      <div class="shot">
+        <div>
+          <div class="thumb" ${s.thumb ? `style="background-image:url('${s.thumb}')"` : ''} onclick="Actions.pickImage('${s.id}')">
+            <span class="lbl">PL ${String(i + 1).padStart(2, '0')}</span>
+            ${s.thumb ? '' : `<span>+ image<br><small>cliquer</small></span>`}
+          </div>
+          <small class="dim" style="display:block;text-align:center;margin-top:5px">${s.dur.toFixed(1)} s</small>
+        </div>
+        <div>
+          <div class="meta">
+            <span class="tag"><b>${esc(s.type)}</b></span>
+            <span class="tag">${esc(s.mouvement)}</span>
+            <span class="tag">${esc(s.intExt)} · ${esc(s.lieu)}</span>
+            <span class="tag">${esc(s.moment)}</span>
+            <span class="tag" style="color:#ffd8a8">${esc(s.kind)}</span>
+          </div>
+          <div style="font-size:13px;color:#cdd6ea;margin-bottom:8px">${esc(s.action)}</div>
+          ${s.dialogue.map(d => `<div style="font-size:13px;margin-bottom:6px"><b style="color:#ffd8a8">${esc(d.who)}</b>${d.par ? ` <i class="dim">(${esc(d.par)})</i>` : ''} : ${esc(d.text)}</div>`).join('')}
+          <div class="prompt" id="pi-${s.id}">${esc(s.prompt || buildImagePrompt(p, s, style))}</div>
+          <div class="row" style="margin-top:8px">
+            <button class="sm" onclick="copyText(buildImagePrompt(state.project, getShot('${s.id}'), state.project.style))">📋 Prompt image</button>
+            <button class="sm" onclick="copyText(buildVideoPrompt(state.project, getShot('${s.id}')))">📋 Prompt vidéo</button>
+            <button class="sm" onclick="Actions.openShot('${s.id}')">✏️ Éditer</button>
+            ${s.thumb ? `<button class="sm danger" onclick="Actions.clearImage('${s.id}')">Retirer l’image</button>` : ''}
+          </div>
+        </div>
+      </div>`).join('')}
+  </div>`;
+}
+
+/* ------------------------------ E. LANGUES ------------------------------ */
+function coverage(p, lang) {
+  if (!p.scenes.length) return 0;
+  if (lang === p.lang) return 100;   // la langue d'origine est la référence
+  let done = 0;
+  p.scenes.forEach(s => {
+    const t = p.translations[lang] && p.translations[lang][s.id];
+    if (t) done++;
+  });
+  return Math.round(done / p.scenes.length * 100);
+}
+function viewLangues(p) {
+  const sel = state.ui.lang;
+  let editing = state.ui.editLang && p.langs.includes(state.ui.editLang) ? state.ui.editLang : null;
+  if (!editing) editing = p.langs.find(k => k !== p.lang) || p.langs[0];
+  state.ui.editLang = editing;
+  return `
+  <div class="panel">
+    <h2 class="h2">Cibles linguistiques</h2>
+    <small class="dim">Choisissez les langues du film. Chaque langue = une piste de doublage + un fichier de sous-titres.</small>
+    <div class="langsel" style="margin-top:14px">
+      ${Object.entries(LANGS).map(([k, l]) => `
+        <div class="chip ${p.langs.includes(k) ? 'on' : ''}" onclick="Actions.toggleLang('${k}')">${l.flag} ${l.name}</div>`).join('')}
+    </div>
+  </div>
+
+  <div class="split" style="margin-top:18px">
+    <div class="panel">
+      <h3 class="h2">Traduire le scénario</h3>
+      <div class="row">
+        <select id="trLang" style="max-width:240px" onchange="state.ui.editLang=this.value;render()">
+          ${p.langs.map(k => `<option value="${k}" ${editing === k ? 'selected' : ''}>${LANGS[k].flag} ${LANGS[k].name}</option>`).join('')}
+        </select>
+        <button class="sm primary" onclick="Actions.translationPrompt()">🤖 Générer le prompt de traduction</button>
+        <button class="sm" onclick="Actions.openPaste()">📥 Importer une traduction JSON</button>
+      </div>
+      <div id="trPromptBox" style="margin-top:12px"></div>
+
+      <h3 class="h2" style="margin-top:22px">Édition manuelle — ${LANGS[editing].flag} ${LANGS[editing].name}</h3>
+      ${p.scenes.length ? p.scenes.map((s, i) => {
+        const t = (p.translations[editing] && p.translations[editing][s.id]) || null;
+        return `<div class="card" style="margin-bottom:10px">
+          <div class="row" style="margin-bottom:8px">
+            <span class="pill warn">SC ${i + 1}</span>
+            <b style="font-size:13px">${esc(s.place)}${s.city ? ' — ' + esc(s.city) : ''}</b>
+            <div class="spacer"></div>
+            <button class="sm" onclick="Actions.translateScene('${editing}','${s.id}')">Traduire cette scène</button>
+          </div>
+          <label class="f" style="margin-top:0">Action</label>
+          <textarea style="min-height:56px;font-size:13px" oninput="Actions.setTr('${editing}','${s.id}','action',this.value)">${esc(t ? t.action : '')}</textarea>
+          ${s.dialogue.map(d => {
+            const td = t ? (t.dialogue || []).find(x => x.id === d.id) : null;
+            return `<label class="f">${esc(d.who)} <span class="dim" style="text-transform:none;letter-spacing:0">— ${esc(d.text)}</span></label>
+              <textarea style="min-height:48px;font-size:13px" oninput="Actions.setTrDlg('${editing}','${s.id}','${d.id}',this.value)">${esc(td ? td.text : '')}</textarea>`;
+          }).join('')}
+        </div>`;
+      }).join('') : '<p class="dim">Analysez le scénario d’abord.</p>'}
+    </div>
+
+    <div>
+      <div class="panel sticky">
+        <h3 class="h2">État des traductions</h3>
+        ${p.langs.map(k => `
+          <div style="margin:12px 0">
+            <div class="row"><b>${LANGS[k].flag} ${LANGS[k].name}</b><div class="spacer"></div>
+              <span class="pill ${coverage(p, k) === 100 ? 'ok' : 'warn'}">${coverage(p, k)}%</span></div>
+            <div style="height:6px;background:#0d1017;border-radius:6px;margin-top:6px;overflow:hidden">
+              <div style="height:100%;width:${coverage(p, k)}%;background:linear-gradient(90deg,var(--acc),var(--acc2))"></div>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <button class="sm" onclick="Actions.srt('${k}')">⬇️ SRT</button>
+              <button class="sm" onclick="state.ui.subLang='${k}';go('soustitres')">💬 Sous-titres</button>
+            </div>
+          </div>`).join('') || '<p class="dim">Aucune langue sélectionnée.</p>'}
+        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+        <p><small class="dim">Astuce multilangue : traduisez d’abord depuis la langue d’origine vers l’anglais, puis de l’anglais vers les autres langues (meilleure qualité sur les modèles actuels).</small></p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ------------------------------- F. VOIX -------------------------------- */
+function voicesAll() {
+  try { return window.speechSynthesis ? speechSynthesis.getVoices() : []; } catch (e) { return []; }
+}
+function voiceFor(proj, who) {
+  const map = proj.voices || {};
+  if (who && map[who]) {
+    const v = voicesAll().find(v => v.voiceURI === map[who]);
+    if (v) return v;
+  }
+  const pref = LANGS[state.ui.lang] ? LANGS[state.ui.lang].tts : 'fr-FR';
+  return voicesAll().find(v => v.lang === pref) || voicesAll().find(v => v.lang.startsWith(pref.slice(0, 2))) || voicesAll()[0] || null;
+}
+function viewVoix(p) {
+  const vs = voicesAll();
+  const chars = landsVoices(p);
+  const lang = state.ui.lang;
+  return `
+  <div class="panel">
+    <div class="row">
+      <div><h2 class="h2">Doublage & voix</h2>
+        <small class="dim">${vs.length ? vs.length + ' voix installées dans votre navigateur' : 'Chargement des voix… (ou navigateur sans synthèse vocale)'}</small></div>
+      <div class="spacer"></div>
+      <button class="sm" onclick="Actions.voicePrompt()">🤖 Prompt pour ElevenLabs</button>
+    </div>
+    <div class="g3" style="margin-top:16px">
+      <div class="card">
+        <label class="f" style="margin-top:0">Langue de lecture</label>
+        <select onchange="state.ui.lang=this.value;render()">
+          ${p.langs.map(k => `<option value="${k}" ${lang === k ? 'selected' : ''}>${LANGS[k].flag} ${LANGS[k].name}</option>`).join('')}
+        </select>
+        <label class="f">Débit <b id="rateV">${p.voice.rate}</b></label>
+        <input type="range" min="0.6" max="1.6" step="0.05" value="${p.voice.rate}" oninput="state.project.voice.rate=+this.value;document.getElementById('rateV').textContent=this.value">
+        <label class="f">Hauteur <b id="pitchV">${p.voice.pitch}</b></label>
+        <input type="range" min="0.5" max="1.8" step="0.05" value="${p.voice.pitch}" oninput="state.project.voice.pitch=+this.value;document.getElementById('pitchV').textContent=this.value">
+      </div>
+      <div class="card" style="grid-column:span 2">
+        <label class="f" style="margin-top:0">Voix par personnage</label>
+        ${chars.length ? chars.map(c => `
+          <div class="row" style="margin-bottom:8px">
+            <b style="width:110px;font-size:13px">${esc(c)}</b>
+            <select style="flex:1;padding:6px 10px;font-size:13px" onchange="Actions.setVoice('${esc(c)}',this.value)">
+              <option value="">(voix par défaut)</option>
+              ${vs.map(v => `<option value="${esc(v.voiceURI)}" ${((p.voices || {})[c] === v.voiceURI) ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}
+            </select>
+            <button class="sm" onclick="Actions.testVoice('${esc(c)}')">▶︎</button>
+          </div>`).join('') : '<p class="dim">Aucun personnage détecté (analysez un scénario avec des répliques).</p>'}
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="primary" onclick="Actions.playVoiceAll()">🎧 Écouter le film (voix off)</button>
+      <button class="sm" onclick="Actions.stopSpeech()">⏹ Arrêter</button>
+      <div class="spacer"></div>
+      ${!('speechSynthesis' in window) ? '<span class="pill warn">Synthèse vocale indisponible</span>' : ''}
+    </div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <h3 class="h2">Pour une qualité professionnelle</h3>
+    <div class="g3">
+      <div class="card"><h4>Voix clonées</h4><p><small>ElevenLabs / PlayHT / Fish Audio : clonez la voix d’un comédien, gardez-la pour toutes les langues (multilingual v2).</small></p></div>
+      <div class="card"><h4>Doublage labial</h4><p><small>HeyGen / Sync.so / Rask AI : recale les lèvres sur la nouvelle langue. Indispensable pour les gros plans parlants.</small></p></div>
+      <div class="card"><h4>Studio</h4><p><small>Descript / Adobe Podcast : nettoyage, respiration, mixage dialogue + musique.</small></p></div>
+    </div>
+  </div>`;
+}
+
+/* ------------------------------ G. MONTAGE ------------------------------ */
+function currentLang(p) { return p.langs.includes(state.ui.lang) ? state.ui.lang : (p.langs[0] || p.lang || 'fr'); }
+function viewMontage(p) {
+  if (!p.shots.length) return emptyPanel('Aucun plan à monter', 'Analysez d’abord le scénario.', 'script');
+  const lang = currentLang(p);
+  const total = p.shots.reduce((a, s) => a + s.dur, 0);
+  const sel = state.ui.shotSel ? getShot(state.ui.shotSel) : null;
+  return `
+  <div class="editor">
+    <div class="panel">
+      <div class="row" style="margin-bottom:12px">
+        <h2 class="h2" style="margin:0">Salle de montage</h2>
+        <span class="pill blue">${LANGS[lang].flag} ${LANGS[lang].name}</span>
+        <div class="spacer"></div>
+        <select onchange="state.ui.lang=this.value;Actions.stop();render()" style="width:auto;padding:6px 10px;font-size:13px">
+          ${p.langs.map(k => `<option value="${k}" ${lang === k ? 'selected' : ''}>${LANGS[k].flag} ${LANGS[k].name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="preview" id="preview">
+        <div class="empty" id="pvEmpty">Appuyez sur ▶︎ pour lancer la prévisualisation.<br><small>Les images du storyboard s’affichent ici, avec le dialogue dans la langue choisie.</small></div>
+        <div class="badge hide" id="pvBadge">PL 01</div>
+        <div class="cap hide" id="pvCap" style="bottom:64px"></div>
+      </div>
+      <div class="player">
+        <button class="sm" id="playBtn" onclick="Actions.togglePlay()">▶︎</button>
+        <span id="tc" style="font:600 12px ui-monospace,monospace;color:var(--dim);min-width:78px">0:00 / ${fmtTime(total)}</span>
+        <input type="range" id="scrub" min="0" max="${total}" step="0.1" value="0" oninput="Actions.seek(+this.value)">
+        <button class="sm" onclick="Actions.stop()">⏹</button>
+      </div>
+      <div class="timeline">
+        <div class="tl-row"><div class="tl-name">Vidéo</div><div class="tl-track" id="trackV">
+          ${p.shots.map((s, i) => `<div class="clip ${state.ui.shotSel === s.id ? 'sel' : ''}" draggable="true" data-id="${s.id}"
+              style="width:${Math.max(34, s.dur * 26)}px;background-image:${s.thumb ? `url('${s.thumb}')` : 'none'};background-color:${s.thumb ? '#000' : 'hsl(' + (i * 37 % 360) + ',32%,26%)'}"
+              onclick="Actions.selShot('${s.id}')" ondragstart="Actions.dragStart(event,'${s.id}')" ondragover="event.preventDefault()" ondrop="Actions.drop(event,'${s.id}')">
+              <span>${i + 1} · ${esc(s.type.replace('Plan ', ''))}</span></div>`).join('')}
+        </div></div>
+        <div class="tl-row"><div class="tl-name">Dialogue</div><div class="tl-track" id="trackA">
+          ${p.shots.map(s => s.dialogue.length
+            ? `<div class="wave" style="width:${Math.max(34, s.dur * 26)}px">${Array.from({ length: Math.min(26, Math.round(s.dur * 6)) }, (_, k) => `<i style="height:${6 + Math.abs(Math.sin(k * 1.7 + s.dur)) * 18}px"></i>`).join('')}</div>`
+            : `<div class="clip" style="width:${Math.max(34, s.dur * 26)}px;background:#12161f;border-style:dashed"></div>`).join('')}
+        </div></div>
+      </div>
+      <p style="margin-top:10px"><small class="dim">Glissez les clips pour réordonner. Cliquez un clip pour changer sa durée, son image ou son dialogue.</small></p>
+    </div>
+    <div class="panel">
+      ${sel ? `
+        <h3 class="h2">Plan ${p.shots.indexOf(sel) + 1}</h3>
+        <div class="thumb" style="aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);background:#0b0d14 center/cover ${sel.thumb ? `url('${sel.thumb}')` : 'no-repeat'};display:grid;place-items:center;margin-bottom:12px">
+          ${sel.thumb ? '' : '<small class="dim">Pas d’image</small>'}
+        </div>
+        <label class="f" style="margin-top:0">Durée (s)</label>
+        <input type="number" min="0.5" step="0.5" value="${sel.dur}" onchange="Actions.updShot('${sel.id}','dur',parseFloat(this.value)||4);render()">
+        <label class="f">Type de plan</label>
+        <select onchange="Actions.updShot('${sel.id}','type',this.value)">${SHOT_TYPES.map(t => `<option ${sel.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+        <label class="f">Image / photo du plan</label>
+        <input type="file" accept="image/*" onchange="Actions.uploadImage(this,'${sel.id}')">
+        <label class="f">Texte du dialogue (${LANGS[lang].name})</label>
+        ${sel.dialogue.length ? sel.dialogue.map(d => `
+          <textarea style="min-height:52px;font-size:13px;margin-bottom:6px" oninput="Actions.setDlg('${sel.id}','${d.id}',this.value)">${esc(trText(p, lang, sel.sceneId, d.id, d.text))}</textarea>
+        `).join('') : '<p class="dim"><small>Aucun dialogue dans ce plan.</small></p>'}
+        <div class="row" style="margin-top:12px">
+          <button class="sm" onclick="Actions.shotImagePrompt('${sel.id}')">📋 Prompt image</button>
+          <button class="sm danger" onclick="Actions.delShot('${sel.id}')">Supprimer</button>
+        </div>
+      ` : '<h3 class="h2">Sélection</h3><p class="dim">Cliquez sur un clip de la timeline pour l’éditer.</p>'}
+    </div>
+  </div>`;
+}
+function trText(p, lang, sceneId, dlgId, fallback) {
+  const sc = p.translations[lang] && p.translations[lang][sceneId];
+  if (!sc) return fallback;
+  const x = (sc.dialogue || []).find(z => z.id === dlgId);
+  return x && x.text ? x.text : fallback;
+}
+
+/* ---------------------------- H. SOUS-TITRES ---------------------------- */
+function viewSoustitres(p) {
+  if (!p.shots.length) return emptyPanel('Aucun plan', 'Analysez d’abord le scénario.', 'script');
+  const lang = currentLang(p);
+  const cues = shotsForLang(p, lang);
+  const srt = toSrt(cues);
+  const chars = srt.length;
+  return `
+  <div class="panel">
+    <div class="row">
+      <div><h2 class="h2">Sous-titres & timecodes</h2>
+        <small class="dim">Générés à partir de la durée des plans. Temps de lecture cible : 12–20 caractères/seconde.</small></div>
+      <div class="spacer"></div>
+      <select onchange="state.ui.lang=this.value;render()" style="width:auto;padding:6px 10px;font-size:13px">
+        ${p.langs.map(k => `<option value="${k}" ${lang === k ? 'selected' : ''}>${LANGS[k].flag} ${LANGS[k].name}</option>`).join('')}
+      </select>
+      <button class="sm primary" onclick="Actions.srt('${lang}')">⬇️ .srt</button>
+      <button class="sm" onclick="Actions.vtt('${lang}')">⬇️ .vtt</button>
+      <button class="sm" onclick="Actions.subPrompt()">🤖 Prompt de relecture IA</button>
+    </div>
+  </div>
+  <div class="split" style="margin-top:18px">
+    <div class="panel">
+      <h3 class="h2">Liste des sous-titres — ${LANGS[lang].flag} ${LANGS[lang].name}</h3>
+      <small class="dim">${cues.filter(c => c.text).length} répliques · ${cues.filter(c => !c.text).length} plans sans dialogue (non sous-titrés)</small>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Entrée → Sortie</th><th>Texte</th><th>CPS</th></tr></thead>
+          <tbody>
+          ${cues.filter(c => c.text).map((c, i) => {
+            const len = c.text.length, dur = Math.max(.1, c.end - c.start), cps = (len / dur).toFixed(1);
+            const bad = len && (cps > 21 || c.text.length > 84);
+            return `<tr>
+              <td>${i + 1}</td>
+              <td style="font:12px ui-monospace,monospace;color:var(--dim)">${fmtTime(c.start)} → ${fmtTime(c.end)}</td>
+              <td>${esc(c.text) || '<span class="dim">— (muet)</span>'}</td>
+              <td>${len ? `<span class="pill ${bad ? 'warn' : 'ok'}">${cps}</span>` : ''}</td>
+            </tr>`;
+          }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="h2">Fichier SRT</h3>
+      <small class="dim">${srt.split('\n\n').filter(Boolean).length} entrées · ${chars} caractères</small>
+      <pre class="code" style="margin-top:10px">${esc(srt || '—')}</pre>
+      <div class="row" style="margin-top:10px">
+        <button class="sm" onclick="copyText(document.querySelector('pre.code').textContent)">📋 Copier</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ------------------------------ I. EXPORT ------------------------------- */
+function viewExport(p) {
+  const st = calcStats(p);
+  return `
+  <div class="panel">
+    <h2 class="h2">Livrables du projet</h2>
+    <small class="dim">${esc(p.title)} · ${fmtTime(st.dur)} · ${p.langs.length} langues · ${p.shots.length} plans</small>
+    <div class="g3" style="margin-top:16px">
+      <div class="card"><h4>Scénario</h4><p><small>Texte lisible + version markdown des scènes.</small></p>
+        <div class="row" style="margin-top:8px"><button class="sm" onclick="Actions.exportMd()">⬇️ .md</button><button class="sm" onclick="Actions.copyScript()">📋 Copier</button></div></div>
+      <div class="card"><h4>Découpage</h4><p><small>Tableur des plans : type, durée, action, prompts.</small></p>
+        <div class="row" style="margin-top:8px"><button class="sm" onclick="Actions.csv()">⬇️ .csv</button></div></div>
+      <div class="card"><h4>Storyboard</h4><p><small>Tous les prompts image + vidéo, prêts à générer.</small></p>
+        <div class="row" style="margin-top:8px"><button class="sm" onclick="Actions.storyboardMd()">⬇️ .md</button></div></div>
+      <div class="card"><h4>Sous-titres</h4><p><small>Un SRT/VTT par langue sélectionnée.</small></p>
+        <div class="row" style="margin-top:8px">
+          ${p.langs.map(k => `<button class="sm" onclick="Actions.srt('${k}')">${LANGS[k].flag} SRT</button>`).join('') || '<small class="dim">Aucune langue</small>'}
+        </div></div>
+      <div class="card"><h4>Doublage</h4><p><small>Liste des lignes par personnage, prête pour ElevenLabs.</small></p>
+        <div class="row" style="margin-top:8px"><button class="sm" onclick="Actions.voiceText()">⬇️ .txt</button></div></div>
+      <div class="card"><h4>Projet complet</h4><p><small>Tout sauvegarder / recharger (JSON).</small></p>
+        <div class="row" style="margin-top:8px"><button class="sm" onclick="Actions.exportJson()">⬇️ .json</button>
+        <label class="btn sm" style="cursor:pointer">📂 Importer<input type="file" accept=".json" style="display:none" onchange="Actions.importJson(this)"></label></div></div>
+    </div>
+    <div class="panel" style="margin-top:18px;background:var(--panel2)">
+      <h4>📤 Vers un vrai fichier vidéo</h4>
+      <ol class="tight">
+        <li>Exportez le CSV + les prompts → générez les plans dans Runway/Kling/Veo (ou tournez-les).</li>
+        <li>Nommez les fichiers <code>pl_01.mp4</code>, <code>pl_02.mp4</code>… dans l’ordre du découpage.</li>
+        <li>Ouvrez l’onglet « Guide & outils » : commande ffmpeg prête à l’emploi pour assembler plans + doublage + sous-titres.</li>
+      </ol>
+    </div>
+  </div>`;
+}
+
+/* ------------------------------ J. AIDE -------------------------------- */
+function viewAide() {
+  return `
+  <div class="panel">
+    <h2 class="h2">De l’idée au film multilingue</h2>
+    <small class="dim">Le flux de production complet, avec les outils IA réels de chaque étape.</small>
+    <div class="flow" style="margin-top:18px">
+      <div class="step"><div class="si">01</div><h4>Idée & scénario</h4><p>Logline, structure, dialogue. Puis découpage.</p><span class="tool">ChatGPT · Claude · Gemini</span></div>
+      <div class="step"><div class="si">02</div><h4>Image / storyboard</h4><p>Un visuel par plan, style unique, feuille de personnage.</p><span class="tool">Midjourney · Flux · DALL·E · Ideogram</span></div>
+      <div class="step"><div class="si">03</div><h4>Plans animés</h4><p>Image → vidéo 4–10 s, ou texte → vidéo.</p><span class="tool">Runway · Kling · Veo · Sora · Luma · Pika</span></div>
+      <div class="step"><div class="si">04</div><h4>Voix & doublage</h4><p>Voix clonées, plusieurs langues, synchro labiale.</p><span class="tool">ElevenLabs · HeyGen · Rask · Sync.so</span></div>
+      <div class="step"><div class="si">05</div><h4>Traduction</h4><p>Script puis sous-titres, adaptation culturelle.</p><span class="tool">DeepL · GPT-4o · Gemini</span></div>
+      <div class="step"><div class="si">06</div><h4>Montage</h4><p>Assemblage, musique, étalonnage, mix.</p><span class="tool">DaVinci Resolve · Premiere · CapCut</span></div>
+      <div class="step"><div class="si">07</div><h4>Sous-titres</h4><p>SRT/VTT par langue, contrôle CPS.</p><span class="tool">Whisper · Subtitle Edit</span></div>
+      <div class="step"><div class="si">08</div><h4>Diffusion</h4><p>Exports 16:9 / 9:16, masters par langue.</p><span class="tool">YouTube · Vimeo · réseaux</span></div>
+    </div>
+  </div>
+
+  <div class="split" style="margin-top:18px">
+    <div>
+      <div class="panel">
+        <h3 class="h2">Assembler le film avec ffmpeg (gratuit)</h3>
+        <small class="dim">Une fois vos plans générés, une seule commande suffit.</small>
+        <pre class="code copyable" style="margin-top:10px"># 1. Liste des plans dans l'ordre
+#    fichier liste.txt :  file 'pl_01.mp4'  (une ligne par plan)
+
+# 2. Concaténer les plans
+ffmpeg -f concat -safe 0 -i liste.txt -c copy film_muet.mp4
+
+# 3. Ajouter une piste de doublage (fichier par langue)
+ffmpeg -i film_muet.mp4 -i voix_fr.wav -c:v copy -map 0:v -map 1:a \\
+       -shortest film_fr.mp4
+
+# 4. Incruster les sous-titres (version "brûlée")
+ffmpeg -i film_fr.mp4 -vf "subtitles=fr.srt:force_style='Fontsize=22,Outline=1'" \\
+       -c:a copy film_fr_subbed.mp4
+
+# 5. Version verticale pour les réseaux
+ffmpeg -i film_fr.mp4 -vf "scale=-2:1920,crop=1080:1920" -c:a copy film_fr_9x16.mp4</pre>
+        <button class="sm" onclick="copyText(document.querySelector('pre.code.copyable').textContent)">📋 Copier les commandes</button>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3 class="h2">Questions fréquentes</h3>
+        <details><summary>Combien coûte un court métrage IA de 5 minutes ?</summary>
+          <p>Ordre de grandeur : 40 à 80 plans. En génération payante (Runway/Kling/Veo), comptez 0,10 à 0,80 € par seconde générée, souvent ×2 ou ×3 pour les essais ratés. Budget réaliste : <b>150–600 €</b> pour 5 min, hors voix et musique. Les abonnements mensuels (20–100 €) restent plus économiques que le paiement à l’usage.</p></details>
+        <details><summary>Peut-on faire un long métrage (90 min) avec l’IA aujourd’hui ?</summary>
+          <p>Techniquement oui, mais plan par plan : 900 à 1 500 plans de 4–8 s. Le vrai défi n’est pas la génération, c’est la <b>continuité</b> (visage, costume, décor, lumière) et le <b>montage</b>. Solutions : feuille de personnage verrouillée, références d’image (image-to-video), même graine, et un montage classique qui masque les ruptures par des coupes et des inserts.</p></details>
+        <details><summary>Comment doubler dans 10 langues sans 10 comédiens ?</summary>
+          <p>Une voix source par personnage → clonage multilingue (ElevenLabs Multilingual v2), puis resynchronisation labiale (HeyGen, Rask, Sync.so). Gardez les mêmes intentions de jeu : traduisez d’abord le script, puis générez les prises avec les indications de jeu (entre parenthèses dans le scénario).</p></details>
+        <details><summary>Quel format de scénario utiliser ?</summary>
+          <p>Le format scénario standard (INT./EXT., action, PERSONNAGE : réplique) est compris par cette application et par les modèles de langage. Vous pouvez aussi importer un fichier <b>Fountain</b> ou un simple texte.</p></details>
+        <details><summary>Mes données sont-elles envoyées quelque part ?</summary>
+          <p>Non. Tout est calculé et stocké dans votre navigateur (localStorage). Les prompts sont copiés manuellement vers les outils de votre choix.</p></details>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel sticky">
+        <h3 class="h2">Kit de prompts</h3>
+        <p><small class="dim">Copiez, collez dans votre IA préférée.</small></p>
+        <div class="row" style="margin:12px 0">
+          <button class="sm" onclick="Actions.scriptPrompt()">Scénariste</button>
+          <button class="sm" onclick="Actions.translationPrompt()">Traducteur</button>
+          <button class="sm" onclick="Actions.shotPrompts()">Chef opérateur</button>
+          <button class="sm" onclick="Actions.voicePrompt()">Directeur de doublage</button>
+        </div>
+        <div id="aidePromptBox"></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+        <h4>Bonnes pratiques continuité</h4>
+        <ul class="tight">
+          <li>Une « feuille de personnage » de 5 lignes, collée dans chaque prompt.</li>
+          <li>Toujours la même phrase de style (celle de l’onglet Storyboard).</li>
+          <li>Générez 3 variantes par plan, gardez la meilleure.</li>
+          <li>Privilégiez les plans courts (3–5 s) : moins de morphing.</li>
+          <li>Évitez les visages en gros plan qui parlent si vous doublez : préférez les profils et les inserts.</li>
+        </ul>
+      </div>
+    </div>
+  </div>`;
+}
+
+function emptyPanel(title, msg, tab) {
+  return `<div class="panel" style="text-align:center;padding:60px 20px">
+    <div style="font-size:44px;margin-bottom:8px">🎬</div>
+    <h2 class="h2">${esc(title)}</h2>
+    <p class="dim">${esc(msg)}</p>
+    <button class="primary" style="margin-top:12px" data-go="${tab}">Aller à l’étape</button>
+  </div>`;
+}
+function getShot(id) { return state.project.shots.find(s => s.id === id); }
+
+
+/* =========================================================================
+   CinéLingua — ACTIONS & LECTURE (partie 3)
+   ========================================================================= */
+'use strict';
+
+/* ------------------------------- MODALE --------------------------------- */
+function modal(html) {
+  const root = $('#modalRoot');
+  root.innerHTML = `<div class="modal" onclick="if(event.target===this)closeModal()">
+    <div class="box">${html}</div></div>`;
+  const ta = $('.modal textarea'); if (ta) ta.focus();
+}
+function closeModal() { $('#modalRoot').innerHTML = ''; }
+
+const Actions = {
+
+  /* ---------- scénario ---------- */
+  analyse(force) {
+    const p = state.project;
+    if (!p.script.trim()) return toast('Collez d’abord un scénario');
+    p.scenes = parseScript(p.script);
+    p.shots = buildShots(p);
+    // on conserve les images/durées déjà choisies si les ids changent (ids régénérés) -> on remappe par index
+    p.shots.forEach((s, i) => {
+      const old = (Actions._lastShots || [])[i];
+      if (old) { s.thumb = old.thumb; s.prompt = old.prompt; if (old.dur) s.dur = old.dur; }
+    });
+    Actions._lastShots = clone(p.shots);
+    state.ui.shotSel = null;
+    state.ui.tab = 'decoupage';
+    render();
+    toast(`Découpage prêt : ${p.scenes.length} scènes, ${p.shots.length} plans · ${fmtTime(calcStats(p).dur)}`);
+  },
+  importScript(input) {
+    const f = input.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      state.project.script = r.result;
+      state.project.title = state.project.title === 'Sans titre' ? f.name.replace(/\.[^.]+$/, '') : state.project.title;
+      Actions.analyse();
+    };
+    r.readAsText(f);
+  },
+  updateScript(txt) { state.project.script = txt; },
+
+  scriptPrompt() {
+    const p = state.project;
+    const txt = `Tu es scénariste de cinéma. Écris un court métrage de ${p.lang ? '10' : '10'} minutes environ en ${LANGS[p.lang].name}.
+
+SUJET
+${p.synopsis || '(à compléter dans le champ Logline)'}
+Titre de travail : ${p.title}
+
+FORMAT ATTENDU (respecte-le exactement)
+INT. LIEU — VILLE - MOMENT
+(Description de l'action, 1 à 3 phrases, présent de narration.)
+PERSONNAGE (indication de jeu) : réplique courte.
+Une ligne vide entre chaque scène.
+
+RÈGLES
+- 8 à 12 scènes, 500 à 700 mots au total.
+- Dialogue vivant, sous-texte, pas d'exposition.
+- Décors accessibles, peu de personnages (2 à 4), unités de lieu.
+- Fin forte, éventuellement ouverte.
+Réponds uniquement avec le scénario, sans introduction.`;
+    showPromptBox('Prompt « scénariste IA »', txt, 'scriptPromptBox');
+  },
+
+  /* ---------- découpage / plans ---------- */
+  updShot(id, key, val) {
+    const s = getShot(id); if (!s) return;
+    s[key] = val;
+    if (key === 'dur') s.dur = clamp(+val || 4, 0.5, 120);
+    scheduleSave(); if (key === 'dur') render();
+  },
+  delShot(id) {
+    const p = state.project;
+    p.shots = p.shots.filter(s => s.id !== id);
+    state.ui.shotSel = null; render(); toast('Plan supprimé');
+  },
+  selShot(id) { state.ui.shotSel = id; render(); },
+  openShot(id) {
+    const p = state.project, s = getShot(id); if (!s) return;
+    const i = p.shots.indexOf(s);
+    modal(`
+      <div class="row"><h3 class="h2" style="margin:0">Plan ${i + 1} — ${esc(s.type)}</h3><div class="spacer"></div>
+        <button class="sm" onclick="closeModal()">✕</button></div>
+      <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
+        <span class="tag">${esc(s.mouvement)}</span><span class="tag">${esc(s.intExt)} ${esc(s.lieu)}</span>
+        <span class="tag">${esc(s.moment)}</span><span class="tag">${s.dur.toFixed(1)} s</span><span class="tag">${esc(s.kind)}</span>
+      </div>
+      <p style="font-size:14px;color:#cdd6ea">${esc(s.action)}</p>
+      ${s.dialogue.map(d => `<p style="font-size:14px"><b style="color:#ffd8a8">${esc(d.who)}</b> : ${esc(d.text)}</p>`).join('')}
+      <label class="f">Prompt image</label>
+      <pre class="code">${esc(buildImagePrompt(p, s, p.style))}</pre>
+      <button class="sm" onclick="copyText(buildImagePrompt(state.project, getShot('${s.id}'), state.project.style))">📋 Copier</button>
+      <label class="f">Prompt vidéo</label>
+      <pre class="code">${esc(buildVideoPrompt(p, s))}</pre>
+      <button class="sm" onclick="copyText(buildVideoPrompt(state.project, getShot('${s.id}')))">📋 Copier</button>
+      <label class="f">Utiliser une image (fichier local)</label>
+      <input type="file" accept="image/*" onchange="Actions.uploadImage(this,'${s.id}');closeModal()">
+    `);
+  },
+  allPrompts() { state.project.shots.forEach(s => s.prompt = buildImagePrompt(state.project, s, state.project.style)); render(); toast('Prompts générés'); },
+  shotPrompts() {
+    const p = state.project;
+    const txt = `Tu es chef opérateur et directeur artistique. Pour chaque plan ci-dessous, écris un prompt de génération d'image en anglais (Midjourney/Flux/Runway), puis un prompt vidéo (Kling/Veo/Sora) décrivant le mouvement de caméra.
+
+STYLE DU FILM (à répéter mot pour mot dans chaque prompt)
+${p.style || 'cinematic realism, 35mm film, filmic color grading, shallow depth of field, fine grain'}
+
+FEUILLE DE PERSONNAGE (à inclure pour la cohérence)
+${landsVoices(p).map(v => `- ${v} : (âge, physique, costume, coiffure — à compléter)`).join('\n')}
+
+PLANS
+${p.shots.map((s, i) => `${i + 1}. [${s.type} / ${s.mouvement} / ${s.intExt} ${s.lieu} ${s.moment} / ${s.dur}s] ${s.action}`).join('\n')}
+
+Contraintes : 16:9, pas de texte dans l'image, cohérence de visage entre les plans, lumière motivée. Format de réponse : "PLAN n° — IMAGE: … — VIDÉO: …".`;
+    showPromptBox('Prompt « chef opérateur / storyboard »', txt, 'aidePromptBox');
+  },
+  storyboardMd() {
+    const p = state.project;
+    const md = `# Storyboard — ${p.title}\n\nSynopsis : ${p.synopsis || '—'}\n\nStyle : ${p.style || 'cinématographique, 35 mm'}\n\n` +
+      p.shots.map((s, i) => `## Plan ${String(i + 1).padStart(2, '0')} — ${s.type} (${s.dur.toFixed(1)} s)\n\n` +
+        `- Mouvement : ${s.mouvement}\n- Décor : ${s.intExt} ${s.lieu}${s.ville ? ' (' + s.ville + ')' : ''} — ${s.moment}\n- Action : ${s.action}\n` +
+        (s.dialogue.length ? `- Dialogue : ${s.dialogue.map(d => `${d.who}${d.par ? ' (' + d.par + ')' : ''} : « ${d.text} »`).join(' / ')}\n` : '') +
+        `\n**Prompt image**\n\n\`\`\`\n${s.prompt || buildImagePrompt(p, s, p.style)}\n\`\`\`\n\n**Prompt vidéo**\n\n\`\`\`\n${buildVideoPrompt(p, s)}\n\`\`\`\n\n---\n`).join('\n');
+    download(slug(p.title) + '-storyboard.md', md, 'text/markdown');
+  },
+  csv() { download(slug(state.project.title) + '-decoupage.csv', shotsCsv(state.project), 'text/csv'); },
+  copyScript() { copyText(state.project.script); },
+  exportMd() {
+    const p = state.project;
+    const md = `# ${p.title}\n\n> ${p.synopsis || ''}\n\n${p.scenes.map((s, i) =>
+      `## ${i + 1}. ${s.intExt}. ${s.place}${s.city ? ' — ' + s.city : ''}${s.moment ? ' - ' + s.moment : ''}\n\n${s.action}\n\n` +
+      s.dialogue.map(d => `**${d.who}**${d.par ? ` *(${d.par})*` : ''} : ${d.text}`).join('\n\n')).join('\n\n')}\n`;
+    download(slug(p.title) + '-scenario.md', md, 'text/markdown');
+  },
+
+  /* ---------- images ---------- */
+  uploadImage(input, id) {
+    const f = input.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { const s = getShot(id); if (s) { s.thumb = r.result; scheduleSave(); render(); toast('Image ajoutée au plan'); } };
+    r.readAsDataURL(f);
+  },
+  pickImage(id) {
+    modal(`<h3 class="h2">Image du plan</h3>
+      <p><small class="dim">Importez une image générée (Midjourney, Flux, DALL·E…) ou une photo de repérage.</small></p>
+      <input type="file" accept="image/*" onchange="Actions.uploadImage(this,'${id}');closeModal()">
+      <label class="f">…ou coller une URL d'image</label>
+      <input id="imgUrl" placeholder="https://…">
+      <div class="row" style="margin-top:12px">
+        <button class="primary sm" onclick="Actions.setImageUrl('${id}')">Utiliser l'URL</button>
+        <button class="sm" onclick="closeModal()">Annuler</button>
+      </div>`);
+  },
+  setImageUrl(id) {
+    const u = $('#imgUrl').value.trim(); if (!u) return;
+    const s = getShot(id); s.thumb = u; scheduleSave(); closeModal(); render();
+  },
+  clearImage(id) { const s = getShot(id); if (s) { s.thumb = ''; scheduleSave(); render(); } },
+  shotImagePrompt(id) { const s = getShot(id); copyText(buildImagePrompt(state.project, s, state.project.style)); },
+
+  /* ---------- langues ---------- */
+  toggleLang(k) {
+    const p = state.project;
+    if (p.langs.includes(k)) {
+      if (p.langs.length === 1) return toast('Gardez au moins une langue');
+      p.langs = p.langs.filter(x => x !== k);
+    } else p.langs.push(k);
+    if (!p.langs.includes(state.ui.lang)) state.ui.lang = p.langs[0];
+    scheduleSave(); render();
+  },
+  translationPrompt() {
+    const p = state.project;
+    const lang = (state.ui.editLang && p.langs.includes(state.ui.editLang)) ? state.ui.editLang : p.langs[0];
+    const txt = buildTranslationPrompt(p, lang);
+    showPromptBox(`Traduction → ${LANGS[lang].flag} ${LANGS[lang].name}`, txt, 'trPromptBox');
+  },
+  openPaste() {
+    const lang = (state.ui.editLang && state.project.langs.includes(state.ui.editLang)) ? state.ui.editLang : state.project.langs[0];
+    modal(`<h3 class="h2">Importer la traduction JSON — ${LANGS[lang].flag} ${LANGS[lang].name}</h3>
+      <p><small class="dim">Collez ici la réponse JSON de l'IA (aux ids près). Format accepté : {"scenes":[{"id":"…","action":"…","dialogue":[{"id":"…","text":"…"}]}]}</small></p>
+      <textarea id="pasteBox" style="min-height:220px;font-family:ui-monospace,monospace;font-size:12.5px" placeholder='{"scenes":[…]}'></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="primary sm" onclick="Actions.applyTr('${lang}')">Importer</button>
+        <button class="sm" onclick="closeModal()">Annuler</button>
+      </div>`);
+  },
+  applyTr(lang) {
+    const raw = $('#pasteBox').value.trim();
+    let data;
+    try {
+      const clean = raw.replace(/^```(json)?/i, '').replace(/```$/, '').trim();
+      data = JSON.parse(clean);
+    } catch (e) { return toast('JSON invalide : ' + e.message.slice(0, 60)); }
+    const p = state.project;
+    const scenes = data.scenes || data;
+    if (!Array.isArray(scenes)) return toast('Format non reconnu');
+    p.translations[lang] = p.translations[lang] || {};
+    let n = 0;
+    scenes.forEach(sc => {
+      const target = p.scenes.find(s => s.id === sc.id) || (typeof sc.index === 'number' ? p.scenes[sc.index] : null);
+      if (!target) return;
+      p.translations[lang][target.id] = {
+        action: sc.action || '',
+        dialogue: (sc.dialogue || []).map(d => ({ id: d.id, who: d.who || '', par: d.par || '', text: d.text || '' }))
+      };
+      n++;
+    });
+    closeModal(); scheduleSave(); render();
+    toast(`${n} scène(s) importée(s) en ${LANGS[lang].name}`);
+  },
+  setTr(lang, sceneId, act) {
+    const p = state.project;
+    p.translations[lang] = p.translations[lang] || {};
+    p.translations[lang][sceneId] = p.translations[lang][sceneId] || { action: '', dialogue: [] };
+    p.translations[lang][sceneId].action = act;
+    scheduleSave();
+  },
+  setTrDlg(lang, sceneId, dlgId, txt) {
+    const p = state.project;
+    p.translations[lang] = p.translations[lang] || {};
+    const sc = p.translations[lang][sceneId] = p.translations[lang][sceneId] || { action: '', dialogue: [] };
+    const line = sc.dialogue.find(d => d.id === dlgId);
+    if (line) line.text = txt;
+    else {
+      const src = p.scenes.find(s => s.id === sceneId).dialogue.find(d => d.id === dlgId);
+      sc.dialogue.push({ id: dlgId, who: src ? src.who : '', par: src ? src.par : '', text: txt });
+    }
+    scheduleSave();
+  },
+  translateScene(lang, sceneId) {
+    const p = state.project;
+    const sc = p.scenes.find(s => s.id === sceneId);
+    const txt = `Traduis cette scène de scénario du ${LANGS[p.lang].name} vers le ${LANGS[lang].name}.
+Garde les noms. Renvoie UNIQUEMENT ce JSON :
+{"scenes":[{"id":"${sc.id}","action":"…","dialogue":[{"id":"…","text":"…"}]}]}
+
+${JSON.stringify({ id: sc.id, action: sc.action, dialogue: sc.dialogue.map(d => ({ id: d.id, who: d.who, par: d.par, text: d.text })) }, null, 1)}`;
+    showPromptBox(`Scène ${p.scenes.indexOf(sc) + 1} → ${LANGS[lang].flag} ${LANGS[lang].name}`, txt, 'trPromptBox');
+  },
+
+  /* ---------- voix ---------- */
+  setVoice(who, uri) { state.project.voices = state.project.voices || {}; state.project.voices[who] = uri; scheduleSave(); },
+  testVoice(who) {
+    const p = state.project;
+    const line = [];
+    p.scenes.forEach(sc => sc.dialogue.forEach(d => { if (d.who === who) line.push(trText(p, currentLang(p), sc.id, d.id, d.text)); }));
+    speak(line[0] || `Bonjour, je suis ${who}.`, who);
+  },
+  stopSpeech() { Actions.stop(); try { speechSynthesis.cancel(); } catch (e) { } },
+  playVoiceAll() {
+    const p = state.project;
+    if (!('speechSynthesis' in window)) return toast('Synthèse vocale indisponible');
+    speechSynthesis.cancel();
+    const lang = currentLang(p);
+    let delay = 0;
+    p.shots.forEach((s, i) => {
+      if (!s.dialogue.length) return;
+      s.dialogue.forEach(d => {
+        const txt = trText(p, lang, s.sceneId, d.id, d.text);
+        setTimeout(() => speak(txt, d.who), delay);
+        delay += Math.max(1400, txt.split(/\s+/).length / 2.6 * 1000);
+      });
+    });
+    toast('Lecture du doublage ' + LANGS[lang].flag);
+  },
+  voicePrompt() {
+    const p = state.project;
+    const lang = currentLang(p);
+    showPromptBox(`Doublage → ${LANGS[lang].flag} ${LANGS[lang].name}`, buildVoicePrompt(p, lang), 'aidePromptBox');
+  },
+  voiceText() {
+    const p = state.project;
+    let out = `DOUBLAGE — ${p.title}\n\n`;
+    p.langs.forEach(k => {
+      out += `\n========== ${LANGS[k].name.toUpperCase()} ==========\n`;
+      p.scenes.forEach((sc, i) => {
+        const t = p.translations[k] && p.translations[k][sc.id];
+        sc.dialogue.forEach(d => {
+          const td = t ? (t.dialogue || []).find(x => x.id === d.id) : null;
+          out += `SC${i + 1} | ${d.who}${d.par ? ' (' + d.par + ')' : ''} | ${td ? td.text : d.text}\n`;
+        });
+      });
+    });
+    download(slug(p.title) + '-doublage.txt', out);
+  },
+  subPrompt() {
+    const p = state.project;
+    showPromptBox(`Relecture des sous-titres`, buildSubtitlePrompt(p, currentLang(p)), 'aidePromptBox');
+  },
+
+  /* ---------- montage ---------- */
+  dragStart(e, id) { e.dataTransfer.setData('text/plain', id); },
+  drop(e, targetId) {
+    e.preventDefault();
+    const srcId = e.dataTransfer.getData('text/plain');
+    if (!srcId || srcId === targetId) return;
+    const p = state.project;
+    const from = p.shots.findIndex(s => s.id === srcId);
+    const to = p.shots.findIndex(s => s.id === targetId);
+    const [m] = p.shots.splice(from, 1);
+    p.shots.splice(to, 0, m);
+    scheduleSave(); render(); toast('Ordre des plans mis à jour');
+  },
+  setDlg(shotId, dlgId, txt) {
+    const p = state.project, s = getShot(shotId);
+    const d = s.dialogue.find(x => x.id === dlgId); if (!d) return;
+    // écrit dans l'original ET dans la traduction de la langue courante
+    d.text = txt;
+    const lang = currentLang(p);
+    if (lang !== p.lang) {
+      p.translations[lang] = p.translations[lang] || {};
+      const sc = p.translations[lang][s.sceneId] = p.translations[lang][s.sceneId] || { action: '', dialogue: [] };
+      const line = sc.dialogue.find(z => z.id === dlgId);
+      if (line) line.text = txt; else sc.dialogue.push({ id: dlgId, who: d.who, par: d.par, text: txt });
+    }
+    scheduleSave();
+  },
+
+  /* ---------- lecture ---------- */
+  togglePlay() { state.ui.playing ? Actions.stop() : Actions.play(); },
+  play() {
+    const p = state.project;
+    state.ui.playing = true;
+    const total = p.shots.reduce((a, s) => a + s.dur, 0);
+    if (state.ui.playT >= total) state.ui.playT = 0;
+    $('#playBtn').textContent = '⏸';
+    let last = performance.now();
+    const step = now => {
+      if (!state.ui.playing) return;
+      const dt = (now - last) / 1000; last = now;
+      state.ui.playT += dt;
+      if (state.ui.playT >= total) { state.ui.playT = total; Actions.stop(); return; }
+      paintPreview();
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  },
+  stop() {
+    state.ui.playing = false;
+    const b = $('#playBtn'); if (b) b.textContent = '▶︎';
+  },
+  seek(t) { state.ui.playT = t; paintPreview(); },
+
+  /* ---------- exports ---------- */
+  srt(lang) { download(`${slug(state.project.title)}.${lang}.srt`, toSrt(shotsForLang(state.project, lang)), 'application/x-subrip'); },
+  vtt(lang) { download(`${slug(state.project.title)}.${lang}.vtt`, toVtt(shotsForLang(state.project, lang)), 'text/vtt'); },
+  exportJson() { download(slug(state.project.title) + '.cinelingua.json', JSON.stringify(state.project, null, 1), 'application/json'); },
+  importJson(input) {
+    const f = input.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(r.result);
+        state.project = Object.assign(newProject(), d);
+        render(); toast('Projet chargé');
+      } catch (e) { toast('Fichier invalide'); }
+    };
+    r.readAsText(f);
+  }
+};
+
+/* --------------------------- AFFICHAGE APERÇU --------------------------- */
+function shotAt(t) {
+  const p = state.project;
+  let acc = 0;
+  for (const s of p.shots) {
+    if (t < acc + s.dur) return { shot: s, index: p.shots.indexOf(s) };
+    acc += s.dur;
+  }
+  return p.shots.length ? { shot: p.shots[p.shots.length - 1], index: p.shots.length - 1 } : null;
+}
+function paintPreview() {
+  const p = state.project;
+  const pv = $('#preview'); if (!pv) return;
+  const at = shotAt(state.ui.playT);
+  const total = p.shots.reduce((a, s) => a + s.dur, 0);
+  const tc = $('#tc'); if (tc) tc.textContent = fmtTime(state.ui.playT) + ' / ' + fmtTime(total);
+  const sc = $('#scrub'); if (sc) sc.value = state.ui.playT;
+  if (!at) return;
+  const { shot, index } = at;
+  $('#pvEmpty') && $('#pvEmpty').classList.add('hide');
+  const badge = $('#pvBadge'); badge.classList.remove('hide');
+  badge.textContent = `PL ${String(index + 1).padStart(2, '0')} · ${shot.type}`;
+  if (shot.thumb) pv.style.backgroundImage = `url('${shot.thumb}'), radial-gradient(circle at 50% 40%, hsl(${index * 37 % 360},34%,17%), #05070b 78%)`;
+  else pv.style.backgroundImage = `radial-gradient(circle at 50% 35%, hsl(${index * 37 % 360},38%,19%), #04060a 76%)`;
+  const lang = currentLang(p);
+  const cap = $('#pvCap');
+  let text = '';
+  if (!shot.dialogue.length && shot.action) {
+    const scTr = p.translations[lang] && p.translations[lang][shot.sceneId];
+    const act = (lang !== p.lang && scTr && scTr.action) ? scTr.action : shot.action;
+    text = `<span class="action">${esc(act)}</span>`;
+  }
+  if (shot.dialogue.length) {
+    text = '<b>' + esc(shot.dialogue.map(d => d.who).join(' / ')) + '</b><br>' +
+      shot.dialogue.map(d => esc(trText(p, lang, shot.sceneId, d.id, d.text))).join('<br>');
+    if (lang !== p.lang) text += `<span class="par">${esc(shot.dialogue.map(d => d.text).join(' / '))}</span>`;
+  }
+  cap.classList.toggle('hide', !text);
+  cap.innerHTML = text;
+  $$('.clip').forEach(c => c.classList.toggle('sel', c.dataset.id === shot.id));
+}
+
+/* ------------------------------- SYNTHÈSE ------------------------------- */
+function speak(txt, who) {
+  if (!('speechSynthesis' in window)) return;
+  const p = state.project;
+  const lang = currentLang(p);
+  const u = new SpeechSynthesisUtterance(txt);
+  const v = voiceFor(p, who);
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = LANGS[lang].code;
+  u.rate = p.voice.rate; u.pitch = p.voice.pitch; u.volume = 1;
+  try { speechSynthesis.speak(u); } catch (e) { }
+}
+
+/* ------------------------------- INTERFACE ------------------------------ */
+const UI = {
+  save() {
+    try {
+      localStorage.setItem(STORE, JSON.stringify(state.project));
+      localStorage.setItem(STORE + '.ui', JSON.stringify({ tab: state.ui.tab, lang: state.ui.lang }));
+      toast('Projet enregistré dans ce navigateur ✓');
+    } catch (e) { toast('Enregistrement impossible (stockage plein ?)'); }
+  },
+  load() {
+    try {
+      const d = localStorage.getItem(STORE);
+      if (!d) return toast('Aucun projet enregistré');
+      state.project = Object.assign(newProject(), JSON.parse(d));
+      render(); toast('Projet rechargé ✓');
+    } catch (e) { toast('Lecture impossible'); }
+  },
+  demo() {
+    state.project = demoProject();
+    state.ui.lang = 'fr'; state.ui.tab = 'script';
+    scheduleSave(); render(); toast('Projet démo « Deux Mondes » chargé');
+  },
+  help() {
+    modal(`<h3 class="h2">Comment utiliser CinéLingua</h3>
+      <ol class="tight">
+        <li><b>Scénario</b> — collez un script au format standard, puis cliquez sur « Analyser & découper ».</li>
+        <li><b>Découpage</b> — ajustez types de plans, mouvements et durées.</li>
+        <li><b>Storyboard</b> — copiez les prompts image/vidéo dans Midjourney, Runway, Kling… et importez vos images.</li>
+        <li><b>Langues</b> — choisissez vos langues, copiez le prompt de traduction, collez la réponse JSON.</li>
+        <li><b>Voix</b> — choisissez une voix par personnage et écoutez le doublage.</li>
+        <li><b>Montage</b> — prévisualisez plan par plan, réordonnez, ajustez.</li>
+        <li><b>Sous-titres</b> — exportez un SRT/VTT par langue.</li>
+        <li><b>Export</b> — récupérez tous les livrables, puis assemblez avec ffmpeg (onglet Guide).</li>
+      </ol>
+      <p style="margin-top:14px"><small class="dim">Tout est local : vos données ne quittent pas votre navigateur. Pensez à « Enregistrer » avant de fermer.</small></p>
+      <div class="row" style="margin-top:14px"><button class="primary sm" onclick="closeModal()">Compris</button></div>`);
+  }
+};
+
+function showPromptBox(title, txt, target) {
+  const html = `
+    <div class="card" style="margin-top:4px">
+      <div class="row"><b style="font-size:13px">${esc(title)}</b><div class="spacer"></div>
+        <button class="sm" onclick="copyText(${JSON.stringify(txt).replace(/"/g, '&quot;')})">📋 Copier</button>
+        <button class="sm" onclick="this.closest('.card').remove()">✕</button>
+      </div>
+      <pre class="code" style="margin-top:8px">${esc(txt)}</pre>
+      <small class="dim">Collez ce prompt dans votre IA, puis revenez avec le résultat.</small>
+    </div>`;
+  const el = document.getElementById(target);
+  if (el) { el.innerHTML = html; el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  // sinon on ouvre en modale (utile depuis le guide)
+  else modal(`<h3 class="h2">${esc(title)}</h3><pre class="code" style="margin-top:10px">${esc(txt)}</pre>
+    <div class="row"><button class="primary sm" onclick="copyText(this.dataset.t)" data-t="${esc(txt)}">📋 Copier</button>
+    <button class="sm" onclick="closeModal()">Fermer</button></div>`);
+}
+function slug(s) { return (s || 'projet').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'projet'; }
+
+/* -------------------------------- BOOT --------------------------------- */
+(function boot() {
+  // restauration
+  try {
+    const d = localStorage.getItem(STORE);
+    if (d) state.project = Object.assign(newProject(), JSON.parse(d));
+    const u = localStorage.getItem(STORE + '.ui');
+    if (u) Object.assign(state.ui, JSON.parse(u));
+  } catch (e) { }
+  if (!state.project) state.project = newProject();
+  if (!state.project.title || state.project.title === 'Sans titre') {
+    // premier lancement : projet démo pour ne pas arriver devant une page vide
+    if (!state.project.shots.length && !state.project.script) state.project = demoProject();
+  }
+  const tabsEl = $('#tabs');
+  if (tabsEl) tabsEl.addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (b) go(b.dataset.tab);
+  });
+  render();
+  // re-rendu quand les voix arrivent
+  if ('speechSynthesis' in window) {
+    speechSynthesis.onvoiceschanged = () => { if (state.ui.tab === 'voix') render(); };
+  }
+  // raccourcis clavier
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input,textarea,select')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === ' ') { const b = $('#playBtn'); if (b) { e.preventDefault(); Actions.togglePlay(); } }
+  });
+  setInterval(() => { if (state.ui.playing) paintPreview(); }, 120);
+})();
+
+</script>
+</body>
+</html>
